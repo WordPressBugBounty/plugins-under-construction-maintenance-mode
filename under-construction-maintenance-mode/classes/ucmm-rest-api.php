@@ -5,7 +5,12 @@
  * @since 3.0.0
  */
 
-if ( !class_exists( 'UCMM_REST_API' ) ) :
+if ( ! class_exists( 'UCMM_REST_API' ) ) {
+
+/**
+ * REST API exception for UCMM settings endpoints.
+ */
+class UCMM_REST_Exception extends Exception {}
 
 class UCMM_REST_API {
 
@@ -26,7 +31,7 @@ class UCMM_REST_API {
 
     /**
      * Register REST API routes.
-     * 
+     *
      * @since 3.0.0
      */
     public function ucmm_register_routes() {
@@ -69,7 +74,7 @@ class UCMM_REST_API {
      * Check if the current user has permission to access the API.
      *
      * @return bool
-     * 
+     *
      * @since 3.0.0
      */
     public function check_permissions() {
@@ -99,18 +104,18 @@ class UCMM_REST_API {
      *
      * @param WP_REST_Request $request
      * @return WP_REST_Response
-     * 
+     *
      * @since 3.0.0
      */
-    public function ucmm_get_settings( $request ) {
+    public function ucmm_get_settings( $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
         try {
             $raw_settings             = get_option( 'ucmm_wpbrigade_setting', array() );
             $settings                 = $raw_settings;
             $ucmm_customizer_settings = get_option( 'ucmm_wpbrigade_customization', array() );
-            
+
             // Check if customizer scheduling is enabled (same logic as PHP)
             $ucmm_customizer_enable = isset( $ucmm_customizer_settings['ucmm_schedule_show_end_time'] ) ? $ucmm_customizer_settings['ucmm_schedule_show_end_time'] : false;
-            
+
             // Ensure we have default values
             $default_settings = array(
                 'ucmm-status' => false,
@@ -123,7 +128,7 @@ class UCMM_REST_API {
             );
 
             $settings = wp_parse_args( $settings, $default_settings );
-            
+
             // Add customizer schedule status to settings
             $settings['ucmm-schedule-enabled'] = $ucmm_customizer_enable;
 
@@ -131,7 +136,7 @@ class UCMM_REST_API {
             $settings['ucmm-status'] = ( isset( $settings['ucmm-status'] ) && $settings['ucmm-status'] === 'on' );
             $settings['ucmm-exclude-pages'] = ( isset( $settings['ucmm-exclude-pages'] ) && $settings['ucmm-exclude-pages'] === 'on' );
             $settings['ucmm-uninstall'] = ( isset( $settings['ucmm-uninstall'] ) && $settings['ucmm-uninstall'] === 'on' );
-            
+
             // Ensure arrays are properly set
             if ( ! is_array( $settings['ucmm-enable'] ) ) {
                 $settings['ucmm-enable'] = array();
@@ -167,52 +172,19 @@ class UCMM_REST_API {
      *
      * @param WP_REST_Request $request
      * @return WP_REST_Response
-     * 
+     *
      * @since 3.0.0
+     * @version 3.1.0
      */
     public function ucmm_update_settings( $request ) {
         try {
             $new_settings = $request->get_param( 'settings' );
-            
+
             if ( empty( $new_settings ) || !is_array( $new_settings ) ) {
-                throw new Exception( __( 'Invalid settings data provided.', 'ucmm-wpbrigade' ) );
+                throw new UCMM_REST_Exception( __( 'Invalid settings data provided.', 'ucmm-wpbrigade' ) );
             }
 
-            // Convert boolean values back to 'on'/'off' for WordPress option storage
-            $settings_to_save = array();
-            
-            // Handle ucmm-status
-            $settings_to_save['ucmm-status'] = ( isset( $new_settings['ucmm-status'] ) && $new_settings['ucmm-status'] ) ? 'on' : 'off';
-            
-            // Handle ucmm-enable-on
-            $enable_on = sanitize_key( $new_settings['ucmm-enable-on'] ?? 'whole-site' );
-            $settings_to_save['ucmm-enable-on'] = in_array( $enable_on, array( 'whole-site', 'specific-page' ), true )
-                ? $enable_on
-                : 'whole-site';
-            
-            // Handle ucmm-exclude-pages
-            $settings_to_save['ucmm-exclude-pages'] = ( isset( $new_settings['ucmm-exclude-pages'] ) && $new_settings['ucmm-exclude-pages'] ) ? 'on' : 'off';
-            
-            // Handle ucmm-excluded-pages
-            $settings_to_save['ucmm-excluded-pages'] = array();
-            if ( isset( $new_settings['ucmm-excluded-pages'] ) && is_array( $new_settings['ucmm-excluded-pages'] ) ) {
-                $settings_to_save['ucmm-excluded-pages'] = array_map( 'intval', $new_settings['ucmm-excluded-pages'] );
-            }
-            
-            // Handle ucmm-specific-pages
-            $settings_to_save['ucmm-specific-pages'] = array();
-            if ( isset( $new_settings['ucmm-specific-pages'] ) && is_array( $new_settings['ucmm-specific-pages'] ) ) {
-                $settings_to_save['ucmm-specific-pages'] = array_map( 'intval', $new_settings['ucmm-specific-pages'] );
-            }
-            
-            // Handle ucmm-uninstall
-            $settings_to_save['ucmm-uninstall'] = ( isset( $new_settings['ucmm-uninstall'] ) && $new_settings['ucmm-uninstall'] ) ? 'on' : 'off';
-            
-            // Handle ucmm-enable (multi-checkbox)
-            $settings_to_save['ucmm-enable'] = array();
-            if ( isset( $new_settings['ucmm-enable'] ) && is_array( $new_settings['ucmm-enable'] ) ) {
-                $settings_to_save['ucmm-enable'] = $new_settings['ucmm-enable'];
-            }
+            $settings_to_save = $this->ucmm_prepare_settings_for_save( $new_settings );
 
             // Save the settings
             $updated = update_option( 'ucmm_wpbrigade_setting', $settings_to_save );
@@ -223,11 +195,19 @@ class UCMM_REST_API {
 
             return $this->ucmm_success_response( $message, $settings_to_save );
 
-        } catch ( Exception $e ) {
+        } catch ( UCMM_REST_Exception $e ) {
             return new WP_REST_Response( array(
                 'success' => false,
-                'message' => sprintf( __( 'Error saving settings: %s', 'ucmm-wpbrigade' ), $e->getMessage() )
-            ), 500 );
+                'message' => $e->getMessage()
+            ), 400 );
+        } catch ( Exception $e ) {
+            return new WP_REST_Response(
+                array(
+                    'success' => false,
+                    'message' => sprintf( __( 'Error saving settings: %s', 'ucmm-wpbrigade' ), $e->getMessage() )
+                ),
+                500
+            );
         }
     }
 
@@ -236,15 +216,15 @@ class UCMM_REST_API {
      *
      * @param WP_REST_Request $request
      * @return WP_REST_Response
-     * 
+     *
      * @since 3.0.0
      */
     public function ucmm_get_user_roles( $request ) {
         try {
             global $wp_roles;
-            
+
             if ( ! isset( $wp_roles ) ) {
-                $wp_roles = new WP_Roles();
+                $wp_roles = wp_roles();
             }
 
             $roles = array();
@@ -270,22 +250,85 @@ class UCMM_REST_API {
      *
      * @param array $settings
      * @return array
-     * 
+     *
      * @since 3.0.0
+     * @version 3.1.0
      */
     public function sanitize_settings( $settings ) {
-        if ( !is_array( $settings ) ) {
+        if ( ! is_array( $settings ) ) {
             return array();
         }
 
+        return $this->ucmm_sanitize_settings_fields( $settings );
+    }
+
+    /**
+     * Convert REST boolean settings to on/off option values.
+     *
+     * @param mixed $value Raw setting value.
+     * @return string
+     * @since 3.1.0
+     */
+    private function ucmm_map_on_off_setting( $value ) {
+        return ( isset( $value ) && $value ) ? 'on' : 'off';
+    }
+
+    /**
+     * Sanitize an array of page IDs from REST input.
+     *
+     * @param mixed $value Raw page ID list.
+     * @return array
+     * @since 3.1.0
+     */
+    private function ucmm_sanitize_page_id_list( $value ) {
+        if ( ! isset( $value ) || ! is_array( $value ) ) {
+            return array();
+        }
+
+        return array_map( 'intval', $value );
+    }
+
+    /**
+     * Build the settings array stored in ucmm_wpbrigade_setting.
+     *
+     * @param array $new_settings REST settings payload.
+     * @return array
+     * @since 3.1.0
+     */
+    private function ucmm_prepare_settings_for_save( $new_settings ) {
+        $enable_on = sanitize_key( $new_settings['ucmm-enable-on'] ?? 'whole-site' );
+
+        $settings_to_save = array(
+            'ucmm-status'         => $this->ucmm_map_on_off_setting( $new_settings['ucmm-status'] ?? null ),
+            'ucmm-enable-on'      => in_array( $enable_on, array( 'whole-site', 'specific-page' ), true ) ? $enable_on : 'whole-site',
+            'ucmm-exclude-pages'  => $this->ucmm_map_on_off_setting( $new_settings['ucmm-exclude-pages'] ?? null ),
+            'ucmm-excluded-pages' => $this->ucmm_sanitize_page_id_list( $new_settings['ucmm-excluded-pages'] ?? null ),
+            'ucmm-specific-pages' => $this->ucmm_sanitize_page_id_list( $new_settings['ucmm-specific-pages'] ?? null ),
+            'ucmm-uninstall'      => $this->ucmm_map_on_off_setting( $new_settings['ucmm-uninstall'] ?? null ),
+            'ucmm-enable'         => array(),
+        );
+
+        if ( isset( $new_settings['ucmm-enable'] ) && is_array( $new_settings['ucmm-enable'] ) ) {
+            $settings_to_save['ucmm-enable'] = $new_settings['ucmm-enable'];
+        }
+
+        return $settings_to_save;
+    }
+
+    /**
+     * Sanitize incoming REST settings fields.
+     *
+     * @param array $settings Raw settings.
+     * @return array
+     * @since 3.1.0
+     */
+    private function ucmm_sanitize_settings_fields( $settings ) {
         $sanitized = array();
 
-        // Sanitize ucmm-status
         if ( isset( $settings['ucmm-status'] ) ) {
             $sanitized['ucmm-status'] = (bool) $settings['ucmm-status'];
         }
 
-        // Sanitize ucmm-enable-on
         if ( isset( $settings['ucmm-enable-on'] ) ) {
             $enable_on = sanitize_key( $settings['ucmm-enable-on'] );
             $sanitized['ucmm-enable-on'] = in_array( $enable_on, array( 'whole-site', 'specific-page' ), true )
@@ -293,35 +336,44 @@ class UCMM_REST_API {
                 : 'whole-site';
         }
 
-        // Sanitize ucmm-exclude-pages
         if ( isset( $settings['ucmm-exclude-pages'] ) ) {
             $sanitized['ucmm-exclude-pages'] = (bool) $settings['ucmm-exclude-pages'];
         }
 
-        // Sanitize ucmm-excluded-pages
         if ( isset( $settings['ucmm-excluded-pages'] ) && is_array( $settings['ucmm-excluded-pages'] ) ) {
             $sanitized['ucmm-excluded-pages'] = array_map( 'intval', $settings['ucmm-excluded-pages'] );
         }
 
-        // Sanitize ucmm-specific-pages
         if ( isset( $settings['ucmm-specific-pages'] ) && is_array( $settings['ucmm-specific-pages'] ) ) {
             $sanitized['ucmm-specific-pages'] = array_map( 'intval', $settings['ucmm-specific-pages'] );
         }
 
-        // Sanitize ucmm-uninstall
         if ( isset( $settings['ucmm-uninstall'] ) ) {
             $sanitized['ucmm-uninstall'] = (bool) $settings['ucmm-uninstall'];
         }
 
-        // Sanitize ucmm-enable
         if ( isset( $settings['ucmm-enable'] ) && is_array( $settings['ucmm-enable'] ) ) {
-            $sanitized['ucmm-enable'] = array();
-            foreach ( $settings['ucmm-enable'] as $key => $value ) {
-                $sanitized_key = sanitize_key( $key );
-                $sanitized_value = sanitize_text_field( $value );
-                if ( !empty( $sanitized_key ) && !empty( $sanitized_value ) ) {
-                    $sanitized['ucmm-enable'][ $sanitized_key ] = $sanitized_value;
-                }
+            $sanitized['ucmm-enable'] = $this->ucmm_sanitize_role_enable_map( $settings['ucmm-enable'] );
+        }
+
+        return $sanitized;
+    }
+
+    /**
+     * Sanitize role exemption map from REST input.
+     *
+     * @param array $enable Raw role enable values.
+     * @return array
+     * @since 3.1.0
+     */
+    private function ucmm_sanitize_role_enable_map( $enable ) {
+        $sanitized = array();
+
+        foreach ( $enable as $key => $value ) {
+            $sanitized_key   = sanitize_key( $key );
+            $sanitized_value = sanitize_text_field( $value );
+            if ( ! empty( $sanitized_key ) && ! empty( $sanitized_value ) ) {
+                $sanitized[ $sanitized_key ] = $sanitized_value;
             }
         }
 
@@ -333,13 +385,13 @@ class UCMM_REST_API {
      *
      * @param WP_REST_Request $request
      * @return WP_REST_Response
-     * 
+     *
      * @since 3.0.0
      */
     public function get_pages_and_posts( $request ) {
         try {
             $pages_and_posts = array();
-            
+
             // Get all published pages
             $pages = get_posts( array(
                 'post_type' => 'page',
@@ -348,7 +400,7 @@ class UCMM_REST_API {
                 'orderby' => 'title',
                 'order' => 'ASC'
             ) );
-            
+
             // Get all published posts
             $posts = get_posts( array(
                 'post_type' => 'post',
@@ -357,7 +409,7 @@ class UCMM_REST_API {
                 'orderby' => 'title',
                 'order' => 'ASC'
             ) );
-            
+
             // Format pages
             foreach ( $pages as $page ) {
                 $pages_and_posts[] = array(
@@ -367,7 +419,7 @@ class UCMM_REST_API {
                     'url' => get_permalink( $page->ID )
                 );
             }
-            
+
             // Format posts
             foreach ( $posts as $post ) {
                 $pages_and_posts[] = array(
@@ -392,7 +444,7 @@ class UCMM_REST_API {
     }
 }
 
-endif;
+}
 
 // Initialize the REST API
-new UCMM_REST_API();
+$GLOBALS['ucmm_rest_api'] = new UCMM_REST_API();

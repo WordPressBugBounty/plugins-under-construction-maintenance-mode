@@ -5,11 +5,11 @@
  *
  * @since 1.0.0
  */
-if ( !class_exists( 'UCMM_WPBrigade_Setting' ) ) :
+if ( ! class_exists( 'UCMM_WPBrigade_Setting' ) ) {
 
 class UCMM_WPBrigade_Setting {
 
-    function __construct() {
+	public function __construct() {
 
       add_action( 'admin_menu', array( $this, 'ucmm_wpbrigade_setting_menu' ) );
       add_action( 'wp_ajax_ucmm_help', array( $this, 'download_help' ) );
@@ -21,17 +21,28 @@ class UCMM_WPBrigade_Setting {
      * @version 3.0.0
      * @return void
      */
-    function ucmm_wpbrigade_setting_menu() {
+	public function ucmm_wpbrigade_setting_menu() {
 
-      add_menu_page( __( 'Under Construction', 'ucmm-wpbrigade' ), __( 'Under Construction', 'ucmm-wpbrigade' ), 'manage_options', "ucmm_settings", '__return_null', '', 50 );
+      $menu_icon = UCMM_WPBRIGADE_DIR_URL . 'img/ucm-logo-menu-icons.svg';
+
+      add_menu_page(
+        __( 'Under Construction', 'ucmm-wpbrigade' ),
+        __( 'Under Construction', 'ucmm-wpbrigade' ),
+        'manage_options',
+        'ucmm_settings',
+        '__return_null',
+        $menu_icon,
+        50
+      );
 
       $settings_page = add_submenu_page( 'ucmm_settings', __( 'Settings', 'ucmm-wpbrigade' ), __( 'Settings', 'ucmm-wpbrigade' ), 'manage_options', "ucmm_settings", array( $this, 'plugin_page' ) );
 
       add_submenu_page( 'ucmm_settings', __( 'Customizer', 'ucmm-wpbrigade' ), __( 'Customizer', 'ucmm-wpbrigade' ), 'manage_options', "under-construction-maintenance-mode", '__return_null' );
-      add_submenu_page( 'ucmm_settings', __( 'Help', 'ucmm-wpbrigade' ), __( 'Help', 'ucmm-wpbrigade' ), 'manage_options', 'ucmm-help', array( $this, 'ucmm_help_page' ) );
+      $help_page = add_submenu_page( 'ucmm_settings', __( 'Help', 'ucmm-wpbrigade' ), __( 'Help', 'ucmm-wpbrigade' ), 'manage_options', 'ucmm-help', array( $this, 'ucmm_help_page' ) );
 
       // Enqueue React assets only on our settings page
       add_action( 'load-' . $settings_page, array( $this, 'ucmm_enqueue_react_assets' ) );
+      add_action( 'load-' . $help_page, array( $this, 'ucmm_enqueue_help_page_assets' ) );
 
     }
 
@@ -43,7 +54,7 @@ class UCMM_WPBrigade_Setting {
      * @version 3.0.0
      * @return void
      */
-    function plugin_page() {
+    public function plugin_page() {
 
       echo '<div class="ucmm-settings-notices">';
       /**
@@ -73,7 +84,7 @@ class UCMM_WPBrigade_Setting {
       $ucmm_banner_rendered = true;
 
       echo '<div class="ucmm-settings-banner-wrap">';
-      include UCMM_WPBRIGADE_DIR_PATH . 'includes/settings-banner.php';
+      include_once UCMM_WPBRIGADE_DIR_PATH . 'includes/settings-banner.php';
       echo '</div>';
     }
 
@@ -83,8 +94,9 @@ class UCMM_WPBrigade_Setting {
      * @version 3.0.0
      * @return void
      */
-    function ucmm_enqueue_react_assets() {
+    public function ucmm_enqueue_react_assets() {
 
+      add_filter( 'admin_body_class', array( $this, 'ucmm_admin_body_class' ) );
       add_action( 'admin_notices', array( $this, 'ucmm_render_settings_banner' ), 1 );
 
       $build_js = UCMM_WPBRIGADE_DIR_PATH . 'build/index.js';
@@ -96,7 +108,7 @@ class UCMM_WPBrigade_Setting {
 
       // Enqueue React build assets
       $asset_file = UCMM_WPBRIGADE_DIR_PATH . 'build/index.asset.php';
-      $asset_data = file_exists( $asset_file ) ? require( $asset_file ) : array( 'dependencies' => array(), 'version' => UCMM_WPBRIGADE_VERSION );
+      $asset_data = file_exists( $asset_file ) ? require_once $asset_file : array( 'dependencies' => array(), 'version' => UCMM_WPBRIGADE_VERSION );
 
       wp_enqueue_script(
         'ucmm-react-settings',
@@ -108,9 +120,9 @@ class UCMM_WPBrigade_Setting {
 
       wp_enqueue_style(
         'ucmm-inter-font',
-        'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap', // phpcs:ignore
+        UCMM_WPBRIGADE_DIR_URL . 'assets/css/inter.css',
         array(),
-        null
+        UCMM_WPBRIGADE_VERSION
       );
 
       wp_enqueue_style(
@@ -137,11 +149,33 @@ class UCMM_WPBrigade_Setting {
     }
 
     /**
+     * Register shared admin assets for the Help page.
+     *
+     * @return void
+     * @since 3.1.0
+     */
+    public function ucmm_enqueue_help_page_assets() {
+      add_filter( 'admin_body_class', array( $this, 'ucmm_admin_body_class' ) );
+      add_action( 'admin_notices', array( $this, 'ucmm_render_settings_banner' ), 1 );
+    }
+
+    /**
+     * Shared body class for UCMM admin screens (Settings, Help).
+     *
+     * @param string $classes Space-separated admin body classes.
+     * @return string
+     * @since 3.1.0
+     */
+    public function ucmm_admin_body_class( $classes ) {
+      return $classes . ' ucmm-admin-page';
+    }
+
+    /**
      * Warn when the React settings build is missing.
      *
      * @return void
      */
-    function ucmm_missing_build_notice() {
+    public function ucmm_missing_build_notice() {
       echo '<div class="notice notice-error"><p>';
       echo esc_html__(
         'Under Construction settings UI could not load because build/index.js is missing.
@@ -157,15 +191,16 @@ class UCMM_WPBrigade_Setting {
     /**
      * get info
      * @since 1.0.5
+     * @version 3.1.0
      */
     public function ucmm_help_page() {
 
-		include UCMM_WPBRIGADE_DIR_PATH . 'classes/ucmm-logs.php';
+		include_once UCMM_WPBRIGADE_DIR_PATH . 'classes/ucmm-logs.php';
 
 		$support_text = sprintf(
 			/* translators: 1: opening anchor tag, 2: closing anchor tag */
 			__( 'Free support is available on the %1$splugin support forums%2$s.', 'ucmm-wpbrigade' ),
-			'<a href="https://wordpress.org/support/plugin/under-construction-maintenance-mode" target="_blank" rel="noopener noreferrer">',
+			'<a href="https://wordpress.org/support/plugin/under-construction-maintenance-mode/" target="_blank" rel="noopener noreferrer">',
 			'</a>'
 		);
 
@@ -222,7 +257,7 @@ class UCMM_WPBrigade_Setting {
 							</span>
 							<div
 								class="ucmm-notice ucmm-notice--inline ucmm-notice-success ucmm-log-file-text"
-								role="status"
+								aria-live="polite"
 								aria-hidden="true"
 							>
 								<p><?php esc_html_e( 'Under Construction Log File Downloaded Successfully!', 'ucmm-wpbrigade' ); ?></p>
@@ -237,6 +272,7 @@ class UCMM_WPBrigade_Setting {
     /**
      * call back function of download help ajax
      * @since 1.0.5
+     * @version 3.1.0
      */
      public function download_help(){
 
@@ -246,7 +282,7 @@ class UCMM_WPBrigade_Setting {
          wp_die( 'error' );
        }
 
-       include UCMM_WPBRIGADE_DIR_PATH . 'classes/ucmm-logs.php';
+       include_once UCMM_WPBRIGADE_DIR_PATH . 'classes/ucmm-logs.php';
        echo Uccm_Logs_Info::get_sysinfo();
        wp_die();
      }
@@ -254,4 +290,4 @@ class UCMM_WPBrigade_Setting {
 
 
 
-endif;
+}

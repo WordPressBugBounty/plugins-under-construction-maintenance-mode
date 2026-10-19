@@ -1,0 +1,946 @@
+# Copyright (C) 2026 WPBrigade
+# This file is distributed under the same license as the Under Construction & Maintenance Mode plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Under Construction & Maintenance Mode 3.1.0\n"
+"Report-Msgid-Bugs-To: "
+"https://wordpress.org/support/plugin/under-construction-maintenance-mode\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-22T12:35:39+00:00\n"
+"PO-Revision-Date: 2026-10-12 09:08+0000\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: ucmm-wpbrigade\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: it-IT\n"
+
+#: under-construction-maintenance-mode.php
+#. Plugin Name of the plugin
+msgid "Under Construction & Maintenance Mode"
+msgstr "In costruzione & Modalità di manutenzione"
+
+#: under-construction-maintenance-mode.php
+#. Plugin URI of the plugin
+msgid ""
+"https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/"
+"?utm_source=ucmm-org&utm_medium=plugin-url-link"
+msgstr ""
+"https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/"
+"?utm_source=ucmm-org&utm_medium=plugin-url-link"
+
+#: under-construction-maintenance-mode.php
+#. Description of the plugin
+msgid ""
+"This plugin will Display an Under Construction, Maintenance Mode or Coming "
+"Soon landing Page that takes 5 seconds to setup, while you're doing "
+"maintenance work on your site."
+msgstr ""
+"Questo plugin mostrerà una pagina di atterraggio In costruzione, Modalità "
+"di manutenzione o In arrivo che richiede 5 secondi per essere configurata, "
+"mentre stai eseguendo lavori di manutenzione sul tuo sito."
+
+#: under-construction-maintenance-mode.php
+#. Author of the plugin
+msgid "WPBrigade"
+msgstr "WPBrigade"
+
+#: under-construction-maintenance-mode.php
+#. Author URI of the plugin
+msgid "https://www.WPBrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link"
+msgstr "https://www.WPBrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link"
+
+#: classes/customizer.php:50
+#: classes/ucmm-wpbrigade-setup.php:29
+#: classes/ucmm-wpbrigade-setup.php:30
+msgid "Under Construction"
+msgstr "In costruzione"
+
+#: classes/customizer.php:51
+msgid "Customize Your WordPress Under Construction Page :)"
+msgstr "Personalizza la tua pagina di WordPress in costruzione :)"
+
+#: classes/customizer.php:62
+msgid "Logo"
+msgstr "Logo"
+
+#: classes/customizer.php:63
+msgid "Customize Your Logo"
+msgstr "Personalizza il tuo logo"
+
+#: classes/customizer.php:85
+msgid "Logo Image:"
+msgstr "Immagine del logo:"
+
+#: classes/customizer.php:96
+msgid "Logo Width:"
+msgstr "Larghezza del logo:"
+
+#: classes/customizer.php:97
+msgid "Logo Height:"
+msgstr "Altezza del logo:"
+
+#: classes/customizer.php:98
+msgid "Padding Bottom:"
+msgstr "Padding inferiore:"
+
+#: classes/customizer.php:99
+msgid "Logo URL:"
+msgstr "URL del logo:"
+
+#: classes/customizer.php:100
+msgid "Logo Hover Title:"
+msgstr "Titolo al passaggio del logo:"
+
+#: classes/customizer.php:103
+msgid "e.g. 320 (considered as 320px) or 40%"
+msgstr "ad es. 320 (considerato come 320px) o 40%"
+
+#: classes/customizer.php:104
+msgid "e.g. 120 (considered as 120px) or auto"
+msgstr "ad es. 120 (considerato come 120px) o auto"
+
+#: classes/customizer.php:144
+#: classes/customizer.php:240
+msgid "Background"
+msgstr "Sfondo"
+
+#: classes/customizer.php:167
+msgid "Background Color:"
+msgstr "Colore di sfondo:"
+
+#: classes/customizer.php:168
+msgid ""
+"Used when the background image is removed. The background image takes "
+"priority when both are set."
+msgstr ""
+"Utilizzato quando l'immagine di sfondo è rimossa. L'immagine di sfondo ha "
+"la priorità quando entrambe sono impostate."
+
+#: classes/customizer.php:192
+msgid "Background Image:"
+msgstr "Immagine di sfondo:"
+
+#: classes/customizer.php:216
+msgid "Vector Image:"
+msgstr "Immagine vettoriale:"
+
+#: classes/customizer.php:241
+msgid "Customize the background."
+msgstr "Personalizza lo sfondo."
+
+#: classes/customizer.php:265
+msgid "Background Image Size:"
+msgstr "Dimensione dell'immagine di sfondo:"
+
+#: classes/customizer.php:295
+msgid "Background Repeat:"
+msgstr "Ripetizione dello sfondo:"
+
+#: classes/customizer.php:326
+msgid "Background Position:"
+msgstr "Posizione dello sfondo:"
+
+#: classes/customizer.php:359
+msgid "Background Attachment:"
+msgstr "Attacco dello sfondo:"
+
+#: classes/customizer.php:364
+msgid "Scroll"
+msgstr "Scorrere"
+
+#: classes/customizer.php:365
+msgid "Fixed (stick on scroll)"
+msgstr "Fisso (rimane durante lo scorrimento)"
+
+#: classes/customizer.php:376
+msgid "Text Section"
+msgstr "Sezione di testo"
+
+#: classes/customizer.php:386
+#: ucmm-customize.php:878
+#: under-construction-maintenance-mode.php:656
+msgid "COMING SOON"
+msgstr "PROSSIMAMENTE"
+
+#: classes/customizer.php:397
+msgid "Header Text"
+msgstr "Testo dell'intestazione"
+
+#: classes/customizer.php:422
+msgid "Header Text Color:"
+msgstr "Colore del testo dell'intestazione:"
+
+#: classes/customizer.php:432
+#: ucmm-customize.php:887
+#: under-construction-maintenance-mode.php:657
+msgid "We're not quite ready yet, Something is coming very soon"
+msgstr "Non siamo ancora del tutto pronti, Qualcosa sta arrivando molto presto"
+
+#: classes/customizer.php:449
+msgid "Subheading Text"
+msgstr "Testo del sottotitolo"
+
+#: classes/customizer.php:450
+msgid "A new experience. You can use HTML tags here."
+msgstr "Una nuova esperienza. Puoi usare i tag HTML qui."
+
+#: classes/customizer.php:474
+msgid "Subheading Text Color:"
+msgstr "Colore del testo del sottotitolo:"
+
+#: classes/customizer.php:489
+msgid "Show Some Love"
+msgstr "Mostra un po' d'amore"
+
+#: classes/customizer.php:511
+msgid ""
+"Please help others learn about this free plugin by placing a small link in "
+"the footer. Thank you very much!"
+msgstr ""
+"Per favore, aiuta gli altri a conoscere questo plugin gratuito inserendo un "
+"piccolo link nel footer. Grazie mille!"
+
+#: classes/customizer.php:539
+msgid "Position:"
+msgstr "Posizione:"
+
+#: classes/customizer.php:544
+#: classes/customizer/class-ucmm-social-icons-position-control.php:46
+msgid "Right"
+msgstr "Destra"
+
+#: classes/customizer.php:545
+#: classes/customizer/class-ucmm-social-icons-position-control.php:48
+msgid "Left"
+msgstr "Sinistra"
+
+#: classes/customizer.php:546
+msgid "Center"
+msgstr "Centro"
+
+#: classes/customizer.php:572
+msgid "Text Color:"
+msgstr "Colore del testo:"
+
+#: classes/customizer.php:596
+msgid "Hover Color:"
+msgstr "Colore al passaggio del mouse:"
+
+#: classes/customizer.php:597
+msgid "Link color when visitors hover over the WPBrigade credit."
+msgstr ""
+"Colore del link quando i visitatori passano il mouse sopra il credito "
+"WPBrigade."
+
+#: classes/customizer.php:611
+msgid "Facebook Link:"
+msgstr "Link di Facebook:"
+
+#: classes/customizer.php:612
+msgid "Twitter Link:"
+msgstr "Link di Twitter:"
+
+#: classes/customizer.php:613
+msgid "Linkedin Link:"
+msgstr "Link di Linkedin:"
+
+#: classes/customizer.php:614
+msgid "Google Plus Link:"
+msgstr "Link di Google Plus:"
+
+#: classes/customizer.php:615
+msgid "YouTube Link:"
+msgstr "Link di YouTube:"
+
+#: classes/customizer.php:616
+msgid "Instagram Link:"
+msgstr "Link di Instagram:"
+
+#: classes/customizer.php:617
+msgid "Pinterest Link:"
+msgstr "Link di Pinterest:"
+
+#: classes/customizer.php:618
+msgid "Codepen Link:"
+msgstr "Link di Codepen:"
+
+#: classes/customizer.php:624
+msgid "Add Social Accounts"
+msgstr "Aggiungi account social"
+
+#: classes/customizer.php:653
+msgid "https://www."
+msgstr "https://www."
+
+#: classes/customizer.php:676
+msgid "Icon Styling"
+msgstr "Stile dell'icona"
+
+#: classes/customizer.php:677
+msgid "Customize the icon style."
+msgstr "Personalizza lo stile dell'icona."
+
+#: classes/customizer.php:703
+msgid "Icons Style"
+msgstr "Stile delle icone"
+
+#: classes/customizer.php:709
+msgid "Classic Icons"
+msgstr "Icone classiche"
+
+#: classes/customizer.php:710
+msgid "New Icons"
+msgstr "Nuove Icone"
+
+#: classes/customizer.php:743
+msgid "Social Icons Order"
+msgstr "Ordine delle Icone Social"
+
+#: classes/customizer.php:744
+msgid "Drag networks to change the order they appear on the page."
+msgstr "Trascina le reti per cambiare l'ordine in cui appaiono nella pagina."
+
+#: classes/customizer.php:773
+msgid "Social Icons Position"
+msgstr "Posizione delle Icone Social"
+
+#: classes/customizer.php:774
+msgid ""
+"Place the icon strip at the top, sides, or bottom of the page. On small "
+"screens, side positions stack under the main content."
+msgstr ""
+"Posiziona la striscia delle icone in alto, ai lati o in basso nella pagina. "
+"Su schermi piccoli, le posizioni laterali si sovrappongono al contenuto "
+"principale."
+
+#: classes/customizer.php:788
+msgid "Custom CSS"
+msgstr "CSS Personalizzato"
+
+#: classes/customizer.php:809
+msgid "Customize CSS"
+msgstr "Personalizza CSS"
+
+#: classes/customizer.php:813
+msgid "You can add your custom CSS here."
+msgstr "Puoi aggiungere il tuo CSS personalizzato qui."
+
+#: classes/customizer.php:828
+msgid "SEO Title:"
+msgstr "Titolo SEO:"
+
+#: classes/customizer.php:829
+msgid "SEO Description:"
+msgstr "Descrizione SEO:"
+
+#: classes/customizer.php:830
+msgid "SEO URL:"
+msgstr "URL SEO:"
+
+#: classes/customizer.php:831
+msgid "SEO Site Name:"
+msgstr "Nome Sito SEO:"
+
+#: classes/customizer.php:832
+msgid "SEO Author Name:"
+msgstr "Nome Autore SEO:"
+
+#: classes/customizer.php:833
+msgid "SEO Keywords:"
+msgstr "Parole Chiave SEO:"
+
+#: classes/customizer.php:839
+msgid "SEO Configuration"
+msgstr "Configurazione SEO"
+
+#: classes/customizer.php:878
+#: classes/customizer.php:899
+msgid "Google Analytics Tracking Code"
+msgstr "Codice di Monitoraggio Google Analytics"
+
+#: classes/customizer.php:904
+msgid "Paste your Google Analytics tracking code here."
+msgstr "Incolla qui il tuo codice di monitoraggio Google Analytics."
+
+#: classes/customizer.php:918
+#. translators: 1: opening anchor tag, 2: closing anchor tag
+msgid ""
+"Please set your WordPress %1$stime zone%2$s before creating a maintenance "
+"schedule."
+msgstr ""
+"Imposta il tuo %1$stempo di WordPress%2$s prima di creare un programma di "
+"manutenzione."
+
+#: classes/customizer.php:926
+msgid "Schedule Maintenance"
+msgstr "Pianifica Manutenzione"
+
+#: classes/customizer.php:945
+msgid "Show Maintenance Schedule"
+msgstr "Mostra Programma di Manutenzione"
+
+#: classes/customizer.php:967
+msgid "Start Maintenance Mode From"
+msgstr "Inizia la modalità di manutenzione da"
+
+#: classes/customizer.php:970
+#: classes/customizer.php:997
+#. translators: %s: WordPress site timezone.
+msgid "WordPress time zone: %s"
+msgstr "Fuso orario di WordPress: %s"
+
+#: classes/customizer.php:994
+msgid "End Maintenance Mode At"
+msgstr "Termina la modalità di manutenzione a"
+
+#: classes/customizer.php:1022
+msgid "Color"
+msgstr "Colore"
+
+#: classes/customizer.php:1023
+msgid "Color used for the maintenance countdown timer."
+msgstr "Colore utilizzato per il timer del conto alla rovescia della manutenzione."
+
+#: classes/customizer.php:1256
+#: under-construction-maintenance-mode.php:670
+#. translators: 1: social network field label, 2: example domain
+#. translators: 1: social network name, 2: example domain
+msgid "Please enter a valid URL for %1$s (e.g. https://%2$s/your-profile)."
+msgstr ""
+"Si prega di inserire un'URL valida per %1$s (ad es. "
+"https://%2$s/your-profile)."
+
+#: classes/customizer.php:1345
+#: under-construction-maintenance-mode.php:663
+msgid "End time must be later than the start time."
+msgstr "L'ora di fine deve essere successiva all'ora di inizio."
+
+#: classes/customizer/class-ucmm-group-control.php:61
+msgid "Info:"
+msgstr "Info:"
+
+#: classes/customizer/class-ucmm-social-icons-order-control.php:60
+msgid "Social icons order"
+msgstr "Ordine delle icone social"
+
+#: classes/customizer/class-ucmm-social-icons-position-control.php:45
+msgid "Top"
+msgstr "In alto"
+
+#: classes/customizer/class-ucmm-social-icons-position-control.php:47
+msgid "Bottom"
+msgstr "In basso"
+
+#: classes/customizer/class-ucmm-social-icons-position-control.php:57
+msgid "Social icons position"
+msgstr "Posizione delle icone social"
+
+#: classes/plugin-meta.php:42
+msgid "Vote!"
+msgstr "Vota!"
+
+#: classes/plugin-meta.php:43
+msgid "Rate"
+msgstr "Valuta"
+
+#: classes/plugin-meta.php:63
+msgid "%1$s Settings %2$s | %3$s Customize %4$s"
+msgstr "%1$s Impostazioni %2$s | %3$s Personalizza %4$s"
+
+#: classes/plugin-meta.php:132
+msgid "Under Construction & Maintenance Mode Logo"
+msgstr "Logo in modalità di costruzione & manutenzione"
+
+#: classes/plugin-meta.php:135
+msgid "Leave A Review?"
+msgstr "Lascia una recensione?"
+
+#: classes/plugin-meta.php:136
+msgid ""
+"We hope you've enjoyed using Under Construction & Maintenance Mode! Would "
+"you consider leaving us a review on WordPress.org?"
+msgstr ""
+"Speriamo che ti sia piaciuto utilizzare la modalità \"Sotto Costruzione\" & "
+"\"Modalità di Manutenzione\"! Considereresti di lasciarci una recensione su "
+"WordPress.org?"
+
+#: classes/plugin-meta.php:138
+msgid "Sure! I'd love to!"
+msgstr "Certo! Mi piacerebbe!"
+
+#: classes/plugin-meta.php:139
+msgid "I've already left a review"
+msgstr "Ho già lasciato una recensione"
+
+#: classes/plugin-meta.php:140
+msgid "Maybe Later"
+msgstr "Forse più tardi"
+
+#: classes/plugin-meta.php:141
+msgid "Never show again"
+msgstr "Non mostrare mai più"
+
+#: classes/ucmm-rest-api.php:184
+msgid "Invalid settings data provided."
+msgstr "Dati delle impostazioni forniti non validi."
+
+#: classes/ucmm-rest-api.php:193
+msgid "Settings updated successfully."
+msgstr "Impostazioni aggiornate con successo."
+
+#: classes/ucmm-rest-api.php:194
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
+
+#: classes/ucmm-rest-api.php:207
+msgid "Error saving settings: %s"
+msgstr "Errore nel salvataggio delle impostazioni: %s"
+
+#: classes/ucmm-wpbrigade-setup.php:38
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: classes/ucmm-wpbrigade-setup.php:40
+#: src/SettingsLoad.jsx:341
+msgid "Customizer"
+msgstr "Personalizzatore"
+
+#: classes/ucmm-wpbrigade-setup.php:41
+msgid "Help"
+msgstr "Aiuto"
+
+#: classes/ucmm-wpbrigade-setup.php:180
+msgid ""
+"Under Construction settings UI could not load because build/index.js is "
+"missing.\n"
+"        Run npm install && npm run build in the plugin directory."
+msgstr ""
+"L'interfaccia delle impostazioni in costruzione non ha potuto essere "
+"caricata perché manca build/index.js.\n"
+"        Esegui npm install && npm run build nella directory del plugin."
+
+#: classes/ucmm-wpbrigade-setup.php:202
+#. translators: 1: opening anchor tag, 2: closing anchor tag
+msgid "Free support is available on the %1$splugin support forums%2$s."
+msgstr "Il supporto gratuito è disponibile nei %1$sforum di supporto del plugin%2$s."
+
+#: classes/ucmm-wpbrigade-setup.php:209
+#. translators: %s: link to contact page
+msgid "Found a bug or have a feature request? Please submit an issue %s!"
+msgstr ""
+"Hai trovato un bug o hai una richiesta di funzionalità? Ti preghiamo di "
+"inviare un problema %s!"
+
+#: classes/ucmm-wpbrigade-setup.php:210
+msgid "here"
+msgstr "qui"
+
+#: classes/ucmm-wpbrigade-setup.php:221
+msgid "Help & Troubleshooting"
+msgstr "Aiuto & Risoluzione dei problemi"
+
+#: classes/ucmm-wpbrigade-setup.php:232
+#: under-construction-maintenance-mode.php:743
+msgid "Copy system info"
+msgstr "Copia informazioni di sistema"
+
+#: classes/ucmm-wpbrigade-setup.php:239
+#: under-construction-maintenance-mode.php:741
+msgid "Copy"
+msgstr "Copia"
+
+#: classes/ucmm-wpbrigade-setup.php:253
+msgid "Download Log File"
+msgstr "Scarica file di log"
+
+#: classes/ucmm-wpbrigade-setup.php:263
+msgid "Under Construction Log File Downloaded Successfully!"
+msgstr "File di log in costruzione scaricato con successo!"
+
+#: includes/settings-banner.php:20
+#: ucmm-customize.php:202
+msgid "Under Construction Logo"
+msgstr "Logo in costruzione"
+
+#: includes/settings-banner.php:34
+msgid "Support"
+msgstr "Supporto"
+
+#: includes/settings-banner.php:45
+msgid "Documentation"
+msgstr "Documentazione"
+
+#: ucmm-customize.php:896
+#: ucmm-customize.php:975
+#: under-construction-maintenance-mode.php:664
+msgid ""
+"End time must be later than the start time. This schedule cannot run until "
+"corrected."
+msgstr ""
+"L'ora di fine deve essere successiva all'ora di inizio. Questo programma "
+"non può essere eseguito fino a quando non viene corretto."
+
+#: ucmm-customize.php:899
+#: ucmm-customize.php:977
+#: under-construction-maintenance-mode.php:666
+msgid ""
+"Maintenance schedule has been expired. Please update the time or turn it "
+"off."
+msgstr ""
+"Il programma di manutenzione è scaduto. Si prega di aggiornare l'orario o "
+"disattivarlo."
+
+#: ucmm-customize.php:901
+#: ucmm-customize.php:978
+#: under-construction-maintenance-mode.php:667
+msgid ""
+"Website is now LIVE! will be redirected to homepage shortly. If not, please "
+"refresh the page."
+msgstr ""
+"Il sito web è ora ATTIVO! verrai reindirizzato alla homepage a breve. Se "
+"non lo fai, aggiorna la pagina."
+
+#: ucmm-customize.php:904
+#: ucmm-customize.php:979
+#: under-construction-maintenance-mode.php:665
+msgid ""
+"Maintenance has not started yet. The countdown timer will begin at the "
+"scheduled start time."
+msgstr ""
+"La manutenzione non è ancora iniziata. Il timer del conto alla rovescia "
+"inizierà all'orario di inizio programmato."
+
+#: ucmm-customize.php:909
+#: ucmm-customize.php:1037
+msgid "Days"
+msgstr "Giorni"
+
+#: ucmm-customize.php:913
+#: ucmm-customize.php:1038
+msgid "Hours"
+msgstr "Ore"
+
+#: ucmm-customize.php:917
+#: ucmm-customize.php:1039
+msgid "Mins"
+msgstr "Minuti"
+
+#: ucmm-customize.php:921
+#: ucmm-customize.php:1040
+msgid "Secs"
+msgstr "Secondi"
+
+#: ucmm-customize.php:953
+msgid "Construction vector"
+msgstr "Vettore di costruzione"
+
+#: ucmm-customize.php:960
+msgid "Powered by:"
+msgstr "Sviluppato da:"
+
+#: under-construction-maintenance-mode.php:170
+msgid "Activate"
+msgstr "Attiva"
+
+#: under-construction-maintenance-mode.php:742
+msgid "Copied!"
+msgstr "Copiato!"
+
+#: under-construction-maintenance-mode.php:773
+msgid "Under Construction mode Enabled"
+msgstr "Modalità Sotto Costruzione Attivata"
+
+#: src/SettingFields.jsx:175
+#. translators: %d: number of selected pages or posts
+msgid "%d item selected"
+msgid_plural "%d items selected"
+msgstr[0] "%d elemento selezionato"
+msgstr[1] "%d elementi selezionati"
+
+#: src/SettingFields.jsx:189
+#. translators: %s: field label
+msgid "Selected: %s"
+msgstr "Selezionato: %s"
+
+#: src/SettingFields.jsx:203
+#. translators: %s: page or post title
+msgid "Remove %s"
+msgstr "Rimuovi %s"
+
+#: src/SettingFields.jsx:229
+#. translators: 1: field label, 2: current selection summary
+msgid "%1$s. %2$s"
+msgstr "%1$s. %2$s"
+
+#: src/SettingFields.jsx:238
+msgid "Close page list"
+msgstr "Chiudi elenco delle pagine"
+
+#: src/SettingFields.jsx:239
+msgid "Open page list"
+msgstr "Apri elenco delle pagine"
+
+#: src/SettingFields.jsx:254
+msgid "Search pages and posts"
+msgstr "Cerca pagine e post"
+
+#: src/SettingFields.jsx:255
+msgid "Search pages..."
+msgstr "Cerca pagine..."
+
+#: src/SettingFields.jsx:309
+msgid "No pages found"
+msgstr "Nessuna pagina trovata"
+
+#: src/SettingFields.jsx:364
+msgid "Activate:"
+msgstr "Attiva:"
+
+#: src/SettingFields.jsx:383
+msgid "Turn on maintenance mode for your site."
+msgstr "Attiva la modalità di manutenzione per il tuo sito."
+
+#: src/SettingFields.jsx:392
+msgid "Enable On:"
+msgstr "Abilita il:"
+
+#: src/SettingFields.jsx:396
+msgid "Enable maintenance mode on"
+msgstr "Abilita la modalità di manutenzione su"
+
+#: src/SettingFields.jsx:415
+msgid "Entire Site"
+msgstr "Intero Sito"
+
+#: src/SettingFields.jsx:430
+msgid "Exclude specific pages"
+msgstr "Escludi pagine specifiche"
+
+#: src/SettingFields.jsx:438
+msgid "Pages and posts to exclude"
+msgstr "Pagine e post da escludere"
+
+#: src/SettingFields.jsx:445
+msgid "Choose pages/posts to exclude..."
+msgstr "Scegli le pagine/post da escludere..."
+
+#: src/SettingFields.jsx:469
+msgid "Specific Pages Only"
+msgstr "Solo Pagine Specifiche"
+
+#: src/SettingFields.jsx:477
+msgid "Pages and posts to enable maintenance on"
+msgstr "Pagine e post su cui abilitare la manutenzione"
+
+#: src/SettingFields.jsx:484
+msgid "Choose pages/posts..."
+msgstr "Scegli pagine/post..."
+
+#: src/SettingFields.jsx:496
+msgid "Disable Mode For:"
+msgstr "Disabilita modalità per:"
+
+#: src/SettingFields.jsx:525
+msgid "Choose the roles to disable maintenance mode for"
+msgstr "Scegli i ruoli per cui disabilitare la modalità di manutenzione"
+
+#: src/SettingFields.jsx:533
+msgid "Reset Settings on Uninstall:"
+msgstr "Ripristina impostazioni alla disinstallazione:"
+
+#: src/SettingFields.jsx:551
+msgid "Delete all plugin settings when the plugin is uninstalled."
+msgstr ""
+"Elimina tutte le impostazioni del plugin quando il plugin viene "
+"disinstallato."
+
+#: src/SettingsLoad.jsx:66
+msgid "Failed to load settings. Please try again."
+msgstr "Caricamento delle impostazioni non riuscito. Per favore riprova."
+
+#: src/SettingsLoad.jsx:120
+msgid "Settings saved successfully!"
+msgstr "Impostazioni salvate con successo!"
+
+#: src/SettingsLoad.jsx:136
+msgid "Failed to save settings: %s"
+msgstr "Salvataggio delle impostazioni non riuscito: %s"
+
+#: src/SettingsLoad.jsx:170
+msgid ""
+"Your maintenance page is showing on the pages you've selected below. All "
+"other visitors will see it, except the roles you've excluded."
+msgstr ""
+"La tua pagina di manutenzione è visibile sulle pagine che hai selezionato "
+"qui sotto. Tutti gli altri visitatori la vedranno, tranne i ruoli che hai "
+"escluso."
+
+#: src/SettingsLoad.jsx:171
+msgid ""
+"Specific pages mode is enabled, but no pages are selected yet. Maintenance "
+"will not be shown until you choose at least one page."
+msgstr ""
+"La modalità pagine specifiche è abilitata, ma nessuna pagina è ancora "
+"selezionata. La manutenzione non verrà mostrata finché non scegli almeno "
+"una pagina."
+
+#: src/SettingsLoad.jsx:173
+msgid ""
+"Your website is currently in maintenance mode, excluding selected pages. "
+"Visitors (except those with selected roles) will see the maintenance page."
+msgstr ""
+"Il tuo sito web è attualmente in modalità manutenzione, escluse le pagine "
+"selezionate. I visitatori (eccetto quelli con ruoli selezionati) vedranno "
+"la pagina di manutenzione."
+
+#: src/SettingsLoad.jsx:175
+#: src/SettingsLoad.jsx:392
+msgid ""
+"Your site is live in maintenance mode. All visitors will see your "
+"maintenance page, except the user roles you've excluded below."
+msgstr ""
+"Il tuo sito è attivo in modalità manutenzione. Tutti i visitatori vedranno "
+"la tua pagina di manutenzione, eccetto i ruoli utente che hai escluso di "
+"seguito."
+
+#: src/SettingsLoad.jsx:183
+msgid "Loading settings..."
+msgstr "Caricamento delle impostazioni..."
+
+#: src/SettingsLoad.jsx:229
+msgid "Maintenance Mode Settings"
+msgstr "Impostazioni della modalità manutenzione"
+
+#: src/SettingsLoad.jsx:238
+msgid "Inactive"
+msgstr "Inattivo"
+
+#: src/SettingsLoad.jsx:249
+msgid "Partially Active"
+msgstr "Parzialmente attivo"
+
+#: src/SettingsLoad.jsx:259
+msgid "Active"
+msgstr "Attivo"
+
+#: src/SettingsLoad.jsx:265
+msgid ""
+"Temporarily hide your site from visitors with a custom maintenance page "
+"while you make updates."
+msgstr ""
+"Nascondi temporaneamente il tuo sito ai visitatori con una pagina di "
+"manutenzione personalizzata mentre apporti aggiornamenti."
+
+#: src/SettingsLoad.jsx:275
+msgid "Maintenance mode status"
+msgstr "Stato della modalità manutenzione"
+
+#: src/SettingsLoad.jsx:320
+msgid "Maintenance Mode is Partially Active"
+msgstr "La modalità manutenzione è parzialmente attiva"
+
+#: src/SettingsLoad.jsx:323
+#: src/SettingsLoad.jsx:386
+msgid "Maintenance Mode is Active"
+msgstr "La modalità manutenzione è attiva"
+
+#: src/SettingsLoad.jsx:334
+msgid "Heads up:"
+msgstr "Attenzione:"
+
+#: src/SettingsLoad.jsx:336
+msgid ""
+"A scheduled maintenance window is currently active in the customizer, which "
+"takes priority over this setting. So this option is being ignored for now. "
+"To use this setting instead, turn off the scheduled maintenance option in "
+"the "
+msgstr ""
+"Una finestra di manutenzione programmata è attualmente attiva nel "
+"personalizzatore, che ha la priorità su questa impostazione. Quindi, per "
+"ora, questa opzione viene ignorata. Per utilizzare invece questa "
+"impostazione, disattiva l'opzione di manutenzione programmata nel "
+
+#: src/SettingsLoad.jsx:343
+msgid ", then re-enable the default maintenance mode option here."
+msgstr ", quindi riattiva l'opzione di modalità manutenzione predefinita qui."
+
+#: src/SettingsLoad.jsx:417
+msgid "Save Changes"
+msgstr "Salva modifiche"
+
+#: src/SettingsLoad.jsx:429
+msgid "Dismiss notice"
+msgstr "Ignora avviso"
+
+#: src/SettingsLoad.jsx:442
+msgid "Spread the Word"
+msgstr "Fai sapere agli altri"
+
+#: src/SettingsLoad.jsx:450
+msgid "Share with your facebook friends about this awesome plugin."
+msgstr "Condividi con i tuoi amici di facebook riguardo a questo fantastico plugin."
+
+#: src/SettingsLoad.jsx:456
+msgid "Share on Facebook"
+msgstr "Condividi su Facebook"
+
+#: src/SettingsLoad.jsx:464
+msgid "Post to Twitter Now"
+msgstr "Pubblica su Twitter ora"
+
+#: src/SettingsLoad.jsx:471
+msgid "Share on Twitter"
+msgstr "Condividi su Twitter"
+
+#: src/SettingsLoad.jsx:480
+#: src/SettingsLoad.jsx:486
+msgid "Share on LinkedIn"
+msgstr "Condividi su LinkedIn"
+
+#: src/SettingsLoad.jsx:494
+msgid "Recommended Plugins"
+msgstr "Plugin consigliati"
+
+#: src/SettingsLoad.jsx:502
+msgid "Customize your login screen"
+msgstr "Personalizza la tua schermata di accesso"
+
+#: src/SettingsLoad.jsx:515
+msgid "LoginPress"
+msgstr "LoginPress"
+
+#: src/SettingsLoad.jsx:523
+msgid "Google Analytics in WordPress"
+msgstr "Google Analytics in WordPress"
+
+#: src/SettingsLoad.jsx:530
+msgid "Analytify"
+msgstr "Analytify"
+
+#: src/SettingsLoad.jsx:539
+msgid "Social Sharing never been easy without social share Buttons."
+msgstr ""
+"La condivisione sociale non è mai stata così facile senza i pulsanti di "
+"condivisione sociale."
+
+#: src/SettingsLoad.jsx:563
+msgid "Simple Social Buttons"
+msgstr "Pulsanti social semplici"
+
+#: src/SettingsLoad.jsx:571
+#: src/SettingsLoad.jsx:580
+msgid "Related Posts Thumbnails"
+msgstr "Miniature dei post correlati"
+
+#: under-construction-maintenance-mode.php:659
+msgctxt "String for the \"Show Some Love\" footer text"
+msgid "Powered by: "
+msgstr "Fornito da: "
+
+#: under-construction-maintenance-mode.php:660
+msgctxt "String for the \"Show Some Love\" footer text"
+msgid "WPBrigade"
+msgstr "WPBrigade"

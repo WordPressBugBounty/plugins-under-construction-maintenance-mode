@@ -1,0 +1,922 @@
+# Copyright (C) 2026 WPBrigade
+# This file is distributed under the same license as the Under Construction & Maintenance Mode plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Under Construction & Maintenance Mode 3.1.0\n"
+"Report-Msgid-Bugs-To: "
+"https://wordpress.org/support/plugin/under-construction-maintenance-mode\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-22T12:35:39+00:00\n"
+"PO-Revision-Date: 2026-10-12 09:08+0000\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: ucmm-wpbrigade\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"Language: ar\n"
+
+#: under-construction-maintenance-mode.php
+#. Plugin Name of the plugin
+msgid "Under Construction & Maintenance Mode"
+msgstr "تحت الإنشاء ووضع الصيانة"
+
+#: under-construction-maintenance-mode.php
+#. Plugin URI of the plugin
+msgid ""
+"https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/"
+"?utm_source=ucmm-org&utm_medium=plugin-url-link"
+msgstr ""
+"https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/"
+"?utm_source=ucmm-org&utm_medium=plugin-url-link"
+
+#: under-construction-maintenance-mode.php
+#. Description of the plugin
+msgid ""
+"This plugin will Display an Under Construction, Maintenance Mode or Coming "
+"Soon landing Page that takes 5 seconds to setup, while you're doing "
+"maintenance work on your site."
+msgstr ""
+"سيقوم هذا المكون الإضافي بعرض صفحة تحت الإنشاء أو وضع الصيانة أو صفحة قادمة "
+"قريبًا تأخذ 5 ثوانٍ للإعداد، بينما تقوم بأعمال الصيانة على موقعك."
+
+#: under-construction-maintenance-mode.php
+#. Author of the plugin
+msgid "WPBrigade"
+msgstr "WPBrigade"
+
+#: under-construction-maintenance-mode.php
+#. Author URI of the plugin
+msgid "https://www.WPBrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link"
+msgstr "https://www.WPBrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link"
+
+#: classes/customizer.php:50
+#: classes/ucmm-wpbrigade-setup.php:29
+#: classes/ucmm-wpbrigade-setup.php:30
+msgid "Under Construction"
+msgstr "تحت الإنشاء"
+
+#: classes/customizer.php:51
+msgid "Customize Your WordPress Under Construction Page :)"
+msgstr "خصص صفحة تحت الإنشاء الخاصة بك على ووردبريس :)"
+
+#: classes/customizer.php:62
+msgid "Logo"
+msgstr "الشعار"
+
+#: classes/customizer.php:63
+msgid "Customize Your Logo"
+msgstr "خصص شعارك"
+
+#: classes/customizer.php:85
+msgid "Logo Image:"
+msgstr "صورة الشعار:"
+
+#: classes/customizer.php:96
+msgid "Logo Width:"
+msgstr "عرض الشعار:"
+
+#: classes/customizer.php:97
+msgid "Logo Height:"
+msgstr "ارتفاع الشعار:"
+
+#: classes/customizer.php:98
+msgid "Padding Bottom:"
+msgstr "الحشو السفلي:"
+
+#: classes/customizer.php:99
+msgid "Logo URL:"
+msgstr "رابط الشعار:"
+
+#: classes/customizer.php:100
+msgid "Logo Hover Title:"
+msgstr "عنوان تحويم الشعار:"
+
+#: classes/customizer.php:103
+msgid "e.g. 320 (considered as 320px) or 40%"
+msgstr "مثل 320 (يعتبر كـ 320px) أو 40%"
+
+#: classes/customizer.php:104
+msgid "e.g. 120 (considered as 120px) or auto"
+msgstr "مثل 120 (يعتبر كـ 120px) أو تلقائي"
+
+#: classes/customizer.php:144
+#: classes/customizer.php:240
+msgid "Background"
+msgstr "الخلفية"
+
+#: classes/customizer.php:167
+msgid "Background Color:"
+msgstr "لون الخلفية:"
+
+#: classes/customizer.php:168
+msgid ""
+"Used when the background image is removed. The background image takes "
+"priority when both are set."
+msgstr "يستخدم عند إزالة صورة الخلفية. تأخذ صورة الخلفية الأولوية عند تعيين كلاهما."
+
+#: classes/customizer.php:192
+msgid "Background Image:"
+msgstr "صورة الخلفية:"
+
+#: classes/customizer.php:216
+msgid "Vector Image:"
+msgstr "صورة متجهة:"
+
+#: classes/customizer.php:241
+msgid "Customize the background."
+msgstr "خصص الخلفية."
+
+#: classes/customizer.php:265
+msgid "Background Image Size:"
+msgstr "حجم صورة الخلفية:"
+
+#: classes/customizer.php:295
+msgid "Background Repeat:"
+msgstr "تكرار الخلفية:"
+
+#: classes/customizer.php:326
+msgid "Background Position:"
+msgstr "موضع الخلفية:"
+
+#: classes/customizer.php:359
+msgid "Background Attachment:"
+msgstr "ارتباط الخلفية:"
+
+#: classes/customizer.php:364
+msgid "Scroll"
+msgstr "تمرير"
+
+#: classes/customizer.php:365
+msgid "Fixed (stick on scroll)"
+msgstr "ثابت (يلتصق عند التمرير)"
+
+#: classes/customizer.php:376
+msgid "Text Section"
+msgstr "قسم النص"
+
+#: classes/customizer.php:386
+#: ucmm-customize.php:878
+#: under-construction-maintenance-mode.php:656
+msgid "COMING SOON"
+msgstr "قريبًا"
+
+#: classes/customizer.php:397
+msgid "Header Text"
+msgstr "نص الرأس"
+
+#: classes/customizer.php:422
+msgid "Header Text Color:"
+msgstr "لون نص الرأس:"
+
+#: classes/customizer.php:432
+#: ucmm-customize.php:887
+#: under-construction-maintenance-mode.php:657
+msgid "We're not quite ready yet, Something is coming very soon"
+msgstr "نحن لسنا مستعدين تمامًا بعد، شيء قادم قريبًا جدًا"
+
+#: classes/customizer.php:449
+msgid "Subheading Text"
+msgstr "نص العنوان الفرعي"
+
+#: classes/customizer.php:450
+msgid "A new experience. You can use HTML tags here."
+msgstr "تجربة جديدة. يمكنك استخدام علامات HTML هنا."
+
+#: classes/customizer.php:474
+msgid "Subheading Text Color:"
+msgstr "لون نص العنوان الفرعي:"
+
+#: classes/customizer.php:489
+msgid "Show Some Love"
+msgstr "أظهر بعض الحب"
+
+#: classes/customizer.php:511
+msgid ""
+"Please help others learn about this free plugin by placing a small link in "
+"the footer. Thank you very much!"
+msgstr ""
+"يرجى مساعدة الآخرين على معرفة هذه الإضافة المجانية من خلال وضع رابط صغير في "
+"التذييل. شكرًا جزيلاً لك!"
+
+#: classes/customizer.php:539
+msgid "Position:"
+msgstr "الموضع:"
+
+#: classes/customizer.php:544
+#: classes/customizer/class-ucmm-social-icons-position-control.php:46
+msgid "Right"
+msgstr "يمين"
+
+#: classes/customizer.php:545
+#: classes/customizer/class-ucmm-social-icons-position-control.php:48
+msgid "Left"
+msgstr "يسار"
+
+#: classes/customizer.php:546
+msgid "Center"
+msgstr "وسط"
+
+#: classes/customizer.php:572
+msgid "Text Color:"
+msgstr "لون النص:"
+
+#: classes/customizer.php:596
+msgid "Hover Color:"
+msgstr "لون التحويم:"
+
+#: classes/customizer.php:597
+msgid "Link color when visitors hover over the WPBrigade credit."
+msgstr "لون الرابط عندما يقوم الزوار بالتحويم فوق حقوق WPBrigade."
+
+#: classes/customizer.php:611
+msgid "Facebook Link:"
+msgstr "رابط فيسبوك:"
+
+#: classes/customizer.php:612
+msgid "Twitter Link:"
+msgstr "رابط تويتر:"
+
+#: classes/customizer.php:613
+msgid "Linkedin Link:"
+msgstr "رابط لينكدإن:"
+
+#: classes/customizer.php:614
+msgid "Google Plus Link:"
+msgstr "رابط جوجل بلس:"
+
+#: classes/customizer.php:615
+msgid "YouTube Link:"
+msgstr "رابط يوتيوب:"
+
+#: classes/customizer.php:616
+msgid "Instagram Link:"
+msgstr "رابط إنستغرام:"
+
+#: classes/customizer.php:617
+msgid "Pinterest Link:"
+msgstr "رابط بينتيريست:"
+
+#: classes/customizer.php:618
+msgid "Codepen Link:"
+msgstr "رابط كود بن:"
+
+#: classes/customizer.php:624
+msgid "Add Social Accounts"
+msgstr "إضافة حسابات اجتماعية"
+
+#: classes/customizer.php:653
+msgid "https://www."
+msgstr "https://www."
+
+#: classes/customizer.php:676
+msgid "Icon Styling"
+msgstr "تصميم الأيقونات"
+
+#: classes/customizer.php:677
+msgid "Customize the icon style."
+msgstr "قم بتخصيص نمط الأيقونة."
+
+#: classes/customizer.php:703
+msgid "Icons Style"
+msgstr "نمط الأيقونات"
+
+#: classes/customizer.php:709
+msgid "Classic Icons"
+msgstr "أيقونات كلاسيكية"
+
+#: classes/customizer.php:710
+msgid "New Icons"
+msgstr "أيقونات جديدة"
+
+#: classes/customizer.php:743
+msgid "Social Icons Order"
+msgstr "ترتيب الأيقونات الاجتماعية"
+
+#: classes/customizer.php:744
+msgid "Drag networks to change the order they appear on the page."
+msgstr "اسحب الشبكات لتغيير ترتيب ظهورها في الصفحة."
+
+#: classes/customizer.php:773
+msgid "Social Icons Position"
+msgstr "موضع الأيقونات الاجتماعية"
+
+#: classes/customizer.php:774
+msgid ""
+"Place the icon strip at the top, sides, or bottom of the page. On small "
+"screens, side positions stack under the main content."
+msgstr ""
+"قم بوضع شريط الأيقونات في الأعلى أو الجوانب أو الأسفل من الصفحة. على "
+"الشاشات الصغيرة، تتراص المواضع الجانبية تحت المحتوى الرئيسي."
+
+#: classes/customizer.php:788
+msgid "Custom CSS"
+msgstr "CSS مخصص"
+
+#: classes/customizer.php:809
+msgid "Customize CSS"
+msgstr "تخصيص CSS"
+
+#: classes/customizer.php:813
+msgid "You can add your custom CSS here."
+msgstr "يمكنك إضافة CSS المخصص الخاص بك هنا."
+
+#: classes/customizer.php:828
+msgid "SEO Title:"
+msgstr "عنوان تحسين محركات البحث:"
+
+#: classes/customizer.php:829
+msgid "SEO Description:"
+msgstr "وصف تحسين محركات البحث:"
+
+#: classes/customizer.php:830
+msgid "SEO URL:"
+msgstr "رابط تحسين محركات البحث:"
+
+#: classes/customizer.php:831
+msgid "SEO Site Name:"
+msgstr "اسم موقع تحسين محركات البحث:"
+
+#: classes/customizer.php:832
+msgid "SEO Author Name:"
+msgstr "اسم مؤلف تحسين محركات البحث:"
+
+#: classes/customizer.php:833
+msgid "SEO Keywords:"
+msgstr "كلمات مفتاحية لتحسين محركات البحث:"
+
+#: classes/customizer.php:839
+msgid "SEO Configuration"
+msgstr "إعدادات تحسين محركات البحث"
+
+#: classes/customizer.php:878
+#: classes/customizer.php:899
+msgid "Google Analytics Tracking Code"
+msgstr "رمز تتبع جوجل أناليتكس"
+
+#: classes/customizer.php:904
+msgid "Paste your Google Analytics tracking code here."
+msgstr "الصق رمز تتبع جوجل أناليتكس الخاص بك هنا."
+
+#: classes/customizer.php:918
+#. translators: 1: opening anchor tag, 2: closing anchor tag
+msgid ""
+"Please set your WordPress %1$stime zone%2$s before creating a maintenance "
+"schedule."
+msgstr "يرجى ضبط %1$stime zone%2$s الخاص بك في ووردبريس قبل إنشاء جدول صيانة."
+
+#: classes/customizer.php:926
+msgid "Schedule Maintenance"
+msgstr "جدولة الصيانة"
+
+#: classes/customizer.php:945
+msgid "Show Maintenance Schedule"
+msgstr "عرض جدول الصيانة"
+
+#: classes/customizer.php:967
+msgid "Start Maintenance Mode From"
+msgstr "بدء وضع الصيانة من"
+
+#: classes/customizer.php:970
+#: classes/customizer.php:997
+#. translators: %s: WordPress site timezone.
+msgid "WordPress time zone: %s"
+msgstr "المنطقة الزمنية لووردبريس: %s"
+
+#: classes/customizer.php:994
+msgid "End Maintenance Mode At"
+msgstr "إنهاء وضع الصيانة في"
+
+#: classes/customizer.php:1022
+msgid "Color"
+msgstr "اللون"
+
+#: classes/customizer.php:1023
+msgid "Color used for the maintenance countdown timer."
+msgstr "اللون المستخدم لعداد تنازلي الصيانة."
+
+#: classes/customizer.php:1256
+#: under-construction-maintenance-mode.php:670
+#. translators: 1: social network field label, 2: example domain
+#. translators: 1: social network name, 2: example domain
+msgid "Please enter a valid URL for %1$s (e.g. https://%2$s/your-profile)."
+msgstr "يرجى إدخال عنوان URL صالح لـ %1$s (مثل https://%2$s/your-profile)."
+
+#: classes/customizer.php:1345
+#: under-construction-maintenance-mode.php:663
+msgid "End time must be later than the start time."
+msgstr "يجب أن يكون وقت الانتهاء بعد وقت البدء."
+
+#: classes/customizer/class-ucmm-group-control.php:61
+msgid "Info:"
+msgstr "معلومات:"
+
+#: classes/customizer/class-ucmm-social-icons-order-control.php:60
+msgid "Social icons order"
+msgstr "ترتيب الرموز الاجتماعية"
+
+#: classes/customizer/class-ucmm-social-icons-position-control.php:45
+msgid "Top"
+msgstr "أعلى"
+
+#: classes/customizer/class-ucmm-social-icons-position-control.php:47
+msgid "Bottom"
+msgstr "أسفل"
+
+#: classes/customizer/class-ucmm-social-icons-position-control.php:57
+msgid "Social icons position"
+msgstr "موضع الرموز الاجتماعية"
+
+#: classes/plugin-meta.php:42
+msgid "Vote!"
+msgstr "صوت!"
+
+#: classes/plugin-meta.php:43
+msgid "Rate"
+msgstr "تقييم"
+
+#: classes/plugin-meta.php:63
+msgid "%1$s Settings %2$s | %3$s Customize %4$s"
+msgstr "%1$s الإعدادات %2$s | %3$s تخصيص %4$s"
+
+#: classes/plugin-meta.php:132
+msgid "Under Construction & Maintenance Mode Logo"
+msgstr "شعار وضع الصيانة والبناء"
+
+#: classes/plugin-meta.php:135
+msgid "Leave A Review?"
+msgstr "هل ترغب في ترك مراجعة؟"
+
+#: classes/plugin-meta.php:136
+msgid ""
+"We hope you've enjoyed using Under Construction & Maintenance Mode! Would "
+"you consider leaving us a review on WordPress.org?"
+msgstr ""
+"نأمل أن تكون قد استمتعت باستخدام وضع البناء والصيانة! هل ستفكر في ترك "
+"مراجعة لنا على WordPress.org؟"
+
+#: classes/plugin-meta.php:138
+msgid "Sure! I'd love to!"
+msgstr "بالتأكيد! سأحب ذلك!"
+
+#: classes/plugin-meta.php:139
+msgid "I've already left a review"
+msgstr "لقد تركت مراجعة بالفعل"
+
+#: classes/plugin-meta.php:140
+msgid "Maybe Later"
+msgstr "ربما لاحقاً"
+
+#: classes/plugin-meta.php:141
+msgid "Never show again"
+msgstr "لا تظهر مرة أخرى أبداً"
+
+#: classes/ucmm-rest-api.php:184
+msgid "Invalid settings data provided."
+msgstr "تم تقديم بيانات إعدادات غير صالحة."
+
+#: classes/ucmm-rest-api.php:193
+msgid "Settings updated successfully."
+msgstr "تم تحديث الإعدادات بنجاح."
+
+#: classes/ucmm-rest-api.php:194
+msgid "Settings saved."
+msgstr "تم حفظ الإعدادات."
+
+#: classes/ucmm-rest-api.php:207
+msgid "Error saving settings: %s"
+msgstr "خطأ في حفظ الإعدادات: %s"
+
+#: classes/ucmm-wpbrigade-setup.php:38
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: classes/ucmm-wpbrigade-setup.php:40
+#: src/SettingsLoad.jsx:341
+msgid "Customizer"
+msgstr "تخصيص"
+
+#: classes/ucmm-wpbrigade-setup.php:41
+msgid "Help"
+msgstr "مساعدة"
+
+#: classes/ucmm-wpbrigade-setup.php:180
+msgid ""
+"Under Construction settings UI could not load because build/index.js is "
+"missing.\n"
+"        Run npm install && npm run build in the plugin directory."
+msgstr ""
+"واجهة إعدادات تحت الإنشاء لم تتمكن من التحميل لأن build/index.js مفقود.\n"
+"        قم بتشغيل npm install && npm run build في دليل الإضافة."
+
+#: classes/ucmm-wpbrigade-setup.php:202
+#. translators: 1: opening anchor tag, 2: closing anchor tag
+msgid "Free support is available on the %1$splugin support forums%2$s."
+msgstr "الدعم المجاني متاح على %1$sمنتديات دعم الإضافة%2$s."
+
+#: classes/ucmm-wpbrigade-setup.php:209
+#. translators: %s: link to contact page
+msgid "Found a bug or have a feature request? Please submit an issue %s!"
+msgstr "هل وجدت خطأ أو لديك طلب ميزة؟ يرجى تقديم مشكلة %s!"
+
+#: classes/ucmm-wpbrigade-setup.php:210
+msgid "here"
+msgstr "هنا"
+
+#: classes/ucmm-wpbrigade-setup.php:221
+msgid "Help & Troubleshooting"
+msgstr "المساعدة & استكشاف الأخطاء وإصلاحها"
+
+#: classes/ucmm-wpbrigade-setup.php:232
+#: under-construction-maintenance-mode.php:743
+msgid "Copy system info"
+msgstr "نسخ معلومات النظام"
+
+#: classes/ucmm-wpbrigade-setup.php:239
+#: under-construction-maintenance-mode.php:741
+msgid "Copy"
+msgstr "نسخ"
+
+#: classes/ucmm-wpbrigade-setup.php:253
+msgid "Download Log File"
+msgstr "تنزيل ملف السجل"
+
+#: classes/ucmm-wpbrigade-setup.php:263
+msgid "Under Construction Log File Downloaded Successfully!"
+msgstr "تم تنزيل ملف السجل تحت الإنشاء بنجاح!"
+
+#: includes/settings-banner.php:20
+#: ucmm-customize.php:202
+msgid "Under Construction Logo"
+msgstr "شعار تحت الإنشاء"
+
+#: includes/settings-banner.php:34
+msgid "Support"
+msgstr "الدعم"
+
+#: includes/settings-banner.php:45
+msgid "Documentation"
+msgstr "التوثيق"
+
+#: ucmm-customize.php:896
+#: ucmm-customize.php:975
+#: under-construction-maintenance-mode.php:664
+msgid ""
+"End time must be later than the start time. This schedule cannot run until "
+"corrected."
+msgstr ""
+"يجب أن يكون وقت الانتهاء لاحقًا من وقت البدء. لا يمكن تشغيل هذا الجدول حتى "
+"يتم تصحيحه."
+
+#: ucmm-customize.php:899
+#: ucmm-customize.php:977
+#: under-construction-maintenance-mode.php:666
+msgid ""
+"Maintenance schedule has been expired. Please update the time or turn it "
+"off."
+msgstr "انتهت صلاحية جدول الصيانة. يرجى تحديث الوقت أو إيقافه."
+
+#: ucmm-customize.php:901
+#: ucmm-customize.php:978
+#: under-construction-maintenance-mode.php:667
+msgid ""
+"Website is now LIVE! will be redirected to homepage shortly. If not, please "
+"refresh the page."
+msgstr ""
+"الموقع الإلكتروني الآن مباشر! سيتم إعادة توجيهك إلى الصفحة الرئيسية قريبًا. "
+"إذا لم يحدث ذلك، يرجى تحديث الصفحة."
+
+#: ucmm-customize.php:904
+#: ucmm-customize.php:979
+#: under-construction-maintenance-mode.php:665
+msgid ""
+"Maintenance has not started yet. The countdown timer will begin at the "
+"scheduled start time."
+msgstr "لم تبدأ الصيانة بعد. ستبدأ عداد التوقيت عند الوقت المحدد لبدء الصيانة."
+
+#: ucmm-customize.php:909
+#: ucmm-customize.php:1037
+msgid "Days"
+msgstr "أيام"
+
+#: ucmm-customize.php:913
+#: ucmm-customize.php:1038
+msgid "Hours"
+msgstr "ساعات"
+
+#: ucmm-customize.php:917
+#: ucmm-customize.php:1039
+msgid "Mins"
+msgstr "دقائق"
+
+#: ucmm-customize.php:921
+#: ucmm-customize.php:1040
+msgid "Secs"
+msgstr "ثواني"
+
+#: ucmm-customize.php:953
+msgid "Construction vector"
+msgstr "متجه الإنشاء"
+
+#: ucmm-customize.php:960
+msgid "Powered by:"
+msgstr "مدعوم بواسطة:"
+
+#: under-construction-maintenance-mode.php:170
+msgid "Activate"
+msgstr "تفعيل"
+
+#: under-construction-maintenance-mode.php:742
+msgid "Copied!"
+msgstr "تم النسخ!"
+
+#: under-construction-maintenance-mode.php:773
+msgid "Under Construction mode Enabled"
+msgstr "وضع الإنشاء قيد التشغيل"
+
+#: src/SettingFields.jsx:175
+#. translators: %d: number of selected pages or posts
+msgid "%d item selected"
+msgid_plural "%d items selected"
+msgstr[0] "تم اختيار عنصر واحد"
+msgstr[1] "تم اختيار عنصرين"
+msgstr[2] "تم اختيار 3 عناصر"
+msgstr[3] "تم اختيار 4 عناصر"
+msgstr[4] "تم اختيار 5 عناصر"
+msgstr[5] "تم اختيار %d عنصر"
+
+#: src/SettingFields.jsx:189
+#. translators: %s: field label
+msgid "Selected: %s"
+msgstr "المحدد: %s"
+
+#: src/SettingFields.jsx:203
+#. translators: %s: page or post title
+msgid "Remove %s"
+msgstr "إزالة %s"
+
+#: src/SettingFields.jsx:229
+#. translators: 1: field label, 2: current selection summary
+msgid "%1$s. %2$s"
+msgstr "%1$s. %2$s"
+
+#: src/SettingFields.jsx:238
+msgid "Close page list"
+msgstr "إغلاق قائمة الصفحات"
+
+#: src/SettingFields.jsx:239
+msgid "Open page list"
+msgstr "فتح قائمة الصفحات"
+
+#: src/SettingFields.jsx:254
+msgid "Search pages and posts"
+msgstr "بحث في الصفحات والمشاركات"
+
+#: src/SettingFields.jsx:255
+msgid "Search pages..."
+msgstr "البحث في الصفحات..."
+
+#: src/SettingFields.jsx:309
+msgid "No pages found"
+msgstr "لم يتم العثور على صفحات"
+
+#: src/SettingFields.jsx:364
+msgid "Activate:"
+msgstr "تفعيل:"
+
+#: src/SettingFields.jsx:383
+msgid "Turn on maintenance mode for your site."
+msgstr "قم بتشغيل وضع الصيانة لموقعك."
+
+#: src/SettingFields.jsx:392
+msgid "Enable On:"
+msgstr "تفعيل على:"
+
+#: src/SettingFields.jsx:396
+msgid "Enable maintenance mode on"
+msgstr "تفعيل وضع الصيانة على"
+
+#: src/SettingFields.jsx:415
+msgid "Entire Site"
+msgstr "الموقع بالكامل"
+
+#: src/SettingFields.jsx:430
+msgid "Exclude specific pages"
+msgstr "استبعاد صفحات معينة"
+
+#: src/SettingFields.jsx:438
+msgid "Pages and posts to exclude"
+msgstr "الصفحات والمشاركات للاستبعاد"
+
+#: src/SettingFields.jsx:445
+msgid "Choose pages/posts to exclude..."
+msgstr "اختر الصفحات/المشاركات للاستبعاد..."
+
+#: src/SettingFields.jsx:469
+msgid "Specific Pages Only"
+msgstr "صفحات معينة فقط"
+
+#: src/SettingFields.jsx:477
+msgid "Pages and posts to enable maintenance on"
+msgstr "الصفحات والمشاركات لتفعيل الصيانة عليها"
+
+#: src/SettingFields.jsx:484
+msgid "Choose pages/posts..."
+msgstr "اختر الصفحات/المشاركات..."
+
+#: src/SettingFields.jsx:496
+msgid "Disable Mode For:"
+msgstr "تعطيل الوضع لـ:"
+
+#: src/SettingFields.jsx:525
+msgid "Choose the roles to disable maintenance mode for"
+msgstr "اختر الأدوار لتعطيل وضع الصيانة لها"
+
+#: src/SettingFields.jsx:533
+msgid "Reset Settings on Uninstall:"
+msgstr "إعادة تعيين الإعدادات عند إلغاء التثبيت:"
+
+#: src/SettingFields.jsx:551
+msgid "Delete all plugin settings when the plugin is uninstalled."
+msgstr "احذف جميع إعدادات الإضافة عند إلغاء تثبيت الإضافة."
+
+#: src/SettingsLoad.jsx:66
+msgid "Failed to load settings. Please try again."
+msgstr "فشل في تحميل الإعدادات. يرجى المحاولة مرة أخرى."
+
+#: src/SettingsLoad.jsx:120
+msgid "Settings saved successfully!"
+msgstr "تم حفظ الإعدادات بنجاح!"
+
+#: src/SettingsLoad.jsx:136
+msgid "Failed to save settings: %s"
+msgstr "فشل في حفظ الإعدادات: %s"
+
+#: src/SettingsLoad.jsx:170
+msgid ""
+"Your maintenance page is showing on the pages you've selected below. All "
+"other visitors will see it, except the roles you've excluded."
+msgstr ""
+"تظهر صفحة الصيانة الخاصة بك على الصفحات التي اخترتها أدناه. جميع الزوار "
+"الآخرين سيرونها، باستثناء الأدوار التي استبعدتها."
+
+#: src/SettingsLoad.jsx:171
+msgid ""
+"Specific pages mode is enabled, but no pages are selected yet. Maintenance "
+"will not be shown until you choose at least one page."
+msgstr ""
+"تم تفعيل وضع الصفحات المحددة، ولكن لم يتم اختيار أي صفحات بعد. لن يتم عرض "
+"الصيانة حتى تختار صفحة واحدة على الأقل."
+
+#: src/SettingsLoad.jsx:173
+msgid ""
+"Your website is currently in maintenance mode, excluding selected pages. "
+"Visitors (except those with selected roles) will see the maintenance page."
+msgstr ""
+"موقعك الإلكتروني في وضع الصيانة حاليًا، باستثناء الصفحات المحددة. سيشاهد "
+"الزوار (باستثناء أولئك الذين لديهم أدوار محددة) صفحة الصيانة."
+
+#: src/SettingsLoad.jsx:175
+#: src/SettingsLoad.jsx:392
+msgid ""
+"Your site is live in maintenance mode. All visitors will see your "
+"maintenance page, except the user roles you've excluded below."
+msgstr ""
+"موقعك نشط في وضع الصيانة. جميع الزوار سيرون صفحة الصيانة، باستثناء أدوار "
+"المستخدمين التي قمت باستثنائها أدناه."
+
+#: src/SettingsLoad.jsx:183
+msgid "Loading settings..."
+msgstr "جارٍ تحميل الإعدادات..."
+
+#: src/SettingsLoad.jsx:229
+msgid "Maintenance Mode Settings"
+msgstr "إعدادات وضع الصيانة"
+
+#: src/SettingsLoad.jsx:238
+msgid "Inactive"
+msgstr "غير نشط"
+
+#: src/SettingsLoad.jsx:249
+msgid "Partially Active"
+msgstr "نشط جزئيًا"
+
+#: src/SettingsLoad.jsx:259
+msgid "Active"
+msgstr "نشط"
+
+#: src/SettingsLoad.jsx:265
+msgid ""
+"Temporarily hide your site from visitors with a custom maintenance page "
+"while you make updates."
+msgstr "اخفِ موقعك مؤقتًا عن الزوار باستخدام صفحة صيانة مخصصة أثناء إجراء التحديثات."
+
+#: src/SettingsLoad.jsx:275
+msgid "Maintenance mode status"
+msgstr "حالة وضع الصيانة"
+
+#: src/SettingsLoad.jsx:320
+msgid "Maintenance Mode is Partially Active"
+msgstr "وضع الصيانة نشط جزئيًا"
+
+#: src/SettingsLoad.jsx:323
+#: src/SettingsLoad.jsx:386
+msgid "Maintenance Mode is Active"
+msgstr "وضع الصيانة نشط"
+
+#: src/SettingsLoad.jsx:334
+msgid "Heads up:"
+msgstr "تنبيه:"
+
+#: src/SettingsLoad.jsx:336
+msgid ""
+"A scheduled maintenance window is currently active in the customizer, which "
+"takes priority over this setting. So this option is being ignored for now. "
+"To use this setting instead, turn off the scheduled maintenance option in "
+"the "
+msgstr ""
+"نافذة صيانة مجدولة نشطة حاليًا في المُخصص، والتي لها أولوية على هذا "
+"الإعداد. لذلك يتم تجاهل هذا الخيار في الوقت الحالي. لاستخدام هذا الإعداد "
+"بدلاً من ذلك، قم بإيقاف خيار الصيانة المجدولة في "
+
+#: src/SettingsLoad.jsx:343
+msgid ", then re-enable the default maintenance mode option here."
+msgstr "، ثم قم بإعادة تفعيل خيار وضع الصيانة الافتراضي هنا."
+
+#: src/SettingsLoad.jsx:417
+msgid "Save Changes"
+msgstr "حفظ التغييرات"
+
+#: src/SettingsLoad.jsx:429
+msgid "Dismiss notice"
+msgstr "إغلاق الإشعار"
+
+#: src/SettingsLoad.jsx:442
+msgid "Spread the Word"
+msgstr "نشر الخبر"
+
+#: src/SettingsLoad.jsx:450
+msgid "Share with your facebook friends about this awesome plugin."
+msgstr "شارك مع أصدقائك على فيسبوك حول هذه الإضافة الرائعة."
+
+#: src/SettingsLoad.jsx:456
+msgid "Share on Facebook"
+msgstr "شارك على فيسبوك"
+
+#: src/SettingsLoad.jsx:464
+msgid "Post to Twitter Now"
+msgstr "انشر على تويتر الآن"
+
+#: src/SettingsLoad.jsx:471
+msgid "Share on Twitter"
+msgstr "شارك على تويتر"
+
+#: src/SettingsLoad.jsx:480
+#: src/SettingsLoad.jsx:486
+msgid "Share on LinkedIn"
+msgstr "شارك على لينكدإن"
+
+#: src/SettingsLoad.jsx:494
+msgid "Recommended Plugins"
+msgstr "الإضافات الموصى بها"
+
+#: src/SettingsLoad.jsx:502
+msgid "Customize your login screen"
+msgstr "خصص شاشة تسجيل الدخول الخاصة بك"
+
+#: src/SettingsLoad.jsx:515
+msgid "LoginPress"
+msgstr "تسجيل الدخول"
+
+#: src/SettingsLoad.jsx:523
+msgid "Google Analytics in WordPress"
+msgstr "تحليلات جوجل في ووردبريس"
+
+#: src/SettingsLoad.jsx:530
+msgid "Analytify"
+msgstr "تحليل"
+
+#: src/SettingsLoad.jsx:539
+msgid "Social Sharing never been easy without social share Buttons."
+msgstr "لم يكن المشاركة الاجتماعية أسهل من دون أزرار المشاركة الاجتماعية."
+
+#: src/SettingsLoad.jsx:563
+msgid "Simple Social Buttons"
+msgstr "أزرار اجتماعية بسيطة"
+
+#: src/SettingsLoad.jsx:571
+#: src/SettingsLoad.jsx:580
+msgid "Related Posts Thumbnails"
+msgstr "صور مصغرة للمشاركات ذات الصلة"
+
+#: under-construction-maintenance-mode.php:659
+msgctxt "String for the \"Show Some Love\" footer text"
+msgid "Powered by: "
+msgstr "مدعوم بواسطة: "
+
+#: under-construction-maintenance-mode.php:660
+msgctxt "String for the \"Show Some Love\" footer text"
+msgid "WPBrigade"
+msgstr "WPBrigade"

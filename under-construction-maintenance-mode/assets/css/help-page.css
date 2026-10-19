@@ -19,9 +19,8 @@
 
 .ucmm-help-sysinfo-copy {
 	align-items: center;
-	background-color: rgba(255, 255, 255, 0.92);
-	border: 1px solid #dcdcde;
-	border-radius: 8px;
+	background: none;
+	border: none;
 	color: #50575e;
 	cursor: pointer;
 	display: inline-flex;
@@ -32,8 +31,8 @@
 	line-height: 1;
 	padding: 7px 10px;
 	position: absolute;
-	right: 12px;
-	top: 12px;
+	inset-inline-end: 23px;
+	inset-block-start: 8px;
 	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 	z-index: 1;
 }
@@ -56,24 +55,6 @@
 	visibility: hidden;
 	white-space: nowrap;
 	z-index: 2;
-}
-.ucmm-help-sysinfo-copy{
-	background: none;
-	border: none;
-	color: #50575e;
-	cursor: pointer;
-	display: inline-flex;
-	font-family: Inter, sans-serif;
-	font-size: 12px;
-	font-weight: 500;
-	gap: 6px;
-	line-height: 1;
-	padding: 7px 10px;
-	position: absolute;
-	right: 23px;
-	top: 8px;
-	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-	z-index: 1;
 }
 
 .ucmm-help-sysinfo-copy__tooltip::after {

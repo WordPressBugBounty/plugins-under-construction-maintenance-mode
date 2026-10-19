@@ -4,6 +4,7 @@
  *
  * @package UCMM_WPBrigade
  * @since   3.0.0
+ * @version 3.1.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -30,6 +31,7 @@ class UCMM_WPBrigade_Social_Icons_Position_Control extends WP_Customize_Control 
 	 * Render control markup.
 	 *
 	 * @return void
+	 * @version 3.1.0
 	 */
 	public function render_content() {
 		$current = $this->value();
@@ -51,7 +53,8 @@ class UCMM_WPBrigade_Social_Icons_Position_Control extends WP_Customize_Control 
 			<span class="description customize-control-description"><?php echo esc_html( $this->description ); ?></span>
 		<?php endif; ?>
 
-		<div class="ucmm-social-position" role="group" aria-label="<?php esc_attr_e( 'Social icons position', 'ucmm-wpbrigade' ); ?>">
+		<fieldset class="ucmm-social-position">
+			<legend class="screen-reader-text"><?php esc_html_e( 'Social icons position', 'ucmm-wpbrigade' ); ?></legend>
 			<div class="ucmm-social-position__frame">
 				<div class="ucmm-social-position__inner" aria-hidden="true"></div>
 				<?php foreach ( $positions as $slug => $label ) : ?>
@@ -75,7 +78,7 @@ class UCMM_WPBrigade_Social_Icons_Position_Control extends WP_Customize_Control 
 					</div>
 				<?php endforeach; ?>
 			</div>
-		</div>
+		</fieldset>
 		<?php
 	}
 }
@@ -88,6 +91,12 @@ class UCMM_WPBrigade_Social_Icons_Position_Control extends WP_Customize_Control 
 function ucmm_social_icons_position_control_css() {
 	?>
 	<style>
+		.ucmm-social-position {
+			border: 0;
+			margin: 0;
+			min-width: 0;
+			padding: 0;
+		}
 		.ucmm-social-position__frame {
 			aspect-ratio: 1;
 			background: #f6f7f7;

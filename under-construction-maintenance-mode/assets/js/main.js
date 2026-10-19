@@ -22,18 +22,18 @@
                 $('.ucmm-log-file-sniper').hide();
                 $('.ucmm-log-file-text').show();
 
-                if (!window.navigator.msSaveOrOpenBlob) { // If msSaveOrOpenBlob() is supported, then so is msSaveBlob().
-                    $('<a />', {
-                            "download": 'under-construction-log.txt',
-                            "href": 'data:text/plain;charset=utf-8,' + encodeURIComponent(response),
-                        }).appendTo("body")
-                        .click(function() {
-                            $(this).remove()
-                        })[0].click()
-                } else {
-                    var blobObject = new Blob([response]);
-                    window.navigator.msSaveBlob(blobObject, 'under-construction-log.txt');
-                }
+				if ( globalThis.navigator.msSaveOrOpenBlob ) {
+					const blob_object = new Blob( [ response ] );
+					globalThis.navigator.msSaveBlob( blob_object, 'under-construction-log-' + new Date().toISOString() + '.txt' );
+				} else {
+					$( '<a />', {
+						"download": 'under-construction-log-' + new Date().toISOString() + '.txt',
+						"href": 'data:text/plain;charset=utf-8,' + encodeURIComponent( response ),
+					} ).appendTo( "body" )
+						.click( function() {
+							$( this ).remove();
+						} )[ 0 ].click();
+				}
 
                 setTimeout(function() {
                     $(".ucmm-log-file-text").fadeOut()
@@ -45,23 +45,23 @@
 
     /** Help page sysinfo copy button **/
 
-    var ucmmCopyResetTimeout = null;
+    let ucmmCopyResetTimeout = null;
 
     function ucmmCopyToClipboard(text) {
-        if (navigator.clipboard && window.isSecureContext) {
+        if (navigator.clipboard && globalThis.isSecureContext) {
             return navigator.clipboard.writeText(text);
         }
 
         return new Promise(function(resolve, reject) {
-            var $textarea = $('.ucmm-help-sysinfo__textarea');
+            const $textarea = $('.ucmm-help-sysinfo__textarea');
 
             if (!$textarea.length) {
-                reject();
+                reject(new Error('System info textarea not found.'));
                 return;
             }
 
-            var textarea = $textarea[0];
-            var previousFocus = document.activeElement;
+            const textarea = $textarea[0];
+            const previousFocus = document.activeElement;
 
             textarea.focus();
             textarea.select();
@@ -71,7 +71,7 @@
                 if (document.execCommand('copy')) {
                     resolve();
                 } else {
-                    reject();
+                    reject(new Error('Copy command was rejected.'));
                 }
             } catch (error) {
                 reject(error);
@@ -84,7 +84,7 @@
     }
 
     function ucmmResetCopyButton($btn) {
-        var copyLabel = mc_api.copyLabel || 'Copy';
+        const copyLabel = mc_api.copyLabel || 'Copy';
 
         $btn.removeClass('is-copied');
         $btn.find('.ucmm-help-sysinfo-copy__label').text(copyLabel);
@@ -95,8 +95,8 @@
     $('.ucmm-help-sysinfo-copy').on('click', function(event) {
         event.preventDefault();
 
-        var $btn = $(this);
-        var text = $('.ucmm-help-sysinfo__textarea').val();
+        const $btn = $(this);
+        const text = $('.ucmm-help-sysinfo__textarea').val();
 
         if (!text) {
             return;
@@ -108,7 +108,7 @@
         }
 
         ucmmCopyToClipboard(text).then(function() {
-            var copiedLabel = mc_api.copiedLabel || 'Copied!';
+            const copiedLabel = mc_api.copiedLabel || 'Copied!';
 
             $btn.addClass('is-copied');
             $btn.find('.ucmm-help-sysinfo-copy__label').text(copiedLabel);

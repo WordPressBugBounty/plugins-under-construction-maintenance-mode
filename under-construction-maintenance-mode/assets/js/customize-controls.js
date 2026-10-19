@@ -31,6 +31,10 @@
         var width = widthSetting ? widthSetting.get() : "";
         var height = heightSetting ? heightSetting.get() : "";
 
+        // Unitless numbers are treated as pixels, matching the saved value.
+        width = $.isNumeric($.trim(width)) ? $.trim(width) + "px" : width;
+        height = $.isNumeric($.trim(height)) ? $.trim(height) + "px" : height;
+
         if (!$img.length) {
             return;
         }
@@ -41,9 +45,31 @@
         });
     }
 
+    // Prepend https:// to a social URL typed without a scheme, e.g. facebook.com/page.
+    function ucmmNormalizeSocialUrl(url) {
+        url = $.trim(url || "");
+
+        if ("" === url) {
+            return "";
+        }
+
+        if (0 === url.indexOf("//")) {
+            return "https:" + url;
+        }
+
+        // Keep anything that already has a scheme (a "host:port" is not a scheme).
+        if (/^[a-z][a-z0-9+.\-]*:(?!\d)/i.test(url)) {
+            return url;
+        }
+
+        return "https://" + url;
+    }
+
     function ucmmUpdateSocialPreview(settingKey, url) {
         var config = ucmmSocialPreviewMap[settingKey];
         var $preview = ucmmGetPreviewContents();
+
+        url = ucmmNormalizeSocialUrl(url);
 
         if (!config || !$preview.length) {
             return;
@@ -713,11 +739,56 @@
             });
         }
 
+        // Warn when a social URL does not belong to the selected network.
+        function ucmmValidateSocialUrl(settingKey, setting, url) {
+            var code = "ucmm_invalid_social_url";
+            var domains = (UCMM.socialDomains || {})[settingKey];
+            var control = wp.customize.control(settingKey);
+            var host = "";
+            var label;
+
+            if (!setting || !setting.notifications || !domains || !domains.length) {
+                return;
+            }
+
+            setting.notifications.remove(code);
+            url = ucmmNormalizeSocialUrl(url);
+
+            if ("" === url) {
+                return;
+            }
+
+            try {
+                var parsed = new URL(url);
+                host = /^https?:$/.test(parsed.protocol) ? parsed.hostname.toLowerCase() : "";
+            } catch (e) {
+                host = "";
+            }
+
+            var matches = host && domains.some(function(domain) {
+                return host === domain || host.slice(-(domain.length + 1)) === "." + domain;
+            });
+
+            if (matches) {
+                return;
+            }
+
+            label = control ? String(control.params.label || "").replace(/:\s*$/, "") : settingKey;
+            setting.notifications.add(code, new wp.customize.Notification(code, {
+                message: (UCMM.socialInvalidMessage || "Please enter a valid URL for %1$s (e.g. https://%2$s/your-profile).")
+                    .replace("%1$s", label)
+                    .replace("%2$s", domains[0]),
+                type: "error"
+            }));
+        }
+
         // Social URLs: sync href + visibility in preview (clicks handled in iframe script).
         $.each(ucmmSocialPreviewMap, function(settingKey) {
             wp.customize("ucmm_wpbrigade_customization[" + settingKey + "]", function(value) {
+                ucmmValidateSocialUrl(settingKey, value, value.get());
                 value.bind(function(newval) {
                     ucmmUpdateSocialPreview(settingKey, newval);
+                    ucmmValidateSocialUrl(settingKey, value, newval);
                 });
             });
         });

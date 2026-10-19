@@ -17,9 +17,11 @@
 	float: left;
 	line-height: 80px;
 	text-align: center;
-	border-right: 4px solid transparent;
+	border-inline-end: 4px solid transparent;
 }
-
+[dir="rtl"] .ucmm-review-thumbnail {
+	float: right;
+}
 .ucmm-review-thumbnail img {
 	width: 68px;
 	vertical-align: middle;

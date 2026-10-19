@@ -1,11 +1,12 @@
 === Under Construction, Coming Soon & Maintenance Mode ===
 Contributors: WPBrigade, hiddenpearls, AbdulWahab610, desideveloper
 Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link
-Donate link: Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=donate-url-link
+Donate link: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=donate-url-link
 Tags: coming soon, under construction, maintenance mode, maintenance, comingsoon,
 Requires at least: 5.0
-Tested up to: 7.0
-Stable tag: 3.0.1
+Requires PHP: 7.4
+Tested up to: 7.1
+Stable tag: 3.1.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -41,6 +42,7 @@ With this plugin, you can create a maintenance mode landing page without any cod
 * [Simple Social Buttons](https://simplesocialbuttons.com?utm_source=ucmm-org&amp;utm_medium=readme&amp;utm_campaign=pro-upgrade) - Plugin for Social share buttons and social icons
 * [Related Posts Thumbnails Plugin](https://wordpress.org/plugins/related-posts-thumbnails/) - For related posts/products
 * [Under Construction, Coming Soon & Maintenance Mode](http://wpbrigade.com/recommend/maintenance-mode?utm_source=ucmm-org&amp;utm_medium=readme&amp;utm_campaign=pro-upgrade) - Plugin for Under construction & Coming soon page
+
 
 == Screenshots ==
 
@@ -92,7 +94,40 @@ This section describes how to install the plugin and get it working.
 4. Under Construction & Maintenance Mode -> Customizer can be used to change the text, logo, background and many more.
 
 
+== External services ==
+
+This plugin connects to the following external services.
+
+= WPBrigade telemetry (app.telemetry.wpbrigade.com) =
+
+After activation, the plugin shows an opt-in screen. If you allow sharing, it sends your site and home URLs, admin email and name, WordPress, PHP and MySQL versions, server details, locale, active theme, the plugin's settings, the IP address of the request and its country. It sends again when the plugin is activated, deactivated or uninstalled, and once a day while you stay opted in. If you click Skip instead, a single activation event with the same site details is sent and nothing more after that. If you submit the optional deactivation feedback form, your answer is sent too. You can opt out at any time from the Plugins screen.
+Terms of use: https://wpbrigade.com/terms-and-conditions/
+Privacy policy: https://wpbrigade.com/privacy-policy/
+
+= iplocation.net =
+
+Each time telemetry site details are sent (see above), the IP address of the current request is sent to api.iplocation.net to look up its country.
+Privacy policy: https://www.iplocation.net/privacy-policy
+
+= Google Fonts =
+
+The opt-in screen shown after activation loads the Poppins font from fonts.googleapis.com and fonts.gstatic.com, so the viewing administrator's IP address and browser user agent are sent to Google. The maintenance page and the plugin's admin pages use the Oswald and Inter fonts bundled with the plugin and make no requests to Google.
+Terms of use: https://developers.google.com/fonts/terms
+Privacy policy: https://policies.google.com/privacy
+
 == Changelog ==
+
+= 3.1.0 – 2026-10-19 =
+* Enhancement: Maintenance and Coming Soon pages now send a 503 status with a Retry-After header, which is better for SEO.
+* Enhancement: Logo width and height now accept plain numbers (e.g. 320 is treated as 320px).
+* Enhancement: Social links typed without `https://` are fixed automatically.
+* Enhancement: Improved the "System Info" report on the Help page.
+* Enhancement: Added Russian, Spanish, French, Italian and Arabic translations.
+* Bugfix: Fixed schedule start and end date handling in the Customizer.
+* Bugfix: Improved keyboard and focus behavior of the page/post exclude dropdown.
+* Bugfix: Fixed translation of some Customizer color labels.
+* Bugfix: Clearer error codes from the settings REST API.
+* Compatibility: Compatible with WordPress 7.1
 
 = 3.0.1 – 2026-07-16 =
 * Bug Fix: Fixed settings dropdown scroll so the search field stays visible while options scroll.
@@ -262,5 +297,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 3.0.1 =
-Upgrade Immediately
+= 3.1.0 =
+Adds a proper 503 status for maintenance pages, new translations and several fixes.

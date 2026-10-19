@@ -4,14 +4,18 @@
  * @since 1.0.0
  */
 $ucmm_wpbrigade_array = (array) get_option( 'ucmm_wpbrigade_customization' );
+$ucmm_default_text_color = '#1F2557';
+$ucmm_hidden_style       = ' style="display:none;"';
 
 /**
- * If a certain value exists in the settings array, return the value 
+ * If a certain value exists in the settings array, return the value
  *
- * @param [string] $ucmm_key
- * @param [array] $ucmm_wpbrigade_array
- * 
- * @return void
+ * @param string $ucmm_key
+ * @param array  $ucmm_wpbrigade_array
+ *
+ * @return mixed|null Setting value, or null when the key is not stored.
+ * @since 1.0.0
+ * @version 3.1.0
  */
 function ucmm_wpbrigade_option_key( $ucmm_key, $ucmm_wpbrigade_array ) {
 
@@ -20,9 +24,8 @@ function ucmm_wpbrigade_option_key( $ucmm_key, $ucmm_wpbrigade_array ) {
 		return $ucmm_wpbrigade_array[ $ucmm_key ];
 
 	}
-	// else {
-	// return false;
-	// }
+
+	return null;
 }
 /**
  * ucmm_wpbrigade_default_option_key
@@ -48,7 +51,7 @@ function ucmm_wpbrigade_default_option_key( $ucmm_key, $ucmm_wpbrigade_array, $d
  * @param string $url         Profile URL (may be empty in preview).
  * @param bool   $force       If true, output even when URL is empty (Customizer preview).
  * @return void
- * 
+ *
  * @since 3.0.0
  */
 function ucmm_wpbrigade_print_social_icon( $network_key, $url, $force ) {
@@ -172,8 +175,8 @@ $ucmm_logo_src            = ( null !== $ucmm_logo && '' !== $ucmm_logo )
 	: plugins_url( 'img/logo-img.png', __FILE__ );
 $ucmm_header            = ucmm_wpbrigade_option_key( 'header_text', $ucmm_wpbrigade_array );
 $ucmm_footer            = ucmm_wpbrigade_option_key( 'footer_text', $ucmm_wpbrigade_array );
-$ucmm_logo_width        = ucmm_wpbrigade_option_key( 'ucmm_logo_width', $ucmm_wpbrigade_array );
-$ucmm_logo_height       = ucmm_wpbrigade_option_key( 'ucmm_logo_height', $ucmm_wpbrigade_array );
+$ucmm_logo_width        = UCMM_WPBrigade_Entities::ucmm_sanitize_css_size( ucmm_wpbrigade_option_key( 'ucmm_logo_width', $ucmm_wpbrigade_array ) );
+$ucmm_logo_height       = UCMM_WPBrigade_Entities::ucmm_sanitize_css_size( ucmm_wpbrigade_option_key( 'ucmm_logo_height', $ucmm_wpbrigade_array ) );
 $ucmm_seo_defaults      = UCMM_WPBrigade_Entities::ucmm_wpbrigade_seo_defaults();
 $ucmm_seo_title         = ucmm_wpbrigade_default_option_key( 'ucmm_seo_title', $ucmm_wpbrigade_array, $ucmm_seo_defaults['ucmm_seo_title'] );
 $ucmm_seo_description   = ucmm_wpbrigade_default_option_key( 'ucmm_seo_description', $ucmm_wpbrigade_array, $ucmm_seo_defaults['ucmm_seo_description'] );
@@ -282,23 +285,28 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 }
 
 ?>
+<!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>" />
-	<!-- <link rel="icon" href="<?php // echo site_icon_url(); ?>" sizes="32x32" /> -->
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="title" content="<?php echo esc_attr( $ucmm_seo_title ); ?>" />
-	<meta name="description" content="<?php echo esc_attr( $ucmm_seo_description ); ?>" />
-	<meta name="url" content="<?php echo esc_url( $ucmm_seo_url ); ?>" />
+	<meta name="description" content="<?php echo '' !== $ucmm_seo_description ? esc_attr( $ucmm_seo_description ) : esc_html( get_bloginfo( 'description' ) ); ?>" />
+	<meta name="url" content="<?php echo '' !== $ucmm_seo_url ? esc_url( $ucmm_seo_url ) : esc_url( home_url() ); ?>" />
 	<meta name="site_name" content="<?php echo esc_attr( $ucmm_seo_sitename ); ?>" />
-	<meta name="author" content="<?php echo esc_attr( $ucmm_seo_admin ); ?>">
-	<meta name="keywords" content="<?php echo esc_attr( $ucmm_seo_keywords ); ?>">
-	<title><?php echo get_bloginfo( 'name' ); ?></title>
+	<meta name="author" content="<?php echo '' !== $ucmm_seo_admin ? esc_attr( $ucmm_seo_admin ) : esc_html( get_bloginfo( 'name' ) ); ?>">
+	<meta name="keywords" content="<?php echo '' !== $ucmm_seo_keywords ? esc_attr( $ucmm_seo_keywords ) : esc_html( get_bloginfo( 'keywords' ) ); ?>">
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="<?php echo '' !== $ucmm_seo_title ? esc_attr( $ucmm_seo_title ) : esc_attr( get_bloginfo( 'name' ) ); ?>" />
+	<meta property="og:description" content="<?php echo '' !== $ucmm_seo_description ? esc_attr( $ucmm_seo_description ) : esc_attr( get_bloginfo( 'description' ) ); ?>" />
+	<meta property="og:url" content="<?php echo '' !== $ucmm_seo_url ? esc_url( $ucmm_seo_url ) : esc_url( home_url() ); ?>" />
+	<meta property="og:site_name" content="<?php echo esc_attr( $ucmm_seo_sitename ); ?>" />
+	<?php if ( ! $ucmm_logo_is_removed && ! empty( $ucmm_logo_src ) ) : ?>
+	<meta property="og:image" content="<?php echo esc_url( $ucmm_logo_src ); ?>" />
+	<?php endif; ?>
+	<title><?php echo '' !== $ucmm_seo_title ? esc_attr( $ucmm_seo_title ) : esc_html( get_bloginfo( 'name' ) ); ?></title>
 
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<link href="<?php echo plugins_url( 'assets/css/oswald.css', __FILE__ ); ?>" rel="stylesheet">
 
 	<link href="<?php echo plugins_url( 'assets/css/fa-brands.min.css', __FILE__ ); ?>" rel="stylesheet">
 	<link href="<?php echo plugins_url( 'assets/css/fontawesome.min.css', __FILE__ ); ?>" rel="stylesheet">
@@ -344,13 +352,18 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 
 	}
 	.ucmm-bottom-vector-container {
+		display: flex;
 		flex: 1;
 		height: calc(100dvh - 425px);
 		max-height: 450px;
 		min-height: 300px;
+		min-width: 0;
+		min-height: 0;
+		overflow: hidden;
 	}
 	.ucmm-bottom-vector-container img {
 		max-height: 100%;
+		object-fit: contain;
 	}
 	.ucmm-main {
 		align-items: center;
@@ -479,7 +492,7 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 	.ucmm-content h1{
 		margin: 0;
 		box-sizing: border-box;
-		color: <?php echo esc_attr( ! empty( $ucmm_header_text_color ) ? $ucmm_header_text_color : '#1F2557' ); ?>;
+		color: <?php echo esc_attr( ! empty( $ucmm_header_text_color ) ? $ucmm_header_text_color : $ucmm_default_text_color ); ?>;
 		font-family: "Oswald",Impact,sans-serif;
 		font-size: min(14vh, 6.25rem);
 		font-weight: 700;
@@ -494,7 +507,7 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 
 	h1{
 		box-sizing: border-box;
-		color: <?php echo esc_attr( ! empty( $ucmm_header_text_color ) ? $ucmm_header_text_color : '#1F2557' ); ?>;
+		color: <?php echo esc_attr( ! empty( $ucmm_header_text_color ) ? $ucmm_header_text_color : $ucmm_default_text_color ); ?>;
 		font-family: "Oswald", sans-serif;
 		font-size: clamp( 2.25rem, 8vw, 6.25rem );
 		font-weight: 600;
@@ -508,7 +521,7 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 	}
 	.ucmm-content .ucmm-subheading{
 		box-sizing: border-box;
-		color: <?php echo isset( $ucmm_footer_text_color ) ? esc_attr( $ucmm_footer_text_color ) : '#1F2557'; ?>;
+		color: <?php echo isset( $ucmm_footer_text_color ) ? esc_attr( $ucmm_footer_text_color ) : esc_attr( $ucmm_default_text_color ); ?>;
 		font-family: "Oswald", sans-serif;
 		font-size: 24.41px;
 		font-style: normal;
@@ -523,7 +536,7 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 		color: inherit;
 	}
 	.footer-love {
-		color: <?php echo ! empty( $ucmm_love_text_color ) ? sanitize_hex_color( $ucmm_love_text_color ) : '#1F2557'; ?>;
+		color: <?php echo ! empty( $ucmm_love_text_color ) ? sanitize_hex_color( $ucmm_love_text_color ) : esc_attr( $ucmm_default_text_color ); ?>;
 		font-family: "Oswald", Impact, sans-serif;
 		padding: 3px;
 		padding-bottom: 5px;
@@ -619,19 +632,16 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 		display: none;
 		<?php } ?>
 	}
-	body.ucmm-social-style-new .ucmm-facebook-icon,
-	body.ucmm-social-style-new .ucmm-twitter-icon,
-	body.ucmm-social-style-new .ucmm-linkedin-icon,
-	body.ucmm-social-style-new .ucmm-google-icon,
-	body.ucmm-social-style-new .ucmm-youtube-icon,
-	body.ucmm-social-style-new .ucmm-instagram-icon,
-	body.ucmm-social-style-new .ucmm-pinterest-icon,
-	body.ucmm-social-style-new .ucmm-codepen-icon{
+	body.ucmm-social-style-new .ucmm-icon{
 		background: #ffffff;
 		box-shadow: 4px 4px 8px 0 #0000000D;
 	}
+	body.ucmm-social-style-new .ucmm-icon:hover .fab{
+		color: #000000;
+	}
 	body.ucmm-social-style-new .ucmm-icon .fab{
 		color: #707070;
+		line-height: 35px;
 	}
 	body.ucmm-social-style-new .ucmm-twitter-icon svg path{
 		fill: #707070;
@@ -830,11 +840,23 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 			}
 		}
 	<?php endif; ?>
-	
+
 	</style>
 
 	<?php if ( is_user_logged_in() && ! is_customize_preview() ) : ?>
-	<?php wp_head(); ?>
+	<?php
+	// Full head for admin bar assets; includes Site Icon via wp_site_icon.
+	wp_head();
+	?>
+	<?php else : ?>
+	<?php
+	// Visitors skip full wp_head (theme/plugin front-end assets), but keep
+	// the Settings → Site Icon favicon so the browser does not fall back to
+	// WordPress's default /favicon.ico.
+	if ( function_exists( 'wp_site_icon' ) ) {
+		wp_site_icon();
+	}
+	?>
 	<?php endif; ?>
 </head>
 <body class="<?php echo esc_attr( implode( ' ', $ucmm_body_classes ) ); ?>">
@@ -842,10 +864,10 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 <?php wp_body_open(); ?>
 <?php endif; ?>
 <header class="ucmm-logo">
-<img src="<?php echo esc_url( $ucmm_logo_src ); ?>" alt="<?php echo esc_attr( $ucmm_logo_alt ); ?>"<?php echo $ucmm_logo_is_removed ? ' style="display:none;"' : ''; ?>>
+<img src="<?php echo esc_url( $ucmm_logo_src ); ?>" alt="<?php echo esc_attr( $ucmm_logo_alt ); ?>"<?php echo $ucmm_logo_is_removed ? $ucmm_hidden_style : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded display attribute. ?>>
 	</header>
 	<div class="ucmm-main">
-	<div class="ucmm-content" role="main">
+	<main class="ucmm-content">
 		<h1>
 		<?php
 		if ( isset( $ucmm_header ) ) {
@@ -864,10 +886,10 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 		}
 		?>
 		</div>
-	</div>
+	</main>
 
 	<?php if ( is_customize_preview() || ( $ucmm_show_end_time && $ucmm_schedule_end_time ) ) : ?>
-	<div class="ucmm_schedule_time"<?php echo ( is_customize_preview() && ! $ucmm_show_end_time ) ? ' style="display:none;"' : ''; ?>>
+	<div class="ucmm_schedule_time"<?php echo ( is_customize_preview() && ! $ucmm_show_end_time ) ? $ucmm_hidden_style : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded display attribute. ?>>
 		<?php if ( 'invalid' === $ucmm_schedule_countdown_state && is_customize_preview() ) : ?>
 			<div class="ucmm-schedule-notice ucmm-schedule-notice--error" role="alert"><?php esc_html_e( 'End time must be later than the start time. This schedule cannot run until corrected.', 'ucmm-wpbrigade' ); ?></div>
 		<?php elseif ( 'expired' === $ucmm_schedule_countdown_state ) : ?>
@@ -877,7 +899,7 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 				<span class="ucmm-schedule-expired"><?php echo esc_html( apply_filters( 'ucmm_redirect_message', __( 'Website is now LIVE! will be redirected to homepage shortly. If not, please refresh the page.', 'ucmm-wpbrigade' ) ) ); ?></span>
 			<?php endif; ?>
 		<?php elseif ( is_customize_preview() && false !== $ucmm_schedule_start_ts && time() < $ucmm_schedule_start_ts && 'countdown' === $ucmm_schedule_countdown_state ) : ?>
-			<div class="ucmm-schedule-notice ucmm-schedule-notice--info" role="status"><?php esc_html_e( 'Maintenance has not started yet. The countdown timer will begin at the scheduled start time.', 'ucmm-wpbrigade' ); ?></div>
+			<div class="ucmm-schedule-notice ucmm-schedule-notice--info" aria-live="polite"><?php esc_html_e( 'Maintenance has not started yet. The countdown timer will begin at the scheduled start time.', 'ucmm-wpbrigade' ); ?></div>
 		<?php elseif ( 'countdown' === $ucmm_schedule_countdown_state ) : ?>
 		<div class="ucmm-countdown" role="timer" aria-live="polite">
 			<div class="ucmm-countdown__unit">
@@ -906,10 +928,6 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 	</div>
 
 	<?php
-	/*
-	$social_icons  =array( 'ucmm_facebook_c', 'ucmm_twitter_c', 'ucmm_linkedin_c', 'ucmm_google_c', 'ucmm_youtube_c', 'ucmm_instagram_c', 'ucmm_pinterest_c', 'ucmm_codepen_c' );
-	$social_links = array( 'ucmm_facebook', 'ucmm_twitter', 'ucmm_linkedin', 'ucmm_google', 'ucmm_youtube', 'ucmm_instagram', 'ucmm_pinterest', 'ucmm_codepen' );
-	*/
 	if ( is_customize_preview() ) {
 		echo '<div class="ucmm-social-icons">';
 		foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
@@ -926,14 +944,14 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 		echo '</div>';
 	}
 	?>
-	<div class="ucmm-bottom-vector-container"<?php echo $ucmm_vector_is_removed ? ' style="display:none;"' : ''; ?>>
+	<div class="ucmm-bottom-vector-container"<?php echo $ucmm_vector_is_removed ? $ucmm_hidden_style : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded display attribute. ?>>
 		<img
 			class="ucmm-bottom-vector"
 			src="<?php echo esc_url( $ucmm_vector_src ); ?>"
 			alt="<?php esc_attr_e( 'Construction vector', 'ucmm-wpbrigade' ); ?>"
 		>
 	</div>
-	
+
 
 	<?php if ( $ucmm_footer_love ) : ?>
 		<footer class="footer-love">
@@ -941,7 +959,7 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 		</footer>
 	<?php endif; ?>
 
-<?php if ( is_customize_preview() || ( $ucmm_show_end_time && $ucmm_schedule_end_time ) ) : // statr if  to show counter add counter script 
+<?php if ( is_customize_preview() || ( $ucmm_show_end_time && $ucmm_schedule_end_time ) ) : // statr if  to show counter add counter script
 ?>
 
 

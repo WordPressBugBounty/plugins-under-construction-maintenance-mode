@@ -1,0 +1,196 @@
+{
+    "translation-revision-date": "2026-10-12 09:08+0000",
+    "generator": "WP-CLI\/2.11.0",
+    "source": "build\/index.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es-ES",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Customizer": [
+                "Personalizador"
+            ],
+            "%d item selected": [
+                "%d elemento seleccionado",
+                "%d elementos seleccionados"
+            ],
+            "Selected: %s": [
+                "Seleccionado: %s"
+            ],
+            "Remove %s": [
+                "Eliminar %s"
+            ],
+            "%1$s. %2$s": [
+                "%1$s. %2$s"
+            ],
+            "Close page list": [
+                "Cerrar lista de p\u00e1ginas"
+            ],
+            "Open page list": [
+                "Abrir lista de p\u00e1ginas"
+            ],
+            "Search pages and posts": [
+                "Buscar p\u00e1ginas y publicaciones"
+            ],
+            "Search pages...": [
+                "Buscar p\u00e1ginas..."
+            ],
+            "No pages found": [
+                "No se encontraron p\u00e1ginas"
+            ],
+            "Activate:": [
+                "Activar:"
+            ],
+            "Turn on maintenance mode for your site.": [
+                "Activa el modo de mantenimiento para tu sitio."
+            ],
+            "Enable On:": [
+                "Habilitar en:"
+            ],
+            "Enable maintenance mode on": [
+                "Habilitar el modo de mantenimiento en"
+            ],
+            "Entire Site": [
+                "Todo el sitio"
+            ],
+            "Exclude specific pages": [
+                "Excluir p\u00e1ginas espec\u00edficas"
+            ],
+            "Pages and posts to exclude": [
+                "P\u00e1ginas y publicaciones a excluir"
+            ],
+            "Choose pages\/posts to exclude...": [
+                "Elige p\u00e1ginas\/publicaciones a excluir..."
+            ],
+            "Specific Pages Only": [
+                "Solo p\u00e1ginas espec\u00edficas"
+            ],
+            "Pages and posts to enable maintenance on": [
+                "P\u00e1ginas y publicaciones para habilitar el mantenimiento"
+            ],
+            "Choose pages\/posts...": [
+                "Elige p\u00e1ginas\/publicaciones..."
+            ],
+            "Disable Mode For:": [
+                "Desactivar modo para:"
+            ],
+            "Choose the roles to disable maintenance mode for": [
+                "Elige los roles para los que desactivar el modo de mantenimiento"
+            ],
+            "Reset Settings on Uninstall:": [
+                "Restablecer configuraciones al desinstalar:"
+            ],
+            "Delete all plugin settings when the plugin is uninstalled.": [
+                "Eliminar todas las configuraciones del plugin cuando se desinstale."
+            ],
+            "Failed to load settings. Please try again.": [
+                "Error al cargar configuraciones. Por favor, int\u00e9ntalo de nuevo."
+            ],
+            "Settings saved successfully!": [
+                "\u00a1Configuraciones guardadas con \u00e9xito!"
+            ],
+            "Failed to save settings: %s": [
+                "Error al guardar configuraciones: %s"
+            ],
+            "Your maintenance page is showing on the pages you've selected below. All other visitors will see it, except the roles you've excluded.": [
+                "Tu p\u00e1gina de mantenimiento se muestra en las p\u00e1ginas que has seleccionado a continuaci\u00f3n. Todos los dem\u00e1s visitantes la ver\u00e1n, excepto los roles que has excluido."
+            ],
+            "Specific pages mode is enabled, but no pages are selected yet. Maintenance will not be shown until you choose at least one page.": [
+                "El modo de p\u00e1ginas espec\u00edficas est\u00e1 habilitado, pero a\u00fan no se han seleccionado p\u00e1ginas. El mantenimiento no se mostrar\u00e1 hasta que elijas al menos una p\u00e1gina."
+            ],
+            "Your website is currently in maintenance mode, excluding selected pages. Visitors (except those with selected roles) will see the maintenance page.": [
+                "Tu sitio web est\u00e1 actualmente en modo de mantenimiento, excluyendo las p\u00e1ginas seleccionadas. Los visitantes (excepto aquellos con roles seleccionados) ver\u00e1n la p\u00e1gina de mantenimiento."
+            ],
+            "Your site is live in maintenance mode. All visitors will see your maintenance page, except the user roles you've excluded below.": [
+                "Tu sitio est\u00e1 activo en modo de mantenimiento. Todos los visitantes ver\u00e1n tu p\u00e1gina de mantenimiento, excepto los roles de usuario que has excluido a continuaci\u00f3n."
+            ],
+            "Loading settings...": [
+                "Cargando configuraciones..."
+            ],
+            "Maintenance Mode Settings": [
+                "Configuraciones del Modo de Mantenimiento"
+            ],
+            "Inactive": [
+                "Inactivo"
+            ],
+            "Partially Active": [
+                "Parcialmente Activo"
+            ],
+            "Active": [
+                "Activo"
+            ],
+            "Temporarily hide your site from visitors with a custom maintenance page while you make updates.": [
+                "Oculta temporalmente tu sitio de los visitantes con una p\u00e1gina de mantenimiento personalizada mientras realizas actualizaciones."
+            ],
+            "Maintenance mode status": [
+                "Estado del modo de mantenimiento"
+            ],
+            "Maintenance Mode is Partially Active": [
+                "El Modo de Mantenimiento est\u00e1 Parcialmente Activo"
+            ],
+            "Maintenance Mode is Active": [
+                "El Modo de Mantenimiento est\u00e1 Activo"
+            ],
+            "Heads up:": [
+                "Atenci\u00f3n:"
+            ],
+            "A scheduled maintenance window is currently active in the customizer, which takes priority over this setting. So this option is being ignored for now. To use this setting instead, turn off the scheduled maintenance option in the ": [
+                "Actualmente hay una ventana de mantenimiento programada activa en el personalizador, que tiene prioridad sobre esta configuraci\u00f3n. Por lo tanto, esta opci\u00f3n se est\u00e1 ignorando por ahora. Para usar esta configuraci\u00f3n en su lugar, desactiva la opci\u00f3n de mantenimiento programado en el "
+            ],
+            ", then re-enable the default maintenance mode option here.": [
+                ", luego vuelve a habilitar la opci\u00f3n de modo de mantenimiento predeterminada aqu\u00ed."
+            ],
+            "Save Changes": [
+                "Guardar Cambios"
+            ],
+            "Dismiss notice": [
+                "Descartar aviso"
+            ],
+            "Spread the Word": [
+                "Difundir la Palabra"
+            ],
+            "Share with your facebook friends about this awesome plugin.": [
+                "Comparte con tus amigos de facebook sobre este incre\u00edble plugin."
+            ],
+            "Share on Facebook": [
+                "Compartir en Facebook"
+            ],
+            "Post to Twitter Now": [
+                "Publicar en Twitter Ahora"
+            ],
+            "Share on Twitter": [
+                "Compartir en Twitter"
+            ],
+            "Share on LinkedIn": [
+                "Compartir en LinkedIn"
+            ],
+            "Recommended Plugins": [
+                "Plugins Recomendados"
+            ],
+            "Customize your login screen": [
+                "Personaliza tu pantalla de inicio de sesi\u00f3n"
+            ],
+            "LoginPress": [
+                "LoginPress"
+            ],
+            "Google Analytics in WordPress": [
+                "Google Analytics en WordPress"
+            ],
+            "Analytify": [
+                "Analytify"
+            ],
+            "Social Sharing never been easy without social share Buttons.": [
+                "Compartir en redes sociales nunca ha sido tan f\u00e1cil sin botones de compartir en redes sociales."
+            ],
+            "Simple Social Buttons": [
+                "Botones Sociales Simples"
+            ],
+            "Related Posts Thumbnails": [
+                "Miniaturas de Publicaciones Relacionadas"
+            ]
+        }
+    }
+}
