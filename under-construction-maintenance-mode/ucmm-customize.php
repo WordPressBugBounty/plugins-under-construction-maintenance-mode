@@ -363,6 +363,7 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 	}
 	.ucmm-bottom-vector-container img {
 		max-height: 100%;
+		max-width: 100%;
 		object-fit: contain;
 	}
 	.ucmm-main {
@@ -796,6 +797,11 @@ foreach ( $ucmm_social_icons_order_keys as $ucmm_soc_k ) {
 		}
 	}
 	@media only screen and (max-width: 600px) {
+		/* Scale the heading so long words fit beside the side social icons. */
+		.ucmm-content h1 {
+			font-size: clamp( 28px, 10vw, 47px );
+			overflow-wrap: anywhere;
+		}
 		.ucmm-logo h1{
 			font-size: 2.25rem;
 			line-height: 1.15;

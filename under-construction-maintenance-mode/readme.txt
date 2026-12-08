@@ -5,8 +5,8 @@ Donate link: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=donate-url-li
 Tags: coming soon, under construction, maintenance mode, maintenance, comingsoon,
 Requires at least: 5.0
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 3.1.0
+Tested up to: 7.2
+Stable tag: 3.2.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -69,8 +69,33 @@ Yes, you can set your start and ending date with the time of your maintenance mo
 Yes, you can easily configure SEO of your landing page that includes SEO Meta title, Meta Description, and Focus keyword.
  
 = Who can view the website while it's under construction or maintenance mode? =
- 
+
 Only logged-in users can see the website while it’s under construction or maintenance mode, plus you can also disable different roles to view the website during the maintenance or under construction mode.
+
+= Why does the site still show as live after I turned on maintenance mode? =
+
+If you use a page cache or CDN (for example WP Rocket, LiteSpeed Cache, Cloudflare), a URL that was cached while maintenance was off can keep returning 200 after maintenance is enabled, because the plugin never runs on a cache hit. The 503 response itself is not cacheable, which is correct. Purge your page cache and CDN cache after enabling maintenance mode so visitors receive the maintenance page.
+
+= Is the REST API blocked during maintenance mode? =
+
+Yes. In "Whole Site" mode, REST API requests (`/wp-json/...` and `?rest_route=...`) return a 503 response with a Retry-After header for logged-out visitors and for roles that are not ticked under "Disable Mode For:". This stops posts, pages and the author list from being read through the API while the site is hidden.
+
+Users who can edit posts (Contributor and above) are not blocked, even when their role is not ticked. The block editor and other admin screens need the REST API to work, and these users can already see the content in wp-admin. They still see the maintenance page on the front end.
+
+In "Specific Pages" mode, only the selected pages, posts and custom post type items are hidden: their single-item routes (for example `/wp-json/wp/v2/pages/<id>`, `/wp-json/wp/v2/posts/<id>` or `/wp-json/wp/v2/product/<id>`) return 503, and they are left out of list endpoints, search results and oEmbed. Their comments and attached media are hidden too. The rest of the REST API stays open.
+
+= How can I keep a REST API route open during maintenance mode? =
+
+Use the `ucmm_rest_allowed_namespaces` filter. For example, to keep Contact Form 7 working on a page you excluded from maintenance:
+
+`add_filter( 'ucmm_rest_allowed_namespaces', function ( $namespaces ) {
+	$namespaces[] = 'contact-form-7/v1';
+	return $namespaces;
+} );`
+
+In the same way, add `'wc/store/v1'` to keep the WooCommerce cart and checkout blocks working on an excluded page.
+
+The plugin's own `ucmm/v1` namespace is always allowed so its settings screen keeps working.
 
 == Installation ==
 
@@ -93,29 +118,24 @@ This section describes how to install the plugin and get it working.
 3. If you want to Disable Roles for admin or someone else. Choose Disable Roles option.
 4. Under Construction & Maintenance Mode -> Customizer can be used to change the text, logo, background and many more.
 
-
-== External services ==
-
-This plugin connects to the following external services.
-
-= WPBrigade telemetry (app.telemetry.wpbrigade.com) =
-
-After activation, the plugin shows an opt-in screen. If you allow sharing, it sends your site and home URLs, admin email and name, WordPress, PHP and MySQL versions, server details, locale, active theme, the plugin's settings, the IP address of the request and its country. It sends again when the plugin is activated, deactivated or uninstalled, and once a day while you stay opted in. If you click Skip instead, a single activation event with the same site details is sent and nothing more after that. If you submit the optional deactivation feedback form, your answer is sent too. You can opt out at any time from the Plugins screen.
-Terms of use: https://wpbrigade.com/terms-and-conditions/
-Privacy policy: https://wpbrigade.com/privacy-policy/
-
-= iplocation.net =
-
-Each time telemetry site details are sent (see above), the IP address of the current request is sent to api.iplocation.net to look up its country.
-Privacy policy: https://www.iplocation.net/privacy-policy
-
-= Google Fonts =
-
-The opt-in screen shown after activation loads the Poppins font from fonts.googleapis.com and fonts.gstatic.com, so the viewing administrator's IP address and browser user agent are sent to Google. The maintenance page and the plugin's admin pages use the Oswald and Inter fonts bundled with the plugin and make no requests to Google.
-Terms of use: https://developers.google.com/fonts/terms
-Privacy policy: https://policies.google.com/privacy
-
 == Changelog ==
+
+= 3.2.0 – 2026-12-08 =
+* Security: Visitors can no longer read your posts, pages or author list through the REST API while maintenance mode is on. Thanks to [kta1kri](https://github.com/kta1kri) for reporting it.
+* Security: The settings page no longer prints your user account details into the page source.
+* New Feature: Redesigned settings sidebar with collapsible panels, recommended plugins, newsletter sign-up and star rating.
+* Enhancement: You can now pick custom post type items (for example products or portfolio items) in "Exclude specific pages" and "Specific Pages Only".
+* Enhancement: In "Specific Pages" mode, the pages, posts and custom post type items you pick are now hidden from the REST API too.
+* Enhancement: The page picker now searches on the server, so it stays fast on sites with thousands of posts or products.
+* Enhancement: Selecting the WooCommerce Shop page now also covers the shop (product archive) page.
+* Enhancement: New filter to keep chosen REST API routes open during maintenance.
+* Enhancement: Added FAQs about the REST API and about clearing your cache after turning maintenance mode on.
+* Bugfix: The settings screen no longer loads blank on WordPress versions older than 6.6.
+* Bugfix: The settings screen now warns you when "Specific Pages Only" is chosen but no pages are picked.
+* Bugfix: Fixed the heading overlapping the social icons and sideways scrolling on small screens.
+* Bugfix: Fixed a stray quote left in tracking code after it is cleaned.
+* Bugfix: Removed the blank item under Help in the admin menu.
+* Compatibility: Compatible with WordPress 7.2
 
 = 3.1.0 – 2026-10-19 =
 * Enhancement: Maintenance and Coming Soon pages now send a 503 status with a Retry-After header, which is better for SEO.
@@ -296,6 +316,9 @@ Privacy policy: https://policies.google.com/privacy
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.2.0 =
+Security release: blocks REST API content during maintenance mode and stops printing account details into the settings page. Update recommended.
 
 = 3.1.0 =
 Adds a proper 503 status for maintenance pages, new translations and several fixes.

@@ -89,9 +89,46 @@ class UCMM_WPBrigade_Setting {
     }
 
     /**
+     * Fallback for the `react-jsx-runtime` script on WordPress older than 6.6.
+     *
+     * Defines window.ReactJSXRuntime (jsx, jsxs, Fragment) on top of
+     * React.createElement, which is what the build expects from that script.
+     *
+     * @since 3.2.0
+     * @return string JavaScript.
+     */
+    private function ucmm_get_jsx_runtime_fallback() {
+      return 'window.ReactJSXRuntime = window.ReactJSXRuntime || ( function ( React ) {
+	function create( type, config, maybeKey, isStatic ) {
+		var props = {}, name, children = config ? config.children : undefined;
+		for ( name in config ) {
+			if ( Object.prototype.hasOwnProperty.call( config, name ) && "children" !== name ) {
+				props[ name ] = config[ name ];
+			}
+		}
+		if ( undefined !== maybeKey ) {
+			props.key = maybeKey;
+		}
+		if ( undefined === children ) {
+			return React.createElement( type, props );
+		}
+		if ( isStatic && Array.isArray( children ) ) {
+			return React.createElement.apply( null, [ type, props ].concat( children ) );
+		}
+		return React.createElement( type, props, children );
+	}
+	return {
+		Fragment: React.Fragment,
+		jsx: function ( type, config, key ) { return create( type, config, key, false ); },
+		jsxs: function ( type, config, key ) { return create( type, config, key, true ); }
+	};
+} )( window.React );';
+    }
+
+    /**
      * Enqueue React assets for the settings page
      *
-     * @version 3.0.0
+     * @version 3.2.0
      * @return void
      */
     public function ucmm_enqueue_react_assets() {
@@ -110,6 +147,15 @@ class UCMM_WPBrigade_Setting {
       $asset_file = UCMM_WPBRIGADE_DIR_PATH . 'build/index.asset.php';
       $asset_data = file_exists( $asset_file ) ? require_once $asset_file : array( 'dependencies' => array(), 'version' => UCMM_WPBRIGADE_VERSION );
 
+      // WordPress registers react-jsx-runtime from 6.6 only. Without it the bundle is
+      // never printed and the settings screen is blank, so load a small fallback instead.
+      $jsx_runtime_index = array_search( 'react-jsx-runtime', $asset_data['dependencies'], true );
+      if ( false !== $jsx_runtime_index && ! wp_script_is( 'react-jsx-runtime', 'registered' ) ) {
+        wp_register_script( 'ucmm-react-jsx-runtime', false, array( 'react' ), UCMM_WPBRIGADE_VERSION, true );
+        wp_add_inline_script( 'ucmm-react-jsx-runtime', $this->ucmm_get_jsx_runtime_fallback() );
+        $asset_data['dependencies'][ $jsx_runtime_index ] = 'ucmm-react-jsx-runtime';
+      }
+
       wp_enqueue_script(
         'ucmm-react-settings',
         UCMM_WPBRIGADE_DIR_URL . 'build/index.js',
@@ -125,10 +171,18 @@ class UCMM_WPBrigade_Setting {
         UCMM_WPBRIGADE_VERSION
       );
 
+      // Oswald is bundled locally; the sidebar uses it for headings.
+      wp_enqueue_style(
+        'ucmm-oswald-font',
+        UCMM_WPBRIGADE_DIR_URL . 'assets/css/oswald.css',
+        array(),
+        UCMM_WPBRIGADE_VERSION
+      );
+
       wp_enqueue_style(
         'ucmm-react-settings',
         UCMM_WPBRIGADE_DIR_URL . 'build/index.css',
-        array( 'ucmm-inter-font' ),
+        array( 'ucmm-inter-font', 'ucmm-oswald-font' ),
         $asset_data['version']
       );
 
@@ -137,15 +191,70 @@ class UCMM_WPBrigade_Setting {
         'ucmm-react-settings',
         'ucmmAdmin',
         array(
-          'apiUrl' => home_url( '/wp-json/' ),
+          'apiUrl' => rest_url(),
           'nonce'  => wp_create_nonce( 'wp_rest' ),
           'customizerUrl' => ucmm_wpbrigade_get_customizer_url(),
-          'currentUser' => wp_get_current_user(),
           'pluginUrl' => UCMM_WPBRIGADE_DIR_URL,
+          'sidebar' => $this->ucmm_get_sidebar_data(),
         )
       );
 
       wp_set_script_translations( 'ucmm-react-settings', 'ucmm-wpbrigade', UCMM_WPBRIGADE_DIR_PATH . 'languages' );
+    }
+
+    /**
+     * Data the settings sidebar needs from PHP. Everything is checked on this site; nothing is sent anywhere.
+     *
+     * @since 3.2.0
+     * @return array {
+     *     @type bool  $show          Whether to render the sidebar. Filterable with `ucmm_show_sidebar`.
+     *     @type array $activePlugins Product id => whether that plugin is already active, so it is not promoted.
+     *     @type array $freeActive    Paid product id => whether its free plugin is active (card then links to Pro).
+     * }
+     */
+    public function ucmm_get_sidebar_data() {
+
+      if ( ! function_exists( 'is_plugin_active' ) ) {
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+      }
+
+      // Product id (as used in src/sidebar/sidebarData.jsx) => plugin file.
+      // Pro products are hidden only once their Pro plugin is active, so free users still see the upgrade.
+      $products = array(
+        'analytify'  => 'wp-analytify-pro/wp-analytify-pro.php',
+        'loginpress' => 'loginpress-pro/loginpress-pro.php',
+        'ssb'        => 'simple-social-buttons-pro/simple-social-buttons-pro.php',
+        'rpt'        => 'related-posts-thumbnails/related-posts-thumbnails.php',
+      );
+
+      $active = array();
+      foreach ( $products as $id => $file ) {
+        $active[ $id ] = is_plugin_active( $file );
+      }
+
+      // Free plugins of the paid products: until one is active its card links to the free plugin, then to Pro.
+      $free_products = array(
+        'analytify'  => 'wp-analytify/wp-analytify.php',
+        'loginpress' => 'loginpress/loginpress.php',
+        'ssb'        => 'simple-social-buttons/simple-social-buttons.php',
+      );
+
+      $free_active = array();
+      foreach ( $free_products as $id => $file ) {
+        $free_active[ $id ] = (bool) is_plugin_active( $file );
+      }
+
+      return array(
+        /**
+         * Filters whether the promotional sidebar shows on the Under Construction settings page.
+         *
+         * @since 3.2.0
+         * @param bool $show Default true.
+         */
+        'show'          => (bool) apply_filters( 'ucmm_show_sidebar', true ),
+        'activePlugins' => $active,
+        'freeActive'    => $free_active,
+      );
     }
 
     /**

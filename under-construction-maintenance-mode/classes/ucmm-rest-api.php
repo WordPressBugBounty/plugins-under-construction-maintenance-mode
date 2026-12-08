@@ -62,11 +62,30 @@ class UCMM_REST_API {
             'permission_callback' => array( $this, 'check_permissions' ),
         ) );
 
-        // Pages and posts endpoint
+        // Pages, posts and custom post type items for the page pickers.
         register_rest_route( $this->namespace, '/pages-posts', array(
             'methods' => 'GET',
             'callback' => array( $this, 'get_pages_and_posts' ),
             'permission_callback' => array( $this, 'check_permissions' ),
+            'args' => array(
+                'search' => array(
+                    'type' => 'string',
+                    'default' => '',
+                    'sanitize_callback' => 'sanitize_text_field',
+                ),
+                'include' => array(
+                    'type' => 'array',
+                    'items' => array( 'type' => 'integer' ),
+                    'default' => array(),
+                    'sanitize_callback' => 'wp_parse_id_list',
+                ),
+                'per_page' => array(
+                    'type' => 'integer',
+                    'default' => 20,
+                    'minimum' => 1,
+                    'maximum' => 100,
+                ),
+            ),
         ) );
     }
 
@@ -381,58 +400,123 @@ class UCMM_REST_API {
     }
 
     /**
-     * Get pages and posts for multi-select.
+     * Singular label of a post type for picker rows and chips.
+     *
+     * When two selectable post types share a singular label (e.g. "Course" from
+     * two LMS plugins), the post type key is added so the rows can be told apart.
+     *
+     * @param string $post_type Post type name.
+     * @return string e.g. "Product" or "Course · sfwd-courses".
+     *
+     * @since 3.2.0
+     */
+    private function ucmm_get_post_type_label( $post_type ) {
+        static $label_counts = null;
+
+        $post_type_object = get_post_type_object( $post_type );
+        if ( ! $post_type_object ) {
+            return $post_type;
+        }
+
+        if ( null === $label_counts ) {
+            $label_counts = array();
+            foreach ( ucmm_wpbrigade_get_selectable_post_types() as $selectable_type ) {
+                if ( ! $selectable_type instanceof WP_Post_Type ) {
+                    continue;
+                }
+                $label                 = $selectable_type->labels->singular_name;
+                $label_counts[ $label ] = isset( $label_counts[ $label ] ) ? $label_counts[ $label ] + 1 : 1;
+            }
+        }
+
+        $label = $post_type_object->labels->singular_name;
+
+        if ( isset( $label_counts[ $label ] ) && $label_counts[ $label ] > 1 ) {
+            /* translators: 1: post type singular label, 2: post type key */
+            return sprintf( __( '%1$s · %2$s', 'ucmm-wpbrigade' ), $label, $post_type );
+        }
+
+        return $label;
+    }
+
+    /**
+     * Search pages, posts and custom post type items for the page pickers.
+     *
+     * Without `include`, returns up to `per_page` published items of the selectable
+     * post types, matching `search` by title. With `include`, returns those IDs
+     * (any type and status) so the settings screen can label saved selections.
      *
      * @param WP_REST_Request $request
      * @return WP_REST_Response
      *
      * @since 3.0.0
+     * @version 3.2.0
      */
     public function get_pages_and_posts( $request ) {
         try {
-            $pages_and_posts = array();
+            $include  = array_filter( (array) $request->get_param( 'include' ) );
+            $search   = (string) $request->get_param( 'search' );
+            $per_page = (int) $request->get_param( 'per_page' );
 
-            // Get all published pages
-            $pages = get_posts( array(
-                'post_type' => 'page',
-                'post_status' => 'publish',
-                'posts_per_page' => -1,
-                'orderby' => 'title',
-                'order' => 'ASC'
-            ) );
-
-            // Get all published posts
-            $posts = get_posts( array(
-                'post_type' => 'post',
-                'post_status' => 'publish',
-                'posts_per_page' => -1,
-                'orderby' => 'title',
-                'order' => 'ASC'
-            ) );
-
-            // Format pages
-            foreach ( $pages as $page ) {
-                $pages_and_posts[] = array(
-                    'id' => $page->ID,
-                    'title' => $page->post_title,
-                    'type' => 'page',
-                    'url' => get_permalink( $page->ID )
+            if ( ! empty( $include ) ) {
+                $query_args = array(
+                    // Not 'any': it skips post types registered with exclude_from_search.
+                    'post_type' => array_values( array_diff( get_post_types(), array( 'attachment' ) ) ),
+                    // Every status, including trash, so trashed selections still show (and can be removed).
+                    'post_status' => array_keys( get_post_stati() ),
+                    'post__in' => $include,
+                    'orderby' => 'post__in',
+                    'posts_per_page' => count( $include ),
                 );
+            } else {
+                $post_types = array_keys( ucmm_wpbrigade_get_selectable_post_types() );
+
+                if ( empty( $post_types ) ) {
+                    return $this->ucmm_success_response( '', array() );
+                }
+
+                $query_args = array(
+                    'post_type' => $post_types,
+                    'post_status' => 'publish',
+                    'posts_per_page' => $per_page,
+                    'orderby' => 'title',
+                    'order' => 'ASC',
+                );
+
+                if ( '' !== $search ) {
+                    $query_args['s'] = $search;
+                    // Title-only search (WordPress 6.2+; older versions also search content).
+                    $query_args['search_columns'] = array( 'post_title' );
+                }
             }
 
-            // Format posts
-            foreach ( $posts as $post ) {
-                $pages_and_posts[] = array(
+            $query_args['ignore_sticky_posts']    = true;
+            $query_args['no_found_rows']          = ! empty( $include );
+            $query_args['update_post_meta_cache'] = false;
+            $query_args['update_post_term_cache'] = false;
+            // Saved-item lookup skips language filters (WPML/Polylang) so items in every language resolve; search keeps them.
+            $query_args['suppress_filters']       = ! empty( $include );
+
+            $query = new WP_Query( $query_args );
+            $items = array();
+
+            foreach ( $query->posts as $post ) {
+                $status_object = get_post_status_object( $post->post_status );
+
+                $items[] = array(
                     'id' => $post->ID,
-                    'title' => $post->post_title,
-                    'type' => 'post',
-                    'url' => get_permalink( $post->ID )
+                    'title' => '' !== $post->post_title ? $post->post_title : __( '(no title)', 'ucmm-wpbrigade' ),
+                    'type' => $post->post_type,
+                    'type_label' => $this->ucmm_get_post_type_label( $post->post_type ),
+                    'status' => $post->post_status,
+                    'status_label' => $status_object ? $status_object->label : $post->post_status,
                 );
             }
 
             return new WP_REST_Response( array(
                 'success' => true,
-                'data' => $pages_and_posts
+                'data' => $items,
+                'has_more' => empty( $include ) && (int) $query->found_posts > count( $items ),
             ), 200 );
 
         } catch ( Exception $e ) {

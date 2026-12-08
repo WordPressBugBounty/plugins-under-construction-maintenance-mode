@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-10-12 09:08+0000",
+    "translation-revision-date": "2026-12-07 16:48+0000",
     "generator": "WP-CLI\/2.11.0",
     "source": "build\/index.js",
     "domain": "messages",
@@ -13,6 +13,9 @@
             "Customizer": [
                 "\u062a\u062e\u0635\u064a\u0635"
             ],
+            "%1$s (%2$s)": [
+                "%1$s (%2$s)"
+            ],
             "%d item selected": [
                 "\u062a\u0645 \u0627\u062e\u062a\u064a\u0627\u0631 \u0639\u0646\u0635\u0631 \u0648\u0627\u062d\u062f",
                 "\u062a\u0645 \u0627\u062e\u062a\u064a\u0627\u0631 \u0639\u0646\u0635\u0631\u064a\u0646",
@@ -20,6 +23,15 @@
                 "\u062a\u0645 \u0627\u062e\u062a\u064a\u0627\u0631 4 \u0639\u0646\u0627\u0635\u0631",
                 "\u062a\u0645 \u0627\u062e\u062a\u064a\u0627\u0631 5 \u0639\u0646\u0627\u0635\u0631",
                 "\u062a\u0645 \u0627\u062e\u062a\u064a\u0627\u0631 %d \u0639\u0646\u0635\u0631"
+            ],
+            "Loading...": [
+                "\u062c\u0627\u0631\u064d \u0627\u0644\u062a\u062d\u0645\u064a\u0644..."
+            ],
+            "Could not load items. Please try again.": [
+                "\u0644\u0645 \u064a\u062a\u0645\u0643\u0646 \u0645\u0646 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0639\u0646\u0627\u0635\u0631. \u064a\u0631\u062c\u0649 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649."
+            ],
+            "No pages found": [
+                "\u0644\u0645 \u064a\u062a\u0645 \u0627\u0644\u0639\u062b\u0648\u0631 \u0639\u0644\u0649 \u0635\u0641\u062d\u0627\u062a"
             ],
             "Selected: %s": [
                 "\u0627\u0644\u0645\u062d\u062f\u062f: %s"
@@ -36,14 +48,20 @@
             "Open page list": [
                 "\u0641\u062a\u062d \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0635\u0641\u062d\u0627\u062a"
             ],
-            "Search pages and posts": [
-                "\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0635\u0641\u062d\u0627\u062a \u0648\u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0627\u062a"
+            "Search pages, posts and other content": [
+                "\u0627\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0635\u0641\u062d\u0627\u062a\u060c \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0627\u062a \u0648\u0627\u0644\u0645\u062d\u062a\u0648\u0649 \u0627\u0644\u0622\u062e\u0631"
             ],
-            "Search pages...": [
-                "\u0627\u0644\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0635\u0641\u062d\u0627\u062a..."
+            "Search pages, posts and more...": [
+                "\u0627\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0635\u0641\u062d\u0627\u062a\u060c \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0627\u062a \u0648\u0623\u0643\u062b\u0631..."
             ],
-            "No pages found": [
-                "\u0644\u0645 \u064a\u062a\u0645 \u0627\u0644\u0639\u062b\u0648\u0631 \u0639\u0644\u0649 \u0635\u0641\u062d\u0627\u062a"
+            "(%1$s \u00b7 #%2$d)": [
+                "(%1$s \u00b7 #%2$d)"
+            ],
+            "Showing the first 20 matches. Type to narrow the results.": [
+                "\u0639\u0631\u0636 \u0623\u0648\u0644 20 \u062a\u0637\u0627\u0628\u0642. \u0627\u0643\u062a\u0628 \u0644\u062a\u0636\u064a\u064a\u0642 \u0627\u0644\u0646\u062a\u0627\u0626\u062c."
+            ],
+            "Pick any page, post or custom post type item (for example, a product or portfolio item). Archive and category pages can't be picked, except the WooCommerce Shop page.": [
+                "\u0627\u062e\u062a\u0631 \u0623\u064a \u0635\u0641\u062d\u0629 \u0623\u0648 \u0645\u0634\u0627\u0631\u0643\u0629 \u0623\u0648 \u0639\u0646\u0635\u0631 \u0645\u0646 \u0646\u0648\u0639 \u0645\u0634\u0627\u0631\u0643\u0629 \u0645\u062e\u0635\u0635 (\u0639\u0644\u0649 \u0633\u0628\u064a\u0644 \u0627\u0644\u0645\u062b\u0627\u0644\u060c \u0645\u0646\u062a\u062c \u0623\u0648 \u0639\u0646\u0635\u0631 \u0645\u0646 \u0645\u062d\u0641\u0638\u0629). \u0644\u0627 \u064a\u0645\u0643\u0646 \u0627\u062e\u062a\u064a\u0627\u0631 \u0635\u0641\u062d\u0627\u062a \u0627\u0644\u0623\u0631\u0634\u064a\u0641 \u0648\u0627\u0644\u0641\u0626\u0627\u062a\u060c \u0628\u0627\u0633\u062a\u062b\u0646\u0627\u0621 \u0635\u0641\u062d\u0629 \u0645\u062a\u062c\u0631 WooCommerce."
             ],
             "Activate:": [
                 "\u062a\u0641\u0639\u064a\u0644:"
@@ -92,6 +110,9 @@
             ],
             "Failed to load settings. Please try again.": [
                 "\u0641\u0634\u0644 \u0641\u064a \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a. \u064a\u0631\u062c\u0649 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649."
+            ],
+            "Deleted item #%d": [
+                "\u0627\u0644\u0639\u0646\u0635\u0631 \u0627\u0644\u0645\u062d\u0630\u0648\u0641 #%d"
             ],
             "Settings saved successfully!": [
                 "\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0628\u0646\u062c\u0627\u062d!"
@@ -153,47 +174,146 @@
             "Dismiss notice": [
                 "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0625\u0634\u0639\u0627\u0631"
             ],
-            "Spread the Word": [
-                "\u0646\u0634\u0631 \u0627\u0644\u062e\u0628\u0631"
+            "Subscription failed. Please try again.": [
+                "\u0641\u0634\u0644\u062a \u0639\u0645\u0644\u064a\u0629 \u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643. \u064a\u0631\u062c\u0649 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649."
             ],
-            "Share with your facebook friends about this awesome plugin.": [
-                "\u0634\u0627\u0631\u0643 \u0645\u0639 \u0623\u0635\u062f\u0642\u0627\u0626\u0643 \u0639\u0644\u0649 \u0641\u064a\u0633\u0628\u0648\u0643 \u062d\u0648\u0644 \u0647\u0630\u0647 \u0627\u0644\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0631\u0627\u0626\u0639\u0629."
+            "WordPress guides and plugin updates, about once a month.": [
+                "\u0623\u062f\u0644\u0629 WordPress \u0648\u062a\u062d\u062f\u064a\u062b\u0627\u062a \u0627\u0644\u0645\u0643\u0648\u0646\u0627\u062a \u0627\u0644\u0625\u0636\u0627\u0641\u064a\u0629\u060c \u062a\u0642\u0631\u064a\u0628\u0627\u064b \u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629 \u0641\u064a \u0627\u0644\u0634\u0647\u0631."
             ],
-            "Share on Facebook": [
-                "\u0634\u0627\u0631\u0643 \u0639\u0644\u0649 \u0641\u064a\u0633\u0628\u0648\u0643"
+            "Email": [
+                "\u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a"
             ],
-            "Post to Twitter Now": [
-                "\u0627\u0646\u0634\u0631 \u0639\u0644\u0649 \u062a\u0648\u064a\u062a\u0631 \u0627\u0644\u0622\u0646"
+            "Name (optional)": [
+                "\u0627\u0644\u0627\u0633\u0645 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)"
             ],
-            "Share on Twitter": [
-                "\u0634\u0627\u0631\u0643 \u0639\u0644\u0649 \u062a\u0648\u064a\u062a\u0631"
+            "Your email and name go to WPBrigade, via Mailchimp.": [
+                "\u064a\u062a\u0645 \u0625\u0631\u0633\u0627\u0644 \u0628\u0631\u064a\u062f\u0643 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a \u0648\u0627\u0633\u0645\u0643 \u0625\u0644\u0649 WPBrigade \u0639\u0628\u0631 Mailchimp."
             ],
-            "Share on LinkedIn": [
-                "\u0634\u0627\u0631\u0643 \u0639\u0644\u0649 \u0644\u064a\u0646\u0643\u062f\u0625\u0646"
+            "Privacy policy": [
+                "\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629"
+            ],
+            "Subscribing\u2026": [
+                "\u062c\u0627\u0631\u064d \u0627\u0644\u0627\u0634\u062a\u0631\u0627\u0643..."
+            ],
+            "Subscribe": [
+                "\u0627\u0634\u062a\u0631\u0643"
+            ],
+            "Dismiss message": [
+                "\u0627\u0633\u0642\u0627\u0637 \u0627\u0644\u0631\u0633\u0627\u0644\u0629"
+            ],
+            "Is Under Construction working well for you?": [
+                "\u0647\u0644 \u064a\u0639\u0645\u0644 Under Construction \u0628\u0634\u0643\u0644 \u062c\u064a\u062f \u0645\u0639\u0643\u061f"
+            ],
+            "Your rating": [
+                "\u062a\u0642\u064a\u064a\u0645\u0643"
+            ],
+            "%d out of 5 stars": [
+                "%d \u0645\u0646 5 \u0646\u062c\u0648\u0645"
+            ],
+            "Sorry to hear that.": [
+                "\u0622\u0633\u0641 \u0644\u0633\u0645\u0627\u0639 \u0630\u0644\u0643."
+            ],
+            "Tell us what to fix": [
+                "\u0623\u062e\u0628\u0631\u0646\u0627 \u0628\u0645\u0627 \u064a\u062c\u0628 \u0625\u0635\u0644\u0627\u062d\u0647"
+            ],
+            "Thank you!": [
+                "\u0634\u0643\u0631\u0627 \u0644\u0643!"
+            ],
+            "Post your review on WordPress.org": [
+                "\u0627\u0646\u0634\u0631 \u062a\u0642\u064a\u064a\u0645\u0643 \u0639\u0644\u0649 WordPress.org"
+            ],
+            "Share this plugin": [
+                "\u0634\u0627\u0631\u0643 \u0647\u0630\u0647 \u0627\u0644\u0625\u0636\u0627\u0641\u0629"
+            ],
+            "More from WPBrigade": [
+                "\u0627\u0644\u0645\u0632\u064a\u062f \u0645\u0646 WPBrigade"
+            ],
+            "New: Analytify MCP": [
+                "\u062c\u062f\u064a\u062f: Analytify MCP"
             ],
             "Recommended Plugins": [
                 "\u0627\u0644\u0625\u0636\u0627\u0641\u0627\u062a \u0627\u0644\u0645\u0648\u0635\u0649 \u0628\u0647\u0627"
             ],
-            "Customize your login screen": [
-                "\u062e\u0635\u0635 \u0634\u0627\u0634\u0629 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643"
+            "Newsletter": [
+                "\u0627\u0644\u0646\u0634\u0631\u0629 \u0627\u0644\u0625\u062e\u0628\u0627\u0631\u064a\u0629"
             ],
-            "LoginPress": [
-                "\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644"
+            "Rate Under Construction": [
+                "\u0642\u064a\u0651\u0645 Under Construction"
             ],
-            "Google Analytics in WordPress": [
-                "\u062a\u062d\u0644\u064a\u0644\u0627\u062a \u062c\u0648\u062c\u0644 \u0641\u064a \u0648\u0648\u0631\u062f\u0628\u0631\u064a\u0633"
+            "Analytify MCP": [
+                "Analytify MCP"
+            ],
+            "Ask GA4 questions in Claude or ChatGPT.": [
+                "\u0627\u0637\u0644\u0628 \u0623\u0633\u0626\u0644\u0629 GA4 \u0641\u064a Claude \u0623\u0648 ChatGPT."
+            ],
+            "Pro plan: $8.25\/mo billed yearly": [
+                "\u0627\u0644\u062e\u0637\u0629 \u0627\u0644\u0627\u062d\u062a\u0631\u0627\u0641\u064a\u0629: 8.25 \u062f\u0648\u0644\u0627\u0631 \u0634\u0647\u0631\u064a\u064b\u0627 \u064a\u062a\u0645 \u0627\u0644\u0641\u0648\u062a\u0631\u0629 \u0633\u0646\u0648\u064a\u064b\u0627"
+            ],
+            "Try Analytify MCP": [
+                "\u062c\u0631\u0628 Analytify MCP"
             ],
             "Analytify": [
-                "\u062a\u062d\u0644\u064a\u0644"
+                "Analytify"
             ],
-            "Social Sharing never been easy without social share Buttons.": [
-                "\u0644\u0645 \u064a\u0643\u0646 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a\u0629 \u0623\u0633\u0647\u0644 \u0645\u0646 \u062f\u0648\u0646 \u0623\u0632\u0631\u0627\u0631 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a\u0629."
+            "Analytify Pro": [
+                "Analytify Pro"
+            ],
+            "Google Analytics stats inside your WordPress dashboard.": [
+                "\u0625\u062d\u0635\u0627\u0626\u064a\u0627\u062a Google Analytics \u062f\u0627\u062e\u0644 \u0644\u0648\u062d\u0629 \u062a\u062d\u0643\u0645 WordPress \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643."
+            ],
+            "Get Analytify": [
+                "\u0627\u062d\u0635\u0644 \u0639\u0644\u0649 Analytify"
+            ],
+            "Get Analytify Pro": [
+                "\u0627\u062d\u0635\u0644 \u0639\u0644\u0649 Analytify Pro"
+            ],
+            "LoginPress": [
+                "LoginPress"
+            ],
+            "LoginPress Pro": [
+                "LoginPress Pro"
+            ],
+            "Brand your login page and protect it from attacks.": [
+                "\u0642\u0645 \u0628\u0639\u0644\u0627\u0645\u0629 \u0635\u0641\u062d\u0629 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643 \u0648\u062d\u0645\u0627\u064a\u062a\u0647\u0627 \u0645\u0646 \u0627\u0644\u0647\u062c\u0645\u0627\u062a."
+            ],
+            "Get LoginPress": [
+                "\u0627\u062d\u0635\u0644 \u0639\u0644\u0649 LoginPress"
+            ],
+            "Get LoginPress Pro": [
+                "\u0627\u062d\u0635\u0644 \u0639\u0644\u0649 LoginPress Pro"
             ],
             "Simple Social Buttons": [
-                "\u0623\u0632\u0631\u0627\u0631 \u0627\u062c\u062a\u0645\u0627\u0639\u064a\u0629 \u0628\u0633\u064a\u0637\u0629"
+                "Simple Social Buttons"
+            ],
+            "Simple Social Buttons Pro": [
+                "Simple Social Buttons Pro"
+            ],
+            "Fast, clean share buttons that match your theme.": [
+                "\u0623\u0632\u0631\u0627\u0631 \u0645\u0634\u0627\u0631\u0643\u0629 \u0633\u0631\u064a\u0639\u0629 \u0648\u0646\u0638\u064a\u0641\u0629 \u062a\u062a\u0646\u0627\u0633\u0628 \u0645\u0639 \u062a\u0635\u0645\u064a\u0645\u0643."
+            ],
+            "Get Simple Social Buttons": [
+                "\u0627\u062d\u0635\u0644 \u0639\u0644\u0649 Simple Social Buttons"
+            ],
+            "Get Simple Social Buttons Pro": [
+                "\u0627\u062d\u0635\u0644 \u0639\u0644\u0649 Simple Social Buttons Pro"
             ],
             "Related Posts Thumbnails": [
-                "\u0635\u0648\u0631 \u0645\u0635\u063a\u0631\u0629 \u0644\u0644\u0645\u0634\u0627\u0631\u0643\u0627\u062a \u0630\u0627\u062a \u0627\u0644\u0635\u0644\u0629"
+                "Related Posts Thumbnails"
+            ],
+            "Show related posts with thumbnails to keep readers on your site.": [
+                "\u0639\u0631\u0636 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0627\u062a \u0630\u0627\u062a \u0627\u0644\u0635\u0644\u0629 \u0645\u0639 \u0627\u0644\u0635\u0648\u0631 \u0627\u0644\u0645\u0635\u063a\u0631\u0629 \u0644\u0625\u0628\u0642\u0627\u0621 \u0627\u0644\u0642\u0631\u0627\u0621 \u0641\u064a \u0645\u0648\u0642\u0639\u0643."
+            ],
+            "Get Related Posts": [
+                "\u0627\u062d\u0635\u0644 \u0639\u0644\u0649 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0627\u062a \u0630\u0627\u062a \u0627\u0644\u0635\u0644\u0629"
+            ],
+            "Share on Facebook": [
+                "\u0634\u0627\u0631\u0643 \u0639\u0644\u0649 \u0641\u064a\u0633\u0628\u0648\u0643"
+            ],
+            "Share on X": [
+                "\u0634\u0627\u0631\u0643 \u0639\u0644\u0649 X"
+            ],
+            "Share on LinkedIn": [
+                "\u0634\u0627\u0631\u0643 \u0639\u0644\u0649 \u0644\u064a\u0646\u0643\u062f\u0625\u0646"
             ]
         }
     }

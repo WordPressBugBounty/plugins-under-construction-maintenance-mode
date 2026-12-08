@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-10-12 09:08+0000",
+    "translation-revision-date": "2026-12-07 16:49+0000",
     "generator": "WP-CLI\/2.11.0",
     "source": "build\/index.js",
     "domain": "messages",
@@ -13,9 +13,21 @@
             "Customizer": [
                 "Personalizador"
             ],
+            "%1$s (%2$s)": [
+                "%1$s (%2$s)"
+            ],
             "%d item selected": [
                 "%d elemento seleccionado",
                 "%d elementos seleccionados"
+            ],
+            "Loading...": [
+                "Cargando..."
+            ],
+            "Could not load items. Please try again.": [
+                "No se pudieron cargar los elementos. Por favor, int\u00e9ntalo de nuevo."
+            ],
+            "No pages found": [
+                "No se encontraron p\u00e1ginas"
             ],
             "Selected: %s": [
                 "Seleccionado: %s"
@@ -32,14 +44,20 @@
             "Open page list": [
                 "Abrir lista de p\u00e1ginas"
             ],
-            "Search pages and posts": [
-                "Buscar p\u00e1ginas y publicaciones"
+            "Search pages, posts and other content": [
+                "Buscar p\u00e1ginas, publicaciones y otro contenido"
             ],
-            "Search pages...": [
-                "Buscar p\u00e1ginas..."
+            "Search pages, posts and more...": [
+                "Buscar p\u00e1ginas, publicaciones y m\u00e1s..."
             ],
-            "No pages found": [
-                "No se encontraron p\u00e1ginas"
+            "(%1$s \u00b7 #%2$d)": [
+                "(%1$s \u00b7 #%2$d)"
+            ],
+            "Showing the first 20 matches. Type to narrow the results.": [
+                "Mostrando los primeros 20 resultados. Escribe para reducir los resultados."
+            ],
+            "Pick any page, post or custom post type item (for example, a product or portfolio item). Archive and category pages can't be picked, except the WooCommerce Shop page.": [
+                "Selecciona cualquier p\u00e1gina, publicaci\u00f3n o elemento de tipo de publicaci\u00f3n personalizada (por ejemplo, un producto o elemento de portafolio). No se pueden seleccionar p\u00e1ginas de archivo y de categor\u00eda, excepto la p\u00e1gina de la tienda de WooCommerce."
             ],
             "Activate:": [
                 "Activar:"
@@ -88,6 +106,9 @@
             ],
             "Failed to load settings. Please try again.": [
                 "Error al cargar configuraciones. Por favor, int\u00e9ntalo de nuevo."
+            ],
+            "Deleted item #%d": [
+                "Elemento eliminado #%d"
             ],
             "Settings saved successfully!": [
                 "\u00a1Configuraciones guardadas con \u00e9xito!"
@@ -149,47 +170,146 @@
             "Dismiss notice": [
                 "Descartar aviso"
             ],
-            "Spread the Word": [
-                "Difundir la Palabra"
+            "Subscription failed. Please try again.": [
+                "La suscripci\u00f3n ha fallado. Por favor, int\u00e9ntalo de nuevo."
             ],
-            "Share with your facebook friends about this awesome plugin.": [
-                "Comparte con tus amigos de facebook sobre este incre\u00edble plugin."
+            "WordPress guides and plugin updates, about once a month.": [
+                "Gu\u00edas de WordPress y actualizaciones de plugins, aproximadamente una vez al mes."
             ],
-            "Share on Facebook": [
-                "Compartir en Facebook"
+            "Email": [
+                "Correo electr\u00f3nico"
             ],
-            "Post to Twitter Now": [
-                "Publicar en Twitter Ahora"
+            "Name (optional)": [
+                "Nombre (opcional)"
             ],
-            "Share on Twitter": [
-                "Compartir en Twitter"
+            "Your email and name go to WPBrigade, via Mailchimp.": [
+                "Tu correo electr\u00f3nico y nombre se env\u00edan a WPBrigade, a trav\u00e9s de Mailchimp."
             ],
-            "Share on LinkedIn": [
-                "Compartir en LinkedIn"
+            "Privacy policy": [
+                "Pol\u00edtica de privacidad"
+            ],
+            "Subscribing\u2026": [
+                "Suscribi\u00e9ndose\u2026"
+            ],
+            "Subscribe": [
+                "Suscribirse"
+            ],
+            "Dismiss message": [
+                "Descartar mensaje"
+            ],
+            "Is Under Construction working well for you?": [
+                "\u00bfEst\u00e1 funcionando bien Under Construction para ti?"
+            ],
+            "Your rating": [
+                "Tu valoraci\u00f3n"
+            ],
+            "%d out of 5 stars": [
+                "%d de 5 estrellas"
+            ],
+            "Sorry to hear that.": [
+                "Lamentamos escuchar eso."
+            ],
+            "Tell us what to fix": [
+                "D\u00edganos qu\u00e9 arreglar"
+            ],
+            "Thank you!": [
+                "\u00a1Gracias!"
+            ],
+            "Post your review on WordPress.org": [
+                "Publica tu rese\u00f1a en WordPress.org"
+            ],
+            "Share this plugin": [
+                "Comparte este plugin"
+            ],
+            "More from WPBrigade": [
+                "M\u00e1s de WPBrigade"
+            ],
+            "New: Analytify MCP": [
+                "Nuevo: Analytify MCP"
             ],
             "Recommended Plugins": [
                 "Plugins Recomendados"
             ],
-            "Customize your login screen": [
-                "Personaliza tu pantalla de inicio de sesi\u00f3n"
+            "Newsletter": [
+                "Bolet\u00edn"
             ],
-            "LoginPress": [
-                "LoginPress"
+            "Rate Under Construction": [
+                "Valora Under Construction"
             ],
-            "Google Analytics in WordPress": [
-                "Google Analytics en WordPress"
+            "Analytify MCP": [
+                "Analytify MCP"
+            ],
+            "Ask GA4 questions in Claude or ChatGPT.": [
+                "Haz preguntas de GA4 en Claude o ChatGPT."
+            ],
+            "Pro plan: $8.25\/mo billed yearly": [
+                "Plan Pro: $8.25\/mes facturado anualmente"
+            ],
+            "Try Analytify MCP": [
+                "Prueba Analytify MCP"
             ],
             "Analytify": [
                 "Analytify"
             ],
-            "Social Sharing never been easy without social share Buttons.": [
-                "Compartir en redes sociales nunca ha sido tan f\u00e1cil sin botones de compartir en redes sociales."
+            "Analytify Pro": [
+                "Analytify Pro"
+            ],
+            "Google Analytics stats inside your WordPress dashboard.": [
+                "Estad\u00edsticas de Google Analytics dentro de tu panel de WordPress."
+            ],
+            "Get Analytify": [
+                "Consigue Analytify"
+            ],
+            "Get Analytify Pro": [
+                "Obtener Analytify Pro"
+            ],
+            "LoginPress": [
+                "LoginPress"
+            ],
+            "LoginPress Pro": [
+                "LoginPress Pro"
+            ],
+            "Brand your login page and protect it from attacks.": [
+                "Personaliza tu p\u00e1gina de inicio de sesi\u00f3n y prot\u00e9gela de ataques."
+            ],
+            "Get LoginPress": [
+                "Obtener LoginPress"
+            ],
+            "Get LoginPress Pro": [
+                "Obtener LoginPress Pro"
             ],
             "Simple Social Buttons": [
-                "Botones Sociales Simples"
+                "Simple Social Buttons"
+            ],
+            "Simple Social Buttons Pro": [
+                "Simple Social Buttons Pro"
+            ],
+            "Fast, clean share buttons that match your theme.": [
+                "Botones de compartir r\u00e1pidos y limpios que coinciden con tu tema."
+            ],
+            "Get Simple Social Buttons": [
+                "Obtener Botones Sociales Simples"
+            ],
+            "Get Simple Social Buttons Pro": [
+                "Obtener Botones Sociales Simples Pro"
             ],
             "Related Posts Thumbnails": [
-                "Miniaturas de Publicaciones Relacionadas"
+                "Related Posts Thumbnails"
+            ],
+            "Show related posts with thumbnails to keep readers on your site.": [
+                "Muestra publicaciones relacionadas con miniaturas para mantener a los lectores en tu sitio."
+            ],
+            "Get Related Posts": [
+                "Obtener Publicaciones Relacionadas"
+            ],
+            "Share on Facebook": [
+                "Compartir en Facebook"
+            ],
+            "Share on X": [
+                "Compartir en X"
+            ],
+            "Share on LinkedIn": [
+                "Compartir en LinkedIn"
             ]
         }
     }

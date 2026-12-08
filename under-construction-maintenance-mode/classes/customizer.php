@@ -1490,7 +1490,7 @@ class UCMM_WPBrigade_Entities {
 		$code = preg_replace( '/\s+on\w+\s*=\s*[^\s>]+/i', '', $code );
 		$code = preg_replace(
 			'#(\b(?:src|href)\s*=\s*)(["\']?)\s*(?:javascript|data|vbscript):[^"\'\s>]*#i',
-			'$1#',
+			'$1$2#',
 			$code
 		);
 
