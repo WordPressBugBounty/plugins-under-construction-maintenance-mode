@@ -5,6 +5,23 @@
  *
  * @since 1.0.0
  */
+
+defined( 'ABSPATH' ) || exit;
+
+require_once __DIR__ . '/wpbrigade-analytify-mcp-coordinator.php';
+
+// Analytify MCP notice: one plugin shows it (see wpbrigade-analytify-mcp-coordinator.php).
+add_filter(
+	'wpbrigade_analytify_mcp_notice_candidates',
+	function ( $candidates ) {
+		$candidates['under-construction-maintenance-mode'] = array(
+			'priority'     => 60,
+			'dismiss_meta' => 'ucmm_mcp_notice_dismissed',
+		);
+		return $candidates;
+	}
+);
+
 if ( ! class_exists( 'UCMM_WPBrigade_Setting' ) ) {
 
 class UCMM_WPBrigade_Setting {
@@ -13,6 +30,9 @@ class UCMM_WPBrigade_Setting {
 
       add_action( 'admin_menu', array( $this, 'ucmm_wpbrigade_setting_menu' ) );
       add_action( 'wp_ajax_ucmm_help', array( $this, 'download_help' ) );
+      add_action( 'admin_init', array( $this, 'ucmm_mcp_notice_dismissal' ), 5 );
+      add_action( 'wp_ajax_ucmm_mcp_notice_dismiss', array( $this, 'ucmm_mcp_notice_ajax_dismiss' ) );
+      add_action( 'current_screen', array( $this, 'ucmm_mcp_maybe_show_everywhere' ) );
     }
 
     /**
@@ -36,6 +56,15 @@ class UCMM_WPBrigade_Setting {
       );
 
       $settings_page = add_submenu_page( 'ucmm_settings', __( 'Settings', 'ucmm-wpbrigade' ), __( 'Settings', 'ucmm-wpbrigade' ), 'manage_options', "ucmm_settings", array( $this, 'plugin_page' ) );
+
+      // External link to the Analytify MCP landing page; opened in a new tab by ucmm_admin_scripts().
+      add_submenu_page(
+        'ucmm_settings',
+        __( 'Analytify MCP', 'ucmm-wpbrigade' ),
+        esc_html__( 'Analytify MCP', 'ucmm-wpbrigade' ) . '<sup class="ucmm-mcp-new-tag">' . esc_html__( 'New', 'ucmm-wpbrigade' ) . '</sup>',
+        'manage_options',
+        ucmm_get_analytify_mcp_url( 'submenu' )
+      );
 
       add_submenu_page( 'ucmm_settings', __( 'Customizer', 'ucmm-wpbrigade' ), __( 'Customizer', 'ucmm-wpbrigade' ), 'manage_options', "under-construction-maintenance-mode", '__return_null' );
       $help_page = add_submenu_page( 'ucmm_settings', __( 'Help', 'ucmm-wpbrigade' ), __( 'Help', 'ucmm-wpbrigade' ), 'manage_options', 'ucmm-help', array( $this, 'ucmm_help_page' ) );
@@ -70,7 +99,10 @@ class UCMM_WPBrigade_Setting {
     }
 
     /**
-     * Output the settings header banner before other admin notices.
+     * Output the settings header banner before all other admin notices.
+     *
+     * Hooked with PHP_INT_MIN: at the same priority, a notice of a plugin loaded earlier would come first.
+     * WordPress moves the standard notices below .wp-header-end.
      *
      * @return void
      */
@@ -85,7 +117,7 @@ class UCMM_WPBrigade_Setting {
 
       echo '<div class="ucmm-settings-banner-wrap">';
       include_once UCMM_WPBRIGADE_DIR_PATH . 'includes/settings-banner.php';
-      echo '</div>';
+      echo '</div><hr class="wp-header-end">';
     }
 
     /**
@@ -134,7 +166,7 @@ class UCMM_WPBrigade_Setting {
     public function ucmm_enqueue_react_assets() {
 
       add_filter( 'admin_body_class', array( $this, 'ucmm_admin_body_class' ) );
-      add_action( 'admin_notices', array( $this, 'ucmm_render_settings_banner' ), 1 );
+      add_action( 'admin_notices', array( $this, 'ucmm_render_settings_banner' ), PHP_INT_MIN );
 
       $build_js = UCMM_WPBRIGADE_DIR_PATH . 'build/index.js';
 
@@ -186,6 +218,11 @@ class UCMM_WPBrigade_Setting {
         $asset_data['version']
       );
 
+      // The React app prints the Analytify MCP notice; its styles have their own file, loaded only when it shows.
+      if ( self::ucmm_mcp_show_notice() ) {
+        self::ucmm_enqueue_mcp_notice_assets( false );
+      }
+
       // Localize script with admin data
       wp_localize_script(
         'ucmm-react-settings',
@@ -196,6 +233,7 @@ class UCMM_WPBrigade_Setting {
           'customizerUrl' => ucmm_wpbrigade_get_customizer_url(),
           'pluginUrl' => UCMM_WPBRIGADE_DIR_URL,
           'sidebar' => $this->ucmm_get_sidebar_data(),
+          'mcp' => $this->ucmm_get_mcp_data(),
         )
       );
 
@@ -258,6 +296,221 @@ class UCMM_WPBrigade_Setting {
     }
 
     /**
+     * Analytify MCP promotion data for the settings screen (sidebar card and notice).
+     *
+     * @return array {
+     *     @type string $sidebarUrl Analytify MCP landing page URL for the sidebar card.
+     *     @type string $imagesUrl  Base URL of the MCP logo and AI app icons.
+     *     @type array  $notice     show (bool), url and dismissUrl for the settings notice.
+     * }
+     */
+    public function ucmm_get_mcp_data() {
+
+      $show_notice = self::ucmm_mcp_show_notice();
+
+      // Same URL as wp_nonce_url(), without its HTML-encoded "&amp;" (React sets the href as plain text).
+      $dismiss_url = add_query_arg(
+        array(
+          'ucmm_mcp_notice_dismiss' => '1',
+          '_wpnonce'                => wp_create_nonce( 'ucmm-mcp-notice' ),
+        ),
+        admin_url( 'admin.php?page=ucmm_settings' )
+      );
+
+      return array(
+        'sidebarUrl' => esc_url_raw( ucmm_get_analytify_mcp_url( 'sidebar' ) ),
+        'imagesUrl'  => esc_url_raw( UCMM_WPBRIGADE_DIR_URL . 'img/mcp/' ),
+        'notice'     => array(
+          'show'       => $show_notice,
+          'url'        => esc_url_raw( ucmm_get_analytify_mcp_url( 'notice' ) ),
+          'dismissUrl' => $show_notice ? esc_url_raw( $dismiss_url ) : '',
+        ),
+      );
+    }
+
+    /**
+     * Dismiss the Analytify MCP settings notice for the current user.
+     *
+     * @return void
+     */
+    public function ucmm_mcp_notice_dismissal() {
+
+      if ( ! isset( $_GET['ucmm_mcp_notice_dismiss'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce checked below.
+        return;
+      }
+
+      check_admin_referer( 'ucmm-mcp-notice' );
+
+      if ( ! current_user_can( 'manage_options' ) ) {
+        return;
+      }
+
+      update_user_meta( get_current_user_id(), 'ucmm_mcp_notice_dismissed', time() );
+
+      wp_safe_redirect( remove_query_arg( array( 'ucmm_mcp_notice_dismiss', '_wpnonce' ) ) );
+      exit;
+    }
+
+    /**
+     * Whether the Analytify MCP notice should be displayed to the current user.
+     *
+     * @return bool
+     */
+    public static function ucmm_mcp_show_notice() {
+      return current_user_can( 'manage_options' )
+        && ! get_user_meta( get_current_user_id(), 'ucmm_mcp_notice_dismissed', true )
+        && 'under-construction-maintenance-mode' === wpbrigade_analytify_mcp_notice_owner();
+    }
+
+    /**
+     * Dismiss the Analytify MCP notice for the current user (Ajax, from the × of the notice).
+     *
+     * @return void
+     */
+    public function ucmm_mcp_notice_ajax_dismiss() {
+
+      check_ajax_referer( 'ucmm-mcp-notice' );
+
+      if ( ! current_user_can( 'manage_options' ) ) {
+        wp_send_json_error( null, 403 );
+      }
+
+      update_user_meta( get_current_user_id(), 'ucmm_mcp_notice_dismissed', time() );
+
+      wp_send_json_success();
+    }
+
+    /**
+     * Show the Analytify MCP notice at the top of every other admin page as well.
+     *
+     * Runs once per admin page, before anything is enqueued or printed. Nothing more is
+     * hooked, enqueued or printed unless UCMM is the plugin that shows the notice
+     * (see wpbrigade-analytify-mcp-coordinator.php) and the user has not dismissed it.
+     *
+     * @param WP_Screen $screen Current admin screen.
+     * @return void
+     */
+    public function ucmm_mcp_maybe_show_everywhere( $screen ) {
+
+      if ( ! $screen instanceof WP_Screen || is_network_admin() || is_user_admin() || ( defined( 'IFRAME_REQUEST' ) && IFRAME_REQUEST ) ) {
+        return;
+      }
+
+      // The settings screen prints its own (React) copy; the block editor has no room for it.
+      if ( 'toplevel_page_ucmm_settings' === $screen->id || $screen->is_block_editor() || ( function_exists( 'wpbrigade_analytify_mcp_notice_skip_page' ) && wpbrigade_analytify_mcp_notice_skip_page() ) || ! self::ucmm_mcp_show_notice() ) {
+        return;
+      }
+
+      // First among the admin notices, below Screen Options. Screens that strip admin_notices
+      // (SSB, for one) still get it: the last in_admin_header callback prints it there instead.
+      add_action( 'admin_notices', array( __CLASS__, 'ucmm_render_mcp_global_notice' ), 1 );
+      add_action(
+        'in_admin_header',
+        static function () {
+          if ( ! has_action( 'admin_notices', array( __CLASS__, 'ucmm_render_mcp_global_notice' ) ) ) {
+            call_user_func( array( __CLASS__, 'ucmm_render_mcp_global_notice' ) );
+          }
+        },
+        PHP_INT_MAX
+      );
+      add_action(
+        'admin_enqueue_scripts',
+        static function () {
+          self::ucmm_enqueue_mcp_notice_assets( true );
+        }
+      );
+    }
+
+    /**
+     * Analytify MCP notice styles (with the plugin's local fonts), and the script of the PHP copy:
+     * the React copy on the settings screen animates itself.
+     *
+     * @param bool $with_script Whether to enqueue the typing and dismissal script.
+     * @return void
+     */
+    public static function ucmm_enqueue_mcp_notice_assets( $with_script ) {
+
+      wp_enqueue_style( 'ucmm-inter-font', UCMM_WPBRIGADE_DIR_URL . 'assets/css/inter.css', array(), UCMM_WPBRIGADE_VERSION );
+      wp_enqueue_style( 'ucmm-oswald-font', UCMM_WPBRIGADE_DIR_URL . 'assets/css/oswald.css', array(), UCMM_WPBRIGADE_VERSION );
+      wp_enqueue_style( 'ucmm-mcp-notice', UCMM_WPBRIGADE_DIR_URL . 'assets/css/analytify-mcp-notice.css', array( 'ucmm-inter-font', 'ucmm-oswald-font' ), UCMM_WPBRIGADE_VERSION );
+
+      if ( $with_script ) {
+        wp_enqueue_script( 'ucmm-mcp-notice', UCMM_WPBRIGADE_DIR_URL . 'assets/js/analytify-mcp-notice.js', array(), UCMM_WPBRIGADE_VERSION, true );
+      }
+    }
+
+    /**
+     * Analytify MCP notice at the top of every other admin page, below the admin bar.
+     *
+     * Same markup as the React copy (src/McpNotice.jsx); assets/js/analytify-mcp-notice.js types the questions.
+     *
+     * @return void
+     */
+    public static function ucmm_render_mcp_global_notice() {
+
+      $images_url  = UCMM_WPBRIGADE_DIR_URL . 'img/mcp/';
+      $questions   = array(
+        __( 'Which pages lost traffic this week?', 'ucmm-wpbrigade' ),
+        __( 'Where do my buyers come from?', 'ucmm-wpbrigade' ),
+        __( 'Which posts gained the most views?', 'ucmm-wpbrigade' ),
+        __( 'How did my site do in the last 7 days?', 'ucmm-wpbrigade' ),
+      );
+      $dismiss_url = wp_nonce_url( add_query_arg( 'ucmm_mcp_notice_dismiss', '1' ), 'ucmm-mcp-notice' );
+      $arrow_path  = 'M5.38423 0.417969L7.75308 2.77566C8.49996 3.52254 8.86782 3.89041 8.86782 4.35303C8.86782 4.81565 8.49996 5.18909 7.75308 5.9304L5.38981 8.29924M0.41803 4.3586H8.68946';
+      $arrow       = static function ( $class_name = '' ) use ( $arrow_path ) {
+        ?>
+        <svg<?php echo $class_name ? ' class="' . esc_attr( $class_name ) . '"' : ''; ?> width="14" height="13.1" viewBox="0 0 9.3 8.72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="<?php echo esc_attr( $arrow_path ); ?>" stroke="currentColor" stroke-width="0.836061" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <?php
+      };
+      ?>
+      <div class="ucmm-mcp-notice-global" data-mcp-notice-box="ucmm">
+        <div class="ucmm-mcp-notice">
+          <section class="ucmm-mcp-notice__bar" aria-label="<?php esc_attr_e( 'Analytify MCP announcement', 'ucmm-wpbrigade' ); ?>" data-ucmm-mcp-notice data-mcp-dismiss-action="ucmm_mcp_notice_dismiss">
+            <span class="ucmm-mcp-notice__logo">
+              <img src="<?php echo esc_url( $images_url . 'analytify-icon.svg' ); ?>" alt="<?php esc_attr_e( 'Analytify', 'ucmm-wpbrigade' ); ?>" width="34" height="34">
+              <span class="ucmm-mcp-logo-badge" aria-hidden="true">MCP</span>
+            </span>
+            <?php
+            // No whitespace between the parts of the line: the React copy has none.
+            echo '<p class="ucmm-mcp-notice__intro">'
+              . '<span class="ucmm-mcp-notice__pill">' . esc_html__( 'NEW', 'ucmm-wpbrigade' ) . '</span>'
+              . '<strong class="ucmm-mcp-notice__title">' . esc_html__( 'Analytify MCP', 'ucmm-wpbrigade' ) . '</strong>'
+              . '<span class="ucmm-mcp-notice__divider" aria-hidden="true"></span>'
+              . '<span class="ucmm-mcp-notice__tagline">' . esc_html__( 'Just Ask Your Google Analytics:', 'ucmm-wpbrigade' ) . '</span>'
+              . '</p>';
+            ?>
+            <div class="ucmm-mcp-notice__field" aria-hidden="true">
+              <?php
+              echo '<span class="ucmm-mcp-notice__typed"><span data-mcp-typed>' . esc_html( $questions[0] ) . '</span>'
+                . '<span class="ucmm-mcp-notice__caret" data-mcp-caret>&#9613;</span></span>';
+              ?>
+              <?php foreach ( $questions as $question ) : ?>
+                <span class="ucmm-mcp-notice__prompt" data-mcp-prompt><?php echo esc_html( $question ); ?></span>
+              <?php endforeach; ?>
+              <span class="ucmm-mcp-notice__send"><?php $arrow( 'ucmm-mcp-notice__send-arrow' ); ?></span>
+            </div>
+            <span class="screen-reader-text"><?php esc_html_e( 'Example question: Which pages lost traffic this week?', 'ucmm-wpbrigade' ); ?></span>
+            <span class="ucmm-mcp-notice__apps">
+              <span class="ucmm-mcp-apps" role="img" aria-label="<?php esc_attr_e( 'Works with Claude, ChatGPT and other AI apps', 'ucmm-wpbrigade' ); ?>">
+                <img src="<?php echo esc_url( $images_url . 'mcp-ai-models.png' ); ?>" alt="" width="61" height="25" decoding="async">
+              </span>
+              <span class="ucmm-mcp-notice__apps-text"><?php esc_html_e( 'In Your AI App', 'ucmm-wpbrigade' ); ?></span>
+            </span>
+            <a class="ucmm-mcp-notice__link" href="<?php echo esc_url( ucmm_get_analytify_mcp_url( 'notice' ) ); ?>" target="_blank" rel="noopener noreferrer">
+              <?php esc_html_e( 'See How It Works', 'ucmm-wpbrigade' ); ?>
+              <span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'ucmm-wpbrigade' ); ?></span>
+              <?php $arrow(); ?>
+            </a>
+            <a class="ucmm-mcp-notice__dismiss" href="<?php echo esc_url( $dismiss_url ); ?>" aria-label="<?php esc_attr_e( 'Dismiss Analytify MCP notice', 'ucmm-wpbrigade' ); ?>">
+              <span aria-hidden="true">&times;</span>
+            </a>
+          </section>
+        </div>
+      </div>
+      <?php
+    }
+
+    /**
      * Register shared admin assets for the Help page.
      *
      * @return void
@@ -265,7 +518,7 @@ class UCMM_WPBrigade_Setting {
      */
     public function ucmm_enqueue_help_page_assets() {
       add_filter( 'admin_body_class', array( $this, 'ucmm_admin_body_class' ) );
-      add_action( 'admin_notices', array( $this, 'ucmm_render_settings_banner' ), 1 );
+      add_action( 'admin_notices', array( $this, 'ucmm_render_settings_banner' ), PHP_INT_MIN );
     }
 
     /**

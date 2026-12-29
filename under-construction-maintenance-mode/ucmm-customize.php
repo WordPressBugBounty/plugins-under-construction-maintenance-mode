@@ -3,6 +3,9 @@
  * @var $ucmm_wpbrigade_array get_option
  * @since 1.0.0
  */
+
+defined( 'ABSPATH' ) || exit;
+
 $ucmm_wpbrigade_array = (array) get_option( 'ucmm_wpbrigade_customization' );
 $ucmm_default_text_color = '#1F2557';
 $ucmm_hidden_style       = ' style="display:none;"';

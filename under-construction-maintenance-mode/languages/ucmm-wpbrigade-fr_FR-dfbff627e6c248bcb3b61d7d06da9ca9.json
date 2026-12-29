@@ -1,5 +1,5 @@
 {
-    "translation-revision-date": "2026-12-07 16:49+0000",
+    "translation-revision-date": "2026-12-29 13:46+0000",
     "generator": "WP-CLI\/2.11.0",
     "source": "build\/index.js",
     "domain": "messages",
@@ -10,8 +10,65 @@
                 "lang": "fr-FR",
                 "plural-forms": "nplurals=2; plural=(n > 1);"
             },
+            "Analytify MCP": [
+                "Analytify MCP"
+            ],
             "Customizer": [
                 "Personnaliseur"
+            ],
+            "Which pages lost traffic this week?": [
+                "Quelles pages ont perdu du trafic cette semaine ?"
+            ],
+            "Where do my buyers come from?": [
+                "D'o\u00f9 viennent mes acheteurs ?"
+            ],
+            "Which posts gained the most views?": [
+                "Quels posts ont obtenu le plus de vues ?"
+            ],
+            "How did my site do in the last 7 days?": [
+                "Comment mon site a-t-il perform\u00e9 au cours des 7 derniers jours ?"
+            ],
+            "Analytify MCP announcement": [
+                "Annonce Analytify MCP"
+            ],
+            "Analytify": [
+                "Analytify"
+            ],
+            "NEW": [
+                "NOUVEAU"
+            ],
+            "Just Ask Your Google Analytics:": [
+                "Demandez simplement \u00e0 Google Analytics :"
+            ],
+            "Example question: Which pages lost traffic this week?": [
+                "Exemple de question : Quelles pages ont perdu du trafic cette semaine ?"
+            ],
+            "Works with Claude, ChatGPT and other AI apps": [
+                "Fonctionne avec Claude, ChatGPT et d'autres applications d'IA"
+            ],
+            "In Your AI App": [
+                "Dans votre application IA"
+            ],
+            "See How It Works": [
+                "Voir comment \u00e7a fonctionne"
+            ],
+            "(opens in a new tab)": [
+                "(s'ouvre dans un nouvel onglet)"
+            ],
+            "Dismiss Analytify MCP notice": [
+                "Ignorer l'avis Analytify MCP"
+            ],
+            "Example: 3 pages dropped, mostly from Google organic. Biggest fall is on your pricing page.": [
+                "Exemple : 3 pages ont chut\u00e9, principalement depuis Google organique. La plus forte chute est sur votre page de tarification."
+            ],
+            "Example: Organic search brings the most purchases, followed by email.": [
+                "Exemple : La recherche organique g\u00e9n\u00e8re le plus d'achats, suivie par l'email."
+            ],
+            "Example: Your top post this month more than doubled its views.": [
+                "Exemple : Votre meilleur post ce mois-ci a plus que doubl\u00e9 ses vues."
+            ],
+            "Example: Visits are up, most new readers came from Google, and mobile grew fastest.": [
+                "Exemple : Les visites sont en hausse, la plupart des nouveaux lecteurs viennent de Google, et le mobile a connu la plus forte croissance."
             ],
             "%1$s (%2$s)": [
                 "%1$s (%2$s)"
@@ -52,6 +109,9 @@
             ],
             "(%1$s \u00b7 #%2$d)": [
                 "(%1$s \u00b7 #%2$d)"
+            ],
+            "(%s)": [
+                "(%s)"
             ],
             "Showing the first 20 matches. Type to narrow the results.": [
                 "Affichage des 20 premiers r\u00e9sultats. Tapez pour affiner les r\u00e9sultats."
@@ -170,6 +230,27 @@
             "Dismiss notice": [
                 "Ignorer l'avis"
             ],
+            "Ask your Google Analytics anything, in plain English.": [
+                "Posez vos questions \u00e0 Google Analytics, en anglais simple."
+            ],
+            "Analytify MCP is answering": [
+                "Analytify MCP r\u00e9pond"
+            ],
+            "Claude, ChatGPT and other AI apps": [
+                "Claude, ChatGPT et d'autres applications d'IA"
+            ],
+            "Works with top AI apps \u00b7 No install": [
+                "Fonctionne avec les meilleures applications d'IA \u00b7 Pas d'installation"
+            ],
+            "See What You Can Ask": [
+                "Voyez ce que vous pouvez demander"
+            ],
+            "Pro from $8.25\/mo, billed yearly": [
+                "Pro \u00e0 partir de 8,25 $\/mois, factur\u00e9 annuellement"
+            ],
+            "Please enter a valid email address.": [
+                "Veuillez entrer une adresse e-mail valide."
+            ],
             "Subscription failed. Please try again.": [
                 "L'abonnement a \u00e9chou\u00e9. Veuillez r\u00e9essayer."
             ],
@@ -224,9 +305,6 @@
             "More from WPBrigade": [
                 "Plus de WPBrigade"
             ],
-            "New: Analytify MCP": [
-                "Nouveau : Analytify MCP"
-            ],
             "Recommended Plugins": [
                 "Plugins recommand\u00e9s"
             ],
@@ -235,21 +313,6 @@
             ],
             "Rate Under Construction": [
                 "\u00c9valuez Under Construction"
-            ],
-            "Analytify MCP": [
-                "Analytify MCP"
-            ],
-            "Ask GA4 questions in Claude or ChatGPT.": [
-                "Posez des questions GA4 dans Claude ou ChatGPT."
-            ],
-            "Pro plan: $8.25\/mo billed yearly": [
-                "Plan Pro : 8,25 $\/mois factur\u00e9 annuellement"
-            ],
-            "Try Analytify MCP": [
-                "Essayez Analytify MCP"
-            ],
-            "Analytify": [
-                "Analytify"
             ],
             "Analytify Pro": [
                 "Analytify Pro"

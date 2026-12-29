@@ -1,7 +1,10 @@
 <?php
 /**
- *
+ * Customizer controls and settings.
  */
+
+defined( 'ABSPATH' ) || exit;
+
 class UCMM_WPBrigade_Entities {
 
 	public const UCMM_CUSTOMIZER_SETTING_PREFIX = 'ucmm_wpbrigade_customization';

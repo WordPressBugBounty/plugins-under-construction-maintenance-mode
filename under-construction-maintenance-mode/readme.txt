@@ -6,7 +6,7 @@ Tags: coming soon, under construction, maintenance mode, maintenance, comingsoon
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 3.2.0
+Stable tag: 3.2.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -119,6 +119,13 @@ This section describes how to install the plugin and get it working.
 4. Under Construction & Maintenance Mode -> Customizer can be used to change the text, logo, background and many more.
 
 == Changelog ==
+
+= 3.2.1 – 2026-12-30 =
+* Security: Removed an unused public AJAX endpoint and blocked direct access to the plugin's PHP files.
+* Enhancement: The page pickers now list a "Home page" entry, so the front page can be picked even when it shows your latest posts.
+* Enhancement: The plugin header and the Save Changes button now stay visible while you scroll the settings page.
+* Bugfix: "Delete all plugin settings" on uninstall now also removes the review notice options.
+* Tweak: Introduced Analytify MCP.
 
 = 3.2.0 – 2026-12-08 =
 * Security: Visitors can no longer read your posts, pages or author list through the REST API while maintenance mode is on. Thanks to [kta1kri](https://github.com/kta1kri) for reporting it.
@@ -316,6 +323,9 @@ This section describes how to install the plugin and get it working.
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.2.1 =
+Lets you pick the home page in the page pickers, loads community translations and tightens security.
 
 = 3.2.0 =
 Security release: blocks REST API content during maintenance mode and stops printing account details into the settings page. Update recommended.

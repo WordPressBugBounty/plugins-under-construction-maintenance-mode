@@ -126,3 +126,15 @@
 .under-construction_page_ucmm-help #ucmm_wpbrigade_setting .ucmm-settings-card {
 	padding: 40px;
 }
+
+/* The action bar sits inside the padded card here: let it span the card's full width, like the
+ * settings page, and keep the button lined up with the text above it. */
+.under-construction_page_ucmm-help #ucmm_wpbrigade_setting .ucmm-settings-actions {
+	margin-inline: -40px;
+	padding-inline: 40px;
+}
+
+.under-construction_page_ucmm-help #ucmm_wpbrigade_setting .ucmm-settings-actions > .ucmm-button-primary {
+	margin-inline-start: 0;
+}
+

@@ -5,6 +5,8 @@
  * @since 1.1.0
  */
 
+defined( 'ABSPATH' ) || exit;
+
 if ( ! class_exists( 'UCMM_Plugin_Meta' ) ) :
 
 	class UCMM_Plugin_Meta {

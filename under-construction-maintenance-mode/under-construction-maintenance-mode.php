@@ -3,7 +3,7 @@
  * Plugin Name: Under Construction & Maintenance Mode
  * Plugin URI: https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/?utm_source=ucmm-org&utm_medium=plugin-url-link
  * Description: This plugin will Display an Under Construction, Maintenance Mode or Coming Soon landing Page that takes 5 seconds to setup, while you're doing maintenance work on your site.
- * Version: 3.2.0
+ * Version: 3.2.1
  * Author: WPBrigade
  * Author URI: https://www.WPBrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link
  * Requires at least: 5.0
@@ -18,6 +18,8 @@
  * @category Core
  * @author WPBrigade
  */
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * UnderConstruction main class.
@@ -102,7 +104,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		/**
 		 * @var string
 		 */
-		public $version = '3.2.0';
+		public $version = '3.2.1';
 
 		/**
 		 * @var array
@@ -132,6 +134,8 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			$this->define( 'UCMM_WPBRIGADE_VERSION', $this->version );
 			$this->define( 'UCMM_WPBRIGADE_FEEDBACK_SERVER', 'https://wpbrigade.com/' );
 			$this->define( 'UCMM_WPBRIGADE_MAIN_FILE', 'under-construction-maintenance-mode.php' );
+			// Picker ID for the site's front page, which may be the latest posts and have no page ID.
+			$this->define( 'UCMM_WPBRIGADE_FRONT_PAGE_ID', -1 );
 		}
 
 		/**
@@ -157,8 +161,6 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			add_filter( 'oembed_request_post_id', array( $this, 'ucmm_rest_hide_specific_page_oembed' ) );
 
 			add_action( 'customize_controls_enqueue_scripts', array( $this, 'ucmm_customizer_js' ) );
-			add_action( 'wp_ajax_ucmm_mc_api', array( $this, 'ucmm_mc_api_function' ) );
-			add_action( 'wp_ajax_nopriv_ucmm_mc_api', array( $this, 'ucmm_mc_api_function' ) );
 			add_action( 'admin_bar_menu', array( $this, 'ucmm_admin_top_menu' ), 100 );
 			add_action( 'admin_footer', array( $this, 'ucmm_admin_css' ), 11 );
 
@@ -485,6 +487,33 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		}
 
 		/**
+		 * Post IDs to hide from the REST API in "Specific Pages" mode.
+		 *
+		 * The front page entry (UCMM_WPBRIGADE_FRONT_PAGE_ID) is not a post ID: it becomes the
+		 * static front page's ID, or is dropped when the front page shows the latest posts.
+		 * Passed on as -1, WP_Query's absint() would turn it into post ID 1.
+		 *
+		 * @return int[]|null Post IDs, or null when "Enable On" is not "Specific Pages".
+		 * @since 3.2.1
+		 */
+		private function ucmm_get_rest_specific_page_ids() {
+			$page_ids = $this->ucmm_get_specific_page_ids();
+
+			if ( null === $page_ids || ! in_array( UCMM_WPBRIGADE_FRONT_PAGE_ID, $page_ids, true ) ) {
+				return $page_ids;
+			}
+
+			$page_ids      = array_diff( $page_ids, array( UCMM_WPBRIGADE_FRONT_PAGE_ID ) );
+			$front_page_id = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+
+			if ( $front_page_id > 0 ) {
+				$page_ids[] = $front_page_id;
+			}
+
+			return array_values( array_unique( $page_ids ) );
+		}
+
+		/**
 		 * Block REST API requests from visitors subject to maintenance while it is active.
 		 *
 		 * REST requests are served on `parse_request` and exit before the `wp` hook,
@@ -511,7 +540,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			}
 
 			$route          = untrailingslashit( (string) $request->get_route() );
-			$specific_pages = $this->ucmm_get_specific_page_ids();
+			$specific_pages = $this->ucmm_get_rest_specific_page_ids();
 
 			if ( null !== $specific_pages ) {
 				// rest_pre_dispatch runs before route matching, so the ID is read from the route itself.
@@ -573,7 +602,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		private function ucmm_get_rest_hidden_post_types() {
 			$saved_types = array();
 
-			foreach ( (array) $this->ucmm_get_specific_page_ids() as $page_id ) {
+			foreach ( (array) $this->ucmm_get_rest_specific_page_ids() as $page_id ) {
 				$post_type = get_post_type( $page_id );
 				if ( $post_type && 'attachment' !== $post_type ) {
 					$saved_types[] = $post_type;
@@ -634,7 +663,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		 * @since 3.2.0
 		 */
 		public function ucmm_rest_hide_specific_pages( $args ) {
-			$specific_pages = $this->ucmm_get_specific_page_ids();
+			$specific_pages = $this->ucmm_get_rest_specific_page_ids();
 
 			if ( empty( $specific_pages ) || ! $this->ucmm_is_rest_request_subject_to_maintenance() ) {
 				return $args;
@@ -659,7 +688,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		 * @since 3.2.0
 		 */
 		public function ucmm_rest_hide_specific_pages_comments( $args ) {
-			$specific_pages = $this->ucmm_get_specific_page_ids();
+			$specific_pages = $this->ucmm_get_rest_specific_page_ids();
 
 			if ( empty( $specific_pages ) || ! $this->ucmm_is_rest_request_subject_to_maintenance() ) {
 				return $args;
@@ -684,7 +713,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		 * @since 3.2.0
 		 */
 		public function ucmm_rest_hide_specific_pages_media( $args ) {
-			$specific_pages = $this->ucmm_get_specific_page_ids();
+			$specific_pages = $this->ucmm_get_rest_specific_page_ids();
 
 			if ( empty( $specific_pages ) || ! $this->ucmm_is_rest_request_subject_to_maintenance() ) {
 				return $args;
@@ -722,7 +751,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		 * @since 3.2.0
 		 */
 		public function ucmm_rest_hide_specific_page_oembed( $post_id ) {
-			$specific_pages = $this->ucmm_get_specific_page_ids();
+			$specific_pages = $this->ucmm_get_rest_specific_page_ids();
 
 			if ( empty( $specific_pages ) || ! in_array( (int) $post_id, $specific_pages, true ) || ! $this->ucmm_is_rest_request_subject_to_maintenance() ) {
 				return $post_id;
@@ -912,6 +941,25 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		}
 
 		/**
+		 * Whether the current request matches a picker list.
+		 *
+		 * Matches the current post ID, or the front page when the list has the
+		 * front page entry (UCMM_WPBRIGADE_FRONT_PAGE_ID).
+		 *
+		 * @param int   $current_post_id Post ID from ucmm_get_maintenance_context_post_id().
+		 * @param int[] $page_ids        Normalized picker IDs.
+		 * @return bool
+		 * @since 3.2.1
+		 */
+		private function ucmm_current_request_in_page_list( $current_post_id, $page_ids ) {
+			if ( $current_post_id > 0 && in_array( $current_post_id, $page_ids, true ) ) {
+				return true;
+			}
+
+			return is_front_page() && in_array( UCMM_WPBRIGADE_FRONT_PAGE_ID, $page_ids, true );
+		}
+
+		/**
 		 * Check if current page should be excluded from maintenance mode based on new settings.
 		 *
 		 * @since 3.0.0
@@ -929,7 +977,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 					return true;
 				}
 
-				return ! in_array( $current_post_id, $specific_pages, true );
+				return ! $this->ucmm_current_request_in_page_list( $current_post_id, $specific_pages );
 			}
 
 			$exclude_pages_enabled = isset( $ucmm_settings['ucmm-exclude-pages'] ) && 'on' === $ucmm_settings['ucmm-exclude-pages'];
@@ -939,7 +987,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 
 			$excluded_pages = $this->ucmm_normalize_page_id_list( $ucmm_settings['ucmm-excluded-pages'] ?? array() );
 
-			return in_array( $current_post_id, $excluded_pages, true );
+			return $this->ucmm_current_request_in_page_list( $current_post_id, $excluded_pages );
 		}
 
 		/**
@@ -1078,7 +1126,16 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			wp_add_inline_style(
 				'ucmm-review-notice',
 				'#adminmenu #toplevel_page_ucmm_settings .wp-menu-image img{opacity:1}'
+				. '#adminmenu #toplevel_page_ucmm_settings .ucmm-mcp-new-tag{position:relative;display:inline-block;margin-inline-start:4px;padding:3px 4px;border-radius:2px;background:#E33B3B;color:#fff;font-size:10px;font-weight:600;line-height:9px;text-align:center;vertical-align:middle;overflow:hidden}#adminmenu #toplevel_page_ucmm_settings .ucmm-mcp-new-tag::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(120deg,rgba(255,255,255,.4),rgba(255,255,255,0));transform:skewX(-25deg);animation:ucmm-mcp-shine 1.5s infinite}@keyframes ucmm-mcp-shine{0%{left:-100%}50%{left:50%}100%{left:100%}}@media (prefers-reduced-motion:reduce){#adminmenu #toplevel_page_ucmm_settings .ucmm-mcp-new-tag::before{animation:none}}'
 			);
+
+			// The Analytify MCP submenu links off-site: open it in a new tab.
+			if ( current_user_can( 'manage_options' ) ) {
+				wp_add_inline_script(
+					'common',
+					'document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(\'#toplevel_page_ucmm_settings a[href^="https://analytify.io/mcp/"]\').forEach(function(a){a.target="_blank";a.rel="noopener noreferrer";});});'
+				);
+			}
 
 			if ( false === strpos( $hook_suffix, 'ucmm-help' ) ) {
 				return;
@@ -1125,18 +1182,6 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 					'copyAriaLabel' => __( 'Copy system info', 'ucmm-wpbrigade' ),
 				)
 			);
-		}
-
-		/**
-		 * AJAX handler for legacy MailChimp list requests.
-		 *
-		 * @return void
-		 * @version 3.1.0
-		 */
-		public function ucmm_mc_api_function() {
-
-			include_once UCMM_WPBRIGADE_DIR_PATH . 'includes/mc-get_lists.php';
-			wp_die();
 		}
 
 		/**
@@ -1378,6 +1423,27 @@ if ( ! function_exists( 'ucmm_wpbrigade_get_customizer_url' ) ) {
 		);
 
 		return get_admin_url() . 'customize.php?url=' . rawurlencode( $preview_url ) . '&autofocus=ucmm_wpbrigade_panel';
+	}
+}
+
+if ( ! function_exists( 'ucmm_get_analytify_mcp_url' ) ) {
+	/**
+	 * Analytify MCP landing page URL with this plugin's UTM tags.
+	 *
+	 * Used by the settings sidebar card, the settings notice and the admin submenu.
+	 *
+	 * @param string $medium Placement: sidebar, notice or submenu.
+	 * @return string Unescaped URL.
+	 */
+	function ucmm_get_analytify_mcp_url( $medium ) {
+		return add_query_arg(
+			array(
+				'utm_source'   => 'under-construction-maintenance-mode',
+				'utm_medium'   => sanitize_key( $medium ),
+				'utm_campaign' => 'mcp-pro-upgrade',
+			),
+			'https://analytify.io/mcp/'
+		);
 	}
 }
 

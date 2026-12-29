@@ -5,6 +5,8 @@
  * @since 3.0.0
  */
 
+defined( 'ABSPATH' ) || exit;
+
 if ( ! class_exists( 'UCMM_REST_API' ) ) {
 
 /**
@@ -77,7 +79,8 @@ class UCMM_REST_API {
                     'type' => 'array',
                     'items' => array( 'type' => 'integer' ),
                     'default' => array(),
-                    'sanitize_callback' => 'wp_parse_id_list',
+                    // Not wp_parse_id_list(): its absint() would turn the front page entry (-1) into 1.
+                    'sanitize_callback' => array( $this, 'ucmm_sanitize_include_ids' ),
                 ),
                 'per_page' => array(
                     'type' => 'integer',
@@ -440,6 +443,45 @@ class UCMM_REST_API {
     }
 
     /**
+     * Sanitize the `include` ID list of the pages-posts route.
+     *
+     * Keeps positive post IDs and the front page entry (UCMM_WPBRIGADE_FRONT_PAGE_ID).
+     *
+     * @param mixed $value Comma-separated string or array of IDs.
+     * @return int[]
+     *
+     * @since 3.2.1
+     */
+    public function ucmm_sanitize_include_ids( $value ) {
+        $ids = is_array( $value ) ? $value : preg_split( '/[\s,]+/', (string) $value );
+        $ids = array_map( 'intval', $ids );
+
+        return array_values( array_unique( array_filter( $ids, function ( $id ) {
+            return $id > 0 || UCMM_WPBRIGADE_FRONT_PAGE_ID === $id;
+        } ) ) );
+    }
+
+    /**
+     * Picker entry for the site's front page.
+     *
+     * Lets the front page be picked even when it shows the latest posts and has no page ID.
+     *
+     * @return array Picker item.
+     *
+     * @since 3.2.1
+     */
+    private function ucmm_get_front_page_item() {
+        return array(
+            'id' => UCMM_WPBRIGADE_FRONT_PAGE_ID,
+            'title' => __( 'Home page', 'ucmm-wpbrigade' ),
+            'type' => 'front_page',
+            'type_label' => __( 'Front page', 'ucmm-wpbrigade' ),
+            'status' => 'publish',
+            'status_label' => '',
+        );
+    }
+
+    /**
      * Search pages, posts and custom post type items for the page pickers.
      *
      * Without `include`, returns up to `per_page` published items of the selectable
@@ -457,6 +499,29 @@ class UCMM_REST_API {
             $include  = array_filter( (array) $request->get_param( 'include' ) );
             $search   = (string) $request->get_param( 'search' );
             $per_page = (int) $request->get_param( 'per_page' );
+            $items    = array();
+
+            // The front page entry is not a post: answer it here and query only real IDs.
+            $front_page_item = $this->ucmm_get_front_page_item();
+            if ( ! empty( $include ) ) {
+                if ( in_array( UCMM_WPBRIGADE_FRONT_PAGE_ID, $include, true ) ) {
+                    $items[] = $front_page_item;
+                }
+                $include = array_values( array_diff( $include, array( UCMM_WPBRIGADE_FRONT_PAGE_ID ) ) );
+
+                if ( empty( $include ) ) {
+                    return new WP_REST_Response( array(
+                        'success' => true,
+                        'data' => $items,
+                        'has_more' => false,
+                    ), 200 );
+                }
+            } elseif ( '' === $search
+                || false !== stripos( $front_page_item['title'], $search )
+                || false !== stripos( $front_page_item['type_label'], $search ) ) {
+                // Listed first, and found by searching "home" or "front".
+                $items[] = $front_page_item;
+            }
 
             if ( ! empty( $include ) ) {
                 $query_args = array(
@@ -472,7 +537,7 @@ class UCMM_REST_API {
                 $post_types = array_keys( ucmm_wpbrigade_get_selectable_post_types() );
 
                 if ( empty( $post_types ) ) {
-                    return $this->ucmm_success_response( '', array() );
+                    return $this->ucmm_success_response( '', $items );
                 }
 
                 $query_args = array(
@@ -498,7 +563,6 @@ class UCMM_REST_API {
             $query_args['suppress_filters']       = ! empty( $include );
 
             $query = new WP_Query( $query_args );
-            $items = array();
 
             foreach ( $query->posts as $post ) {
                 $status_object = get_post_status_object( $post->post_status );
@@ -516,7 +580,7 @@ class UCMM_REST_API {
             return new WP_REST_Response( array(
                 'success' => true,
                 'data' => $items,
-                'has_more' => empty( $include ) && (int) $query->found_posts > count( $items ),
+                'has_more' => empty( $include ) && (int) $query->found_posts > count( $query->posts ),
             ), 200 );
 
         } catch ( Exception $e ) {

@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-09-22T12:35:39+00:00\n"
-"PO-Revision-Date: 2026-12-07 16:49+0000\n"
+"PO-Revision-Date: 2026-12-29 13:46+0000\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: ucmm-wpbrigade\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
@@ -53,66 +53,66 @@ msgstr "WPBrigade"
 msgid "https://www.WPBrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link"
 msgstr "https://www.WPBrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link"
 
-#: classes/customizer.php:50
-#: classes/ucmm-wpbrigade-setup.php:29
-#: classes/ucmm-wpbrigade-setup.php:30
+#: classes/customizer.php:53
+#: classes/ucmm-wpbrigade-setup.php:49
+#: classes/ucmm-wpbrigade-setup.php:50
 msgid "Under Construction"
 msgstr "Под строительством"
 
-#: classes/customizer.php:51
+#: classes/customizer.php:54
 msgid "Customize Your WordPress Under Construction Page :)"
 msgstr "Настройте свою страницу «Под строительством» в WordPress :)"
 
-#: classes/customizer.php:62
+#: classes/customizer.php:65
 msgid "Logo"
 msgstr "Логотип"
 
-#: classes/customizer.php:63
+#: classes/customizer.php:66
 msgid "Customize Your Logo"
 msgstr "Настройте свой логотип"
 
-#: classes/customizer.php:85
+#: classes/customizer.php:88
 msgid "Logo Image:"
 msgstr "Изображение логотипа:"
 
-#: classes/customizer.php:96
+#: classes/customizer.php:99
 msgid "Logo Width:"
 msgstr "Ширина логотипа:"
 
-#: classes/customizer.php:97
+#: classes/customizer.php:100
 msgid "Logo Height:"
 msgstr "Высота логотипа:"
 
-#: classes/customizer.php:98
+#: classes/customizer.php:101
 msgid "Padding Bottom:"
 msgstr "Отступ снизу:"
 
-#: classes/customizer.php:99
+#: classes/customizer.php:102
 msgid "Logo URL:"
 msgstr "URL логотипа:"
 
-#: classes/customizer.php:100
+#: classes/customizer.php:103
 msgid "Logo Hover Title:"
 msgstr "Заголовок при наведении на логотип:"
 
-#: classes/customizer.php:103
+#: classes/customizer.php:106
 msgid "e.g. 320 (considered as 320px) or 40%"
 msgstr "например 320 (рассматривается как 320px) или 40%"
 
-#: classes/customizer.php:104
+#: classes/customizer.php:107
 msgid "e.g. 120 (considered as 120px) or auto"
 msgstr "например 120 (рассматривается как 120px) или авто"
 
-#: classes/customizer.php:144
-#: classes/customizer.php:240
+#: classes/customizer.php:147
+#: classes/customizer.php:243
 msgid "Background"
 msgstr "Фон"
 
-#: classes/customizer.php:167
+#: classes/customizer.php:170
 msgid "Background Color:"
 msgstr "Цвет фона:"
 
-#: classes/customizer.php:168
+#: classes/customizer.php:171
 msgid ""
 "Used when the background image is removed. The background image takes "
 "priority when both are set."
@@ -120,83 +120,83 @@ msgstr ""
 "Используется, когда изображение фона удалено. Изображение фона имеет "
 "приоритет, когда установлены оба параметра."
 
-#: classes/customizer.php:192
+#: classes/customizer.php:195
 msgid "Background Image:"
 msgstr "Фоновое изображение:"
 
-#: classes/customizer.php:216
+#: classes/customizer.php:219
 msgid "Vector Image:"
 msgstr "Векторное изображение:"
 
-#: classes/customizer.php:241
+#: classes/customizer.php:244
 msgid "Customize the background."
 msgstr "Настройте фон."
 
-#: classes/customizer.php:265
+#: classes/customizer.php:268
 msgid "Background Image Size:"
 msgstr "Размер фонового изображения:"
 
-#: classes/customizer.php:295
+#: classes/customizer.php:298
 msgid "Background Repeat:"
 msgstr "Повтор фона:"
 
-#: classes/customizer.php:326
+#: classes/customizer.php:329
 msgid "Background Position:"
 msgstr "Позиция фона:"
 
-#: classes/customizer.php:359
+#: classes/customizer.php:362
 msgid "Background Attachment:"
 msgstr "Прикрепление фона:"
 
-#: classes/customizer.php:364
+#: classes/customizer.php:367
 msgid "Scroll"
 msgstr "Прокрутка"
 
-#: classes/customizer.php:365
+#: classes/customizer.php:368
 msgid "Fixed (stick on scroll)"
 msgstr "Фиксированный (прилеплен при прокрутке)"
 
-#: classes/customizer.php:376
+#: classes/customizer.php:379
 msgid "Text Section"
 msgstr "Текстовый раздел"
 
-#: classes/customizer.php:386
-#: ucmm-customize.php:882
-#: under-construction-maintenance-mode.php:1032
+#: classes/customizer.php:389
+#: ucmm-customize.php:885
+#: under-construction-maintenance-mode.php:1080
 msgid "COMING SOON"
 msgstr "СКОРО"
 
-#: classes/customizer.php:397
+#: classes/customizer.php:400
 msgid "Header Text"
 msgstr "Текст заголовка"
 
-#: classes/customizer.php:422
+#: classes/customizer.php:425
 msgid "Header Text Color:"
 msgstr "Цвет текста заголовка:"
 
-#: classes/customizer.php:432
-#: ucmm-customize.php:891
-#: under-construction-maintenance-mode.php:1033
+#: classes/customizer.php:435
+#: ucmm-customize.php:894
+#: under-construction-maintenance-mode.php:1081
 msgid "We're not quite ready yet, Something is coming very soon"
 msgstr "Мы еще не совсем готовы, что-то появится очень скоро"
 
-#: classes/customizer.php:449
+#: classes/customizer.php:452
 msgid "Subheading Text"
 msgstr "Текст подзаголовка"
 
-#: classes/customizer.php:450
+#: classes/customizer.php:453
 msgid "A new experience. You can use HTML tags here."
 msgstr "Новый опыт. Вы можете использовать HTML-теги здесь."
 
-#: classes/customizer.php:474
+#: classes/customizer.php:477
 msgid "Subheading Text Color:"
 msgstr "Цвет текста подзаголовка:"
 
-#: classes/customizer.php:489
+#: classes/customizer.php:492
 msgid "Show Some Love"
 msgstr "Покажите немного любви"
 
-#: classes/customizer.php:511
+#: classes/customizer.php:514
 msgid ""
 "Please help others learn about this free plugin by placing a small link in "
 "the footer. Thank you very much!"
@@ -204,109 +204,109 @@ msgstr ""
 "Пожалуйста, помогите другим узнать об этом бесплатном плагине, разместив "
 "небольшую ссылку в подвале. Большое спасибо!"
 
-#: classes/customizer.php:539
+#: classes/customizer.php:542
 msgid "Position:"
 msgstr "Позиция:"
 
-#: classes/customizer.php:544
+#: classes/customizer.php:547
 #: classes/customizer/class-ucmm-social-icons-position-control.php:46
 msgid "Right"
 msgstr "Право"
 
-#: classes/customizer.php:545
+#: classes/customizer.php:548
 #: classes/customizer/class-ucmm-social-icons-position-control.php:48
 msgid "Left"
 msgstr "Лево"
 
-#: classes/customizer.php:546
+#: classes/customizer.php:549
 msgid "Center"
 msgstr "Центр"
 
-#: classes/customizer.php:572
+#: classes/customizer.php:575
 msgid "Text Color:"
 msgstr "Цвет текста:"
 
-#: classes/customizer.php:596
+#: classes/customizer.php:599
 msgid "Hover Color:"
 msgstr "Цвет при наведении:"
 
-#: classes/customizer.php:597
+#: classes/customizer.php:600
 msgid "Link color when visitors hover over the WPBrigade credit."
 msgstr "Цвет ссылки, когда посетители наводят курсор на кредит WPBrigade."
 
-#: classes/customizer.php:611
+#: classes/customizer.php:614
 msgid "Facebook Link:"
 msgstr "Ссылка на Facebook:"
 
-#: classes/customizer.php:612
+#: classes/customizer.php:615
 msgid "Twitter Link:"
 msgstr "Ссылка на Twitter:"
 
-#: classes/customizer.php:613
+#: classes/customizer.php:616
 msgid "Linkedin Link:"
 msgstr "Ссылка на Linkedin:"
 
-#: classes/customizer.php:614
+#: classes/customizer.php:617
 msgid "Google Plus Link:"
 msgstr "Ссылка на Google Plus:"
 
-#: classes/customizer.php:615
+#: classes/customizer.php:618
 msgid "YouTube Link:"
 msgstr "Ссылка на YouTube:"
 
-#: classes/customizer.php:616
+#: classes/customizer.php:619
 msgid "Instagram Link:"
 msgstr "Ссылка на Instagram:"
 
-#: classes/customizer.php:617
+#: classes/customizer.php:620
 msgid "Pinterest Link:"
 msgstr "Ссылка на Pinterest:"
 
-#: classes/customizer.php:618
+#: classes/customizer.php:621
 msgid "Codepen Link:"
 msgstr "Ссылка на Codepen:"
 
-#: classes/customizer.php:624
+#: classes/customizer.php:627
 msgid "Add Social Accounts"
 msgstr "Добавить социальные аккаунты"
 
-#: classes/customizer.php:653
+#: classes/customizer.php:656
 msgid "https://www."
 msgstr "https://www."
 
-#: classes/customizer.php:676
+#: classes/customizer.php:679
 msgid "Icon Styling"
 msgstr "Стилизация иконок"
 
-#: classes/customizer.php:677
+#: classes/customizer.php:680
 msgid "Customize the icon style."
 msgstr "Настройте стиль иконки."
 
-#: classes/customizer.php:703
+#: classes/customizer.php:706
 msgid "Icons Style"
 msgstr "Стиль иконок"
 
-#: classes/customizer.php:709
+#: classes/customizer.php:712
 msgid "Classic Icons"
 msgstr "Классические иконки"
 
-#: classes/customizer.php:710
+#: classes/customizer.php:713
 msgid "New Icons"
 msgstr "Новые иконки"
 
-#: classes/customizer.php:743
+#: classes/customizer.php:746
 msgid "Social Icons Order"
 msgstr "Порядок социальных иконок"
 
-#: classes/customizer.php:744
+#: classes/customizer.php:747
 msgid "Drag networks to change the order they appear on the page."
 msgstr "Перетащите сети, чтобы изменить порядок их отображения на странице."
 
-#: classes/customizer.php:773
+#: classes/customizer.php:776
 msgid "Social Icons Position"
 msgstr "Позиция социальных иконок"
 
-#: classes/customizer.php:774
+#: classes/customizer.php:777
 msgid ""
 "Place the icon strip at the top, sides, or bottom of the page. On small "
 "screens, side positions stack under the main content."
@@ -314,56 +314,56 @@ msgstr ""
 "Разместите полосу иконок вверху, сбоку или внизу страницы. На малых экранах "
 "боковые позиции располагаются под основным содержимым."
 
-#: classes/customizer.php:788
+#: classes/customizer.php:791
 msgid "Custom CSS"
 msgstr "Пользовательский CSS"
 
-#: classes/customizer.php:809
+#: classes/customizer.php:812
 msgid "Customize CSS"
 msgstr "Настроить CSS"
 
-#: classes/customizer.php:813
+#: classes/customizer.php:816
 msgid "You can add your custom CSS here."
 msgstr "Вы можете добавить свой пользовательский CSS здесь."
 
-#: classes/customizer.php:828
+#: classes/customizer.php:831
 msgid "SEO Title:"
 msgstr "SEO Заголовок:"
 
-#: classes/customizer.php:829
+#: classes/customizer.php:832
 msgid "SEO Description:"
 msgstr "SEO Описание:"
 
-#: classes/customizer.php:830
+#: classes/customizer.php:833
 msgid "SEO URL:"
 msgstr "SEO URL:"
 
-#: classes/customizer.php:831
+#: classes/customizer.php:834
 msgid "SEO Site Name:"
 msgstr "SEO Название сайта:"
 
-#: classes/customizer.php:832
+#: classes/customizer.php:835
 msgid "SEO Author Name:"
 msgstr "SEO Имя автора:"
 
-#: classes/customizer.php:833
+#: classes/customizer.php:836
 msgid "SEO Keywords:"
 msgstr "SEO Ключевые слова:"
 
-#: classes/customizer.php:839
+#: classes/customizer.php:842
 msgid "SEO Configuration"
 msgstr "SEO Конфигурация"
 
-#: classes/customizer.php:878
-#: classes/customizer.php:899
+#: classes/customizer.php:881
+#: classes/customizer.php:902
 msgid "Google Analytics Tracking Code"
 msgstr "Код отслеживания Google Analytics"
 
-#: classes/customizer.php:904
+#: classes/customizer.php:907
 msgid "Paste your Google Analytics tracking code here."
 msgstr "Вставьте свой код отслеживания Google Analytics здесь."
 
-#: classes/customizer.php:918
+#: classes/customizer.php:921
 #. translators: 1: opening anchor tag, 2: closing anchor tag
 msgid ""
 "Please set your WordPress %1$stime zone%2$s before creating a maintenance "
@@ -372,38 +372,38 @@ msgstr ""
 "Пожалуйста, установите свой часовой пояс WordPress %1$stime zone%2$s перед "
 "созданием расписания обслуживания."
 
-#: classes/customizer.php:926
+#: classes/customizer.php:929
 msgid "Schedule Maintenance"
 msgstr "Запланировать обслуживание"
 
-#: classes/customizer.php:945
+#: classes/customizer.php:948
 msgid "Show Maintenance Schedule"
 msgstr "Показать расписание обслуживания"
 
-#: classes/customizer.php:967
+#: classes/customizer.php:970
 msgid "Start Maintenance Mode From"
 msgstr "Начать режим обслуживания с"
 
-#: classes/customizer.php:970
-#: classes/customizer.php:997
+#: classes/customizer.php:973
+#: classes/customizer.php:1000
 #. translators: %s: WordPress site timezone.
 msgid "WordPress time zone: %s"
 msgstr "Часовой пояс WordPress: %s"
 
-#: classes/customizer.php:994
+#: classes/customizer.php:997
 msgid "End Maintenance Mode At"
 msgstr "Закончить режим обслуживания в"
 
-#: classes/customizer.php:1022
+#: classes/customizer.php:1025
 msgid "Color"
 msgstr "Цвет"
 
-#: classes/customizer.php:1023
+#: classes/customizer.php:1026
 msgid "Color used for the maintenance countdown timer."
 msgstr "Цвет, используемый для таймера обратного отсчета обслуживания."
 
-#: classes/customizer.php:1256
-#: under-construction-maintenance-mode.php:1046
+#: classes/customizer.php:1259
+#: under-construction-maintenance-mode.php:1094
 #. translators: 1: social network field label, 2: example domain
 #. translators: 1: social network name, 2: example domain
 msgid "Please enter a valid URL for %1$s (e.g. https://%2$s/your-profile)."
@@ -411,8 +411,8 @@ msgstr ""
 "Пожалуйста, введите действительный URL для %1$s (например "
 "https://%2$s/ваш-профиль)."
 
-#: classes/customizer.php:1345
-#: under-construction-maintenance-mode.php:1039
+#: classes/customizer.php:1348
+#: under-construction-maintenance-mode.php:1087
 msgid "End time must be later than the start time."
 msgstr "Время окончания должно быть позже времени начала."
 
@@ -436,27 +436,27 @@ msgstr "Низ"
 msgid "Social icons position"
 msgstr "Положение социальных иконок"
 
-#: classes/plugin-meta.php:42
+#: classes/plugin-meta.php:44
 msgid "Vote!"
 msgstr "Голосовать!"
 
-#: classes/plugin-meta.php:43
+#: classes/plugin-meta.php:45
 msgid "Rate"
 msgstr "Оценка"
 
-#: classes/plugin-meta.php:63
+#: classes/plugin-meta.php:65
 msgid "%1$s Settings %2$s | %3$s Customize %4$s"
 msgstr "%1$s Настройки %2$s | %3$s Настроить %4$s"
 
-#: classes/plugin-meta.php:132
+#: classes/plugin-meta.php:134
 msgid "Under Construction & Maintenance Mode Logo"
 msgstr "Логотип в режиме строительства и обслуживания"
 
-#: classes/plugin-meta.php:135
+#: classes/plugin-meta.php:137
 msgid "Leave A Review?"
 msgstr "Оставить отзыв?"
 
-#: classes/plugin-meta.php:136
+#: classes/plugin-meta.php:138
 msgid ""
 "We hope you've enjoyed using Under Construction & Maintenance Mode! Would "
 "you consider leaving us a review on WordPress.org?"
@@ -465,61 +465,154 @@ msgstr ""
 "разработки\" и \"Режим обслуживания\"! Вы бы рассмотрели возможность "
 "оставить нам отзыв на WordPress.org?"
 
-#: classes/plugin-meta.php:138
+#: classes/plugin-meta.php:140
 msgid "Sure! I'd love to!"
 msgstr "Конечно! Я с радостью оставлю!"
 
-#: classes/plugin-meta.php:139
+#: classes/plugin-meta.php:141
 msgid "I've already left a review"
 msgstr "Я уже оставил отзыв"
 
-#: classes/plugin-meta.php:140
+#: classes/plugin-meta.php:142
 msgid "Maybe Later"
 msgstr "Может быть, позже"
 
-#: classes/plugin-meta.php:141
+#: classes/plugin-meta.php:143
 msgid "Never show again"
 msgstr "Больше не показывать"
 
-#: classes/ucmm-rest-api.php:203
+#: classes/ucmm-rest-api.php:206
 msgid "Invalid settings data provided."
 msgstr "Предоставлены неверные данные настроек."
 
-#: classes/ucmm-rest-api.php:212
+#: classes/ucmm-rest-api.php:215
 msgid "Settings updated successfully."
 msgstr "Настройки успешно обновлены."
 
-#: classes/ucmm-rest-api.php:213
+#: classes/ucmm-rest-api.php:216
 msgid "Settings saved."
 msgstr "Настройки сохранены."
 
-#: classes/ucmm-rest-api.php:226
+#: classes/ucmm-rest-api.php:229
 msgid "Error saving settings: %s"
 msgstr "Ошибка при сохранении настроек: %s"
 
-#: classes/ucmm-rest-api.php:436
+#: classes/ucmm-rest-api.php:439
 #. translators: 1: post type singular label, 2: post type key
 msgid "%1$s · %2$s"
 msgstr "%1$s · %2$s"
 
-#: classes/ucmm-rest-api.php:508
+#: classes/ucmm-rest-api.php:476
+msgid "Home page"
+msgstr "Главная страница"
+
+#: classes/ucmm-rest-api.php:478
+msgid "Front page"
+msgstr "Передняя страница"
+
+#: classes/ucmm-rest-api.php:572
 msgid "(no title)"
 msgstr "(нет названия)"
 
-#: classes/ucmm-wpbrigade-setup.php:38
+#: classes/ucmm-wpbrigade-setup.php:58
 msgid "Settings"
 msgstr "Настройки"
 
-#: classes/ucmm-wpbrigade-setup.php:40
-#: src/SettingsLoad.jsx:397
+#: classes/ucmm-wpbrigade-setup.php:63
+#: classes/ucmm-wpbrigade-setup.php:64
+#: classes/ucmm-wpbrigade-setup.php:477
+#: src/McpNotice.jsx:55
+#: src/sidebar/McpWidget.jsx:58
+msgid "Analytify MCP"
+msgstr "Analytify MCP"
+
+#: classes/ucmm-wpbrigade-setup.php:64
+msgid "New"
+msgstr "Новый"
+
+#: classes/ucmm-wpbrigade-setup.php:69
+#: src/SettingsLoad.jsx:401
 msgid "Customizer"
 msgstr "Настройщик"
 
-#: classes/ucmm-wpbrigade-setup.php:41
+#: classes/ucmm-wpbrigade-setup.php:70
 msgid "Help"
 msgstr "Справка"
 
-#: classes/ucmm-wpbrigade-setup.php:289
+#: classes/ucmm-wpbrigade-setup.php:453
+#: src/mcpShared.jsx:16
+msgid "Which pages lost traffic this week?"
+msgstr "Какие страницы потеряли трафик на этой неделе?"
+
+#: classes/ucmm-wpbrigade-setup.php:454
+#: src/mcpShared.jsx:20
+msgid "Where do my buyers come from?"
+msgstr "Откуда приходят мои покупатели?"
+
+#: classes/ucmm-wpbrigade-setup.php:455
+#: src/mcpShared.jsx:24
+msgid "Which posts gained the most views?"
+msgstr "Какие посты набрали больше всего просмотров?"
+
+#: classes/ucmm-wpbrigade-setup.php:456
+#: src/mcpShared.jsx:28
+msgid "How did my site do in the last 7 days?"
+msgstr "Как дела у моего сайта за последние 7 дней?"
+
+#: classes/ucmm-wpbrigade-setup.php:468
+#: src/McpNotice.jsx:50
+msgid "Analytify MCP announcement"
+msgstr "Объявление Analytify MCP"
+
+#: classes/ucmm-wpbrigade-setup.php:470
+#: src/mcpShared.jsx:45
+#: src/sidebar/sidebarData.jsx:58
+msgid "Analytify"
+msgstr "Analytify"
+
+#: classes/ucmm-wpbrigade-setup.php:476
+#: src/McpNotice.jsx:54
+#: src/sidebar/McpWidget.jsx:60
+msgid "NEW"
+msgstr "НОВЫЙ"
+
+#: classes/ucmm-wpbrigade-setup.php:479
+#: src/McpNotice.jsx:57
+msgid "Just Ask Your Google Analytics:"
+msgstr "Просто спросите у Google Analytics:"
+
+#: classes/ucmm-wpbrigade-setup.php:492
+#: src/McpNotice.jsx:75
+msgid "Example question: Which pages lost traffic this week?"
+msgstr "Пример вопроса: Какие страницы потеряли трафик на этой неделе?"
+
+#: classes/ucmm-wpbrigade-setup.php:494
+#: src/McpNotice.jsx:79
+msgid "Works with Claude, ChatGPT and other AI apps"
+msgstr "Работает с Claude, ChatGPT и другими AI приложениями"
+
+#: classes/ucmm-wpbrigade-setup.php:497
+#: src/McpNotice.jsx:80
+msgid "In Your AI App"
+msgstr "В вашем AI приложении"
+
+#: classes/ucmm-wpbrigade-setup.php:500
+#: src/McpNotice.jsx:84
+msgid "See How It Works"
+msgstr "Посмотреть, как это работает"
+
+#: classes/ucmm-wpbrigade-setup.php:501
+#: src/McpNotice.jsx:85
+#: src/sidebar/McpWidget.jsx:121
+msgid "(opens in a new tab)"
+msgstr "(открывается в новой вкладке)"
+
+#: classes/ucmm-wpbrigade-setup.php:504
+#: src/McpNotice.jsx:92
+msgid "Dismiss Analytify MCP notice"
+msgstr "Закрыть уведомление Analytify MCP"
+
+#: classes/ucmm-wpbrigade-setup.php:542
 msgid ""
 "Under Construction settings UI could not load because build/index.js is "
 "missing.\n"
@@ -529,46 +622,46 @@ msgstr ""
 "отсутствует build/index.js. \n"
 "        Выполните npm install && npm run build в каталоге плагина."
 
-#: classes/ucmm-wpbrigade-setup.php:311
+#: classes/ucmm-wpbrigade-setup.php:564
 #. translators: 1: opening anchor tag, 2: closing anchor tag
 msgid "Free support is available on the %1$splugin support forums%2$s."
 msgstr "Бесплатная поддержка доступна на %1$sфоруме поддержки плагинов%2$s."
 
-#: classes/ucmm-wpbrigade-setup.php:318
+#: classes/ucmm-wpbrigade-setup.php:571
 #. translators: %s: link to contact page
 msgid "Found a bug or have a feature request? Please submit an issue %s!"
 msgstr ""
 "Нашли ошибку или у вас есть предложение по функции? Пожалуйста, отправьте "
 "проблему %s!"
 
-#: classes/ucmm-wpbrigade-setup.php:319
+#: classes/ucmm-wpbrigade-setup.php:572
 msgid "here"
 msgstr "здесь"
 
-#: classes/ucmm-wpbrigade-setup.php:330
+#: classes/ucmm-wpbrigade-setup.php:583
 msgid "Help & Troubleshooting"
 msgstr "Справка & Устранение неполадок"
 
-#: classes/ucmm-wpbrigade-setup.php:341
-#: under-construction-maintenance-mode.php:1119
+#: classes/ucmm-wpbrigade-setup.php:594
+#: under-construction-maintenance-mode.php:1182
 msgid "Copy system info"
 msgstr "Копировать информацию о системе"
 
-#: classes/ucmm-wpbrigade-setup.php:348
-#: under-construction-maintenance-mode.php:1117
+#: classes/ucmm-wpbrigade-setup.php:601
+#: under-construction-maintenance-mode.php:1180
 msgid "Copy"
 msgstr "Копировать"
 
-#: classes/ucmm-wpbrigade-setup.php:362
+#: classes/ucmm-wpbrigade-setup.php:615
 msgid "Download Log File"
 msgstr "Скачать файл журнала"
 
-#: classes/ucmm-wpbrigade-setup.php:372
+#: classes/ucmm-wpbrigade-setup.php:625
 msgid "Under Construction Log File Downloaded Successfully!"
 msgstr "Файл журнала успешно загружен!"
 
 #: includes/settings-banner.php:20
-#: ucmm-customize.php:202
+#: ucmm-customize.php:205
 msgid "Under Construction Logo"
 msgstr "Логотип в разработке"
 
@@ -580,9 +673,9 @@ msgstr "Поддержка"
 msgid "Documentation"
 msgstr "Документация"
 
-#: ucmm-customize.php:900
-#: ucmm-customize.php:979
-#: under-construction-maintenance-mode.php:1040
+#: ucmm-customize.php:903
+#: ucmm-customize.php:982
+#: under-construction-maintenance-mode.php:1088
 msgid ""
 "End time must be later than the start time. This schedule cannot run until "
 "corrected."
@@ -590,9 +683,9 @@ msgstr ""
 "Время окончания должно быть позже времени начала. Этот график не может быть "
 "выполнен до исправления."
 
-#: ucmm-customize.php:903
-#: ucmm-customize.php:981
-#: under-construction-maintenance-mode.php:1042
+#: ucmm-customize.php:906
+#: ucmm-customize.php:984
+#: under-construction-maintenance-mode.php:1090
 msgid ""
 "Maintenance schedule has been expired. Please update the time or turn it "
 "off."
@@ -600,9 +693,9 @@ msgstr ""
 "Срок действия расписания обслуживания истек. Пожалуйста, обновите время или "
 "отключите его."
 
-#: ucmm-customize.php:905
-#: ucmm-customize.php:982
-#: under-construction-maintenance-mode.php:1043
+#: ucmm-customize.php:908
+#: ucmm-customize.php:985
+#: under-construction-maintenance-mode.php:1091
 msgid ""
 "Website is now LIVE! will be redirected to homepage shortly. If not, please "
 "refresh the page."
@@ -610,9 +703,9 @@ msgstr ""
 "Сайт теперь в прямом эфире! Вы будете перенаправлены на главную страницу в "
 "ближайшее время. Если этого не произошло, пожалуйста, обновите страницу."
 
-#: ucmm-customize.php:908
-#: ucmm-customize.php:983
-#: under-construction-maintenance-mode.php:1041
+#: ucmm-customize.php:911
+#: ucmm-customize.php:986
+#: under-construction-maintenance-mode.php:1089
 msgid ""
 "Maintenance has not started yet. The countdown timer will begin at the "
 "scheduled start time."
@@ -620,51 +713,77 @@ msgstr ""
 "Обслуживание еще не началось. Таймер обратного отсчета начнется в "
 "запланированное время начала."
 
-#: ucmm-customize.php:913
-#: ucmm-customize.php:1041
+#: ucmm-customize.php:916
+#: ucmm-customize.php:1044
 msgid "Days"
 msgstr "Дни"
 
-#: ucmm-customize.php:917
-#: ucmm-customize.php:1042
+#: ucmm-customize.php:920
+#: ucmm-customize.php:1045
 msgid "Hours"
 msgstr "Часы"
 
-#: ucmm-customize.php:921
-#: ucmm-customize.php:1043
+#: ucmm-customize.php:924
+#: ucmm-customize.php:1046
 msgid "Mins"
 msgstr "Минуты"
 
-#: ucmm-customize.php:925
-#: ucmm-customize.php:1044
+#: ucmm-customize.php:928
+#: ucmm-customize.php:1047
 msgid "Secs"
 msgstr "Секунды"
 
-#: ucmm-customize.php:957
+#: ucmm-customize.php:960
 msgid "Construction vector"
 msgstr "Строительный вектор"
 
-#: ucmm-customize.php:964
+#: ucmm-customize.php:967
 msgid "Powered by:"
 msgstr "СPowered by:"
 
-#: under-construction-maintenance-mode.php:179
+#: under-construction-maintenance-mode.php:181
 msgid "Activate"
 msgstr "Активировать"
 
-#: under-construction-maintenance-mode.php:744
+#: under-construction-maintenance-mode.php:773
 msgid "This site is currently under maintenance. Please try again later."
 msgstr ""
 "Этот сайт в настоящее время находится на обслуживании. Пожалуйста, "
 "попробуйте позже."
 
-#: under-construction-maintenance-mode.php:1118
+#: under-construction-maintenance-mode.php:1181
 msgid "Copied!"
 msgstr "Скопировано!"
 
-#: under-construction-maintenance-mode.php:1149
+#: under-construction-maintenance-mode.php:1200
 msgid "Under Construction mode Enabled"
 msgstr "Режим «Находится в стадии строительства» включен"
+
+#: src/mcpShared.jsx:17
+msgid ""
+"Example: 3 pages dropped, mostly from Google organic. Biggest fall is on "
+"your pricing page."
+msgstr ""
+"Пример: 3 страницы упали, в основном с органического поиска Google. Самое "
+"большое падение на вашей странице с ценами."
+
+#: src/mcpShared.jsx:21
+msgid "Example: Organic search brings the most purchases, followed by email."
+msgstr ""
+"Пример: Органический поиск приносит больше всего покупок, за ним следует "
+"электронная почта."
+
+#: src/mcpShared.jsx:25
+msgid "Example: Your top post this month more than doubled its views."
+msgstr "Пример: Ваш топ пост в этом месяце более чем удвоил свои просмотры."
+
+#: src/mcpShared.jsx:29
+msgid ""
+"Example: Visits are up, most new readers came from Google, and mobile grew "
+"fastest."
+msgstr ""
+"Пример: Посещения увеличились, большинство новых читателей пришли из "
+"Google, а мобильное устройство росло быстрее всего."
 
 #: src/SettingFields.jsx:33
 #. translators: 1: page or post title, 2: post status, e.g. "Trash" or "Draft"
@@ -722,16 +841,21 @@ msgstr "Искать страницы, записи и другой контен
 msgid "Search pages, posts and more..."
 msgstr "Искать страницы, записи и многое другое..."
 
-#: src/SettingFields.jsx:401
+#: src/SettingFields.jsx:402
 #. translators: 1: post type label, e.g. "Product", 2: item ID
 msgid "(%1$s · #%2$d)"
 msgstr "(%1$s · #%2$d)"
 
-#: src/SettingFields.jsx:417
+#: src/SettingFields.jsx:408
+#. translators: %s: label of a special entry, e.g. "Front page"
+msgid "(%s)"
+msgstr "( %s )"
+
+#: src/SettingFields.jsx:423
 msgid "Showing the first 20 matches. Type to narrow the results."
 msgstr "Показаны первые 20 совпадений. Начните вводить, чтобы уточнить результаты."
 
-#: src/SettingFields.jsx:454
+#: src/SettingFields.jsx:460
 msgid ""
 "Pick any page, post or custom post type item (for example, a product or "
 "portfolio item). Archive and category pages can't be picked, except the "
@@ -741,84 +865,84 @@ msgstr ""
 "(например, продукт или элемент портфолио). Архивные и категориальные "
 "страницы не могут быть выбраны, кроме страницы магазина WooCommerce."
 
-#: src/SettingFields.jsx:481
+#: src/SettingFields.jsx:487
 msgid "Activate:"
 msgstr "Активировать:"
 
-#: src/SettingFields.jsx:500
+#: src/SettingFields.jsx:506
 msgid "Turn on maintenance mode for your site."
 msgstr "Включите режим обслуживания для вашего сайта."
 
-#: src/SettingFields.jsx:509
+#: src/SettingFields.jsx:515
 msgid "Enable On:"
 msgstr "Включить на:"
 
-#: src/SettingFields.jsx:513
+#: src/SettingFields.jsx:519
 msgid "Enable maintenance mode on"
 msgstr "Включить режим обслуживания на"
 
-#: src/SettingFields.jsx:532
+#: src/SettingFields.jsx:538
 msgid "Entire Site"
 msgstr "Всё сайт"
 
-#: src/SettingFields.jsx:547
+#: src/SettingFields.jsx:553
 msgid "Exclude specific pages"
 msgstr "Исключить конкретные страницы"
 
-#: src/SettingFields.jsx:555
+#: src/SettingFields.jsx:561
 msgid "Pages and posts to exclude"
 msgstr "Страницы и записи для исключения"
 
-#: src/SettingFields.jsx:564
+#: src/SettingFields.jsx:570
 msgid "Choose pages/posts to exclude..."
 msgstr "Выберите страницы/записи для исключения..."
 
-#: src/SettingFields.jsx:591
+#: src/SettingFields.jsx:597
 msgid "Specific Pages Only"
 msgstr "Только конкретные страницы"
 
-#: src/SettingFields.jsx:599
+#: src/SettingFields.jsx:605
 msgid "Pages and posts to enable maintenance on"
 msgstr "Страницы и записи, для которых включен режим обслуживания"
 
-#: src/SettingFields.jsx:608
+#: src/SettingFields.jsx:614
 msgid "Choose pages/posts..."
 msgstr "Выберите страницы/записи..."
 
-#: src/SettingFields.jsx:623
+#: src/SettingFields.jsx:629
 msgid "Disable Mode For:"
 msgstr "Отключить режим для:"
 
-#: src/SettingFields.jsx:652
+#: src/SettingFields.jsx:658
 msgid "Choose the roles to disable maintenance mode for"
 msgstr "Выберите роли, для которых отключить режим обслуживания"
 
-#: src/SettingFields.jsx:660
+#: src/SettingFields.jsx:666
 msgid "Reset Settings on Uninstall:"
 msgstr "Сбросить настройки при удалении:"
 
-#: src/SettingFields.jsx:678
+#: src/SettingFields.jsx:684
 msgid "Delete all plugin settings when the plugin is uninstalled."
 msgstr "Удалить все настройки плагина при его удалении."
 
-#: src/SettingsLoad.jsx:84
+#: src/SettingsLoad.jsx:85
 msgid "Failed to load settings. Please try again."
 msgstr "Не удалось загрузить настройки. Пожалуйста, попробуйте снова."
 
-#: src/SettingsLoad.jsx:127
+#: src/SettingsLoad.jsx:128
 #. translators: %d: ID of a selected page or post that no longer exists
 msgid "Deleted item #%d"
 msgstr "Удаленный элемент #%d"
 
-#: src/SettingsLoad.jsx:174
+#: src/SettingsLoad.jsx:175
 msgid "Settings saved successfully!"
 msgstr "Настройки успешно сохранены!"
 
-#: src/SettingsLoad.jsx:190
+#: src/SettingsLoad.jsx:191
 msgid "Failed to save settings: %s"
 msgstr "Не удалось сохранить настройки: %s"
 
-#: src/SettingsLoad.jsx:226
+#: src/SettingsLoad.jsx:227
 msgid ""
 "Your maintenance page is showing on the pages you've selected below. All "
 "other visitors will see it, except the roles you've excluded."
@@ -826,7 +950,7 @@ msgstr ""
 "Ваша страница обслуживания отображается на страницах, которые вы выбрали "
 "ниже. Все остальные посетители увидят её, кроме исключённых вами ролей."
 
-#: src/SettingsLoad.jsx:227
+#: src/SettingsLoad.jsx:228
 msgid ""
 "Specific pages mode is enabled, but no pages are selected yet. Maintenance "
 "will not be shown until you choose at least one page."
@@ -834,7 +958,7 @@ msgstr ""
 "Включен режим конкретных страниц, но пока не выбраны страницы. Обслуживание "
 "не будет показано, пока вы не выберете хотя бы одну страницу."
 
-#: src/SettingsLoad.jsx:229
+#: src/SettingsLoad.jsx:230
 msgid ""
 "Your website is currently in maintenance mode, excluding selected pages. "
 "Visitors (except those with selected roles) will see the maintenance page."
@@ -843,7 +967,7 @@ msgstr ""
 "выбранных страниц. Посетители (за исключением выбранных ролей) увидят "
 "страницу обслуживания."
 
-#: src/SettingsLoad.jsx:231
+#: src/SettingsLoad.jsx:232
 msgid ""
 "Your site is live in maintenance mode. All visitors will see your "
 "maintenance page, except the user roles you've excluded below."
@@ -852,27 +976,27 @@ msgstr ""
 "страницу обслуживания, за исключением тех ролей пользователей, которые вы "
 "исключили ниже."
 
-#: src/SettingsLoad.jsx:239
+#: src/SettingsLoad.jsx:240
 msgid "Loading settings..."
 msgstr "Загрузка настроек..."
 
-#: src/SettingsLoad.jsx:285
+#: src/SettingsLoad.jsx:289
 msgid "Maintenance Mode Settings"
 msgstr "Настройки режима обслуживания"
 
-#: src/SettingsLoad.jsx:294
+#: src/SettingsLoad.jsx:298
 msgid "Inactive"
 msgstr "Неактивен"
 
-#: src/SettingsLoad.jsx:305
+#: src/SettingsLoad.jsx:309
 msgid "Partially Active"
 msgstr "Частично активен"
 
-#: src/SettingsLoad.jsx:315
+#: src/SettingsLoad.jsx:319
 msgid "Active"
 msgstr "Активен"
 
-#: src/SettingsLoad.jsx:321
+#: src/SettingsLoad.jsx:325
 msgid ""
 "Temporarily hide your site from visitors with a custom maintenance page "
 "while you make updates."
@@ -880,24 +1004,24 @@ msgstr ""
 "Временно скрыть ваш сайт от посетителей с помощью пользовательской страницы "
 "обслуживания во время обновлений."
 
-#: src/SettingsLoad.jsx:331
+#: src/SettingsLoad.jsx:335
 msgid "Maintenance mode status"
 msgstr "Статус режима обслуживания"
 
-#: src/SettingsLoad.jsx:376
+#: src/SettingsLoad.jsx:380
 msgid "Maintenance Mode is Partially Active"
 msgstr "Режим обслуживания частично активен"
 
-#: src/SettingsLoad.jsx:379
-#: src/SettingsLoad.jsx:442
+#: src/SettingsLoad.jsx:383
+#: src/SettingsLoad.jsx:446
 msgid "Maintenance Mode is Active"
 msgstr "Режим обслуживания активен"
 
-#: src/SettingsLoad.jsx:390
+#: src/SettingsLoad.jsx:394
 msgid "Heads up:"
 msgstr "Внимание:"
 
-#: src/SettingsLoad.jsx:392
+#: src/SettingsLoad.jsx:396
 msgid ""
 "A scheduled maintenance window is currently active in the customizer, which "
 "takes priority over this setting. So this option is being ignored for now. "
@@ -909,51 +1033,79 @@ msgstr ""
 "на данный момент. Чтобы использовать эту настройку, отключите опцию "
 "запланированного обслуживания в "
 
-#: src/SettingsLoad.jsx:399
+#: src/SettingsLoad.jsx:403
 msgid ", then re-enable the default maintenance mode option here."
 msgstr ", а затем снова включите опцию стандартного режима обслуживания здесь."
 
-#: src/SettingsLoad.jsx:471
+#: src/SettingsLoad.jsx:475
 msgid "Save Changes"
 msgstr "Сохранить изменения"
 
-#: src/SettingsLoad.jsx:483
+#: src/SettingsLoad.jsx:487
 msgid "Dismiss notice"
 msgstr "Закрыть уведомление"
 
-#: src/sidebar/NewsletterForm.jsx:31
+#: src/sidebar/McpWidget.jsx:64
+msgid "Ask your Google Analytics anything, in plain English."
+msgstr "Спросите у Google Analytics что угодно, на простом английском."
+
+#: src/sidebar/McpWidget.jsx:93
+msgid "Analytify MCP is answering"
+msgstr "Analytify MCP отвечает"
+
+#: src/sidebar/McpWidget.jsx:108
+msgid "Claude, ChatGPT and other AI apps"
+msgstr "Клод, ChatGPT и другие AI приложения"
+
+#: src/sidebar/McpWidget.jsx:110
+msgid "Works with top AI apps · No install"
+msgstr "Работает с лучшими AI приложениями · Установка не требуется"
+
+#: src/sidebar/McpWidget.jsx:120
+msgid "See What You Can Ask"
+msgstr "Посмотрите, что вы можете спросить"
+
+#: src/sidebar/McpWidget.jsx:124
+msgid "Pro from $8.25/mo, billed yearly"
+msgstr "Профессиональный с $8.25/мес, оплачивается ежегодно"
+
+#: src/sidebar/NewsletterForm.jsx:24
+msgid "Please enter a valid email address."
+msgstr "Пожалуйста, введите действительный адрес электронной почты."
+
+#: src/sidebar/NewsletterForm.jsx:42
 msgid "Subscription failed. Please try again."
 msgstr "Подписка не удалась. Пожалуйста, попробуйте снова."
 
-#: src/sidebar/NewsletterForm.jsx:42
+#: src/sidebar/NewsletterForm.jsx:53
 msgid "WordPress guides and plugin updates, about once a month."
 msgstr "Руководства WordPress и обновления плагинов, примерно раз в месяц."
 
-#: src/sidebar/NewsletterForm.jsx:45
+#: src/sidebar/NewsletterForm.jsx:56
 msgid "Email"
 msgstr "Электронная почта"
 
-#: src/sidebar/NewsletterForm.jsx:57
+#: src/sidebar/NewsletterForm.jsx:72
 msgid "Name (optional)"
 msgstr "Имя (необязательно)"
 
-#: src/sidebar/NewsletterForm.jsx:68
+#: src/sidebar/NewsletterForm.jsx:83
 msgid "Your email and name go to WPBrigade, via Mailchimp."
 msgstr "Ваши электронная почта и имя отправляются в WPBrigade через Mailchimp."
 
-#: src/sidebar/NewsletterForm.jsx:70
+#: src/sidebar/NewsletterForm.jsx:85
 msgid "Privacy policy"
 msgstr "Политика конфиденциальности"
 
-#: src/sidebar/NewsletterForm.jsx:74
+#: src/sidebar/NewsletterForm.jsx:89
 msgid "Subscribing…"
 msgstr "Подписка..."
 
-#: src/sidebar/NewsletterForm.jsx:74
+#: src/sidebar/NewsletterForm.jsx:89
 msgid "Subscribe"
 msgstr "Подписаться"
 
-#: src/sidebar/NewsletterForm.jsx:83
+#: src/sidebar/NewsletterForm.jsx:98
 msgid "Dismiss message"
 msgstr "Закрыть сообщение"
 
@@ -990,134 +1142,110 @@ msgstr "Опубликуйте свой отзыв на WordPress.org"
 msgid "Share this plugin"
 msgstr "Поделитесь этим плагином"
 
-#: src/sidebar/Sidebar.jsx:74
+#: src/sidebar/Sidebar.jsx:75
 msgid "More from WPBrigade"
 msgstr "Больше от WPBrigade"
 
-#: src/sidebar/Sidebar.jsx:75
-msgid "New: Analytify MCP"
-msgstr "Новинка: Analytify MCP"
-
-#: src/sidebar/Sidebar.jsx:95
+#: src/sidebar/Sidebar.jsx:79
 msgid "Recommended Plugins"
 msgstr "Рекомендуемые плагины"
 
-#: src/sidebar/Sidebar.jsx:104
+#: src/sidebar/Sidebar.jsx:88
 msgid "Newsletter"
 msgstr "Рассылка новостей"
 
-#: src/sidebar/Sidebar.jsx:108
+#: src/sidebar/Sidebar.jsx:92
 msgid "Rate Under Construction"
 msgstr "Оцените Under Construction"
 
-#: src/sidebar/sidebarData.jsx:36
-msgid "Analytify MCP"
-msgstr "Analytify MCP"
-
-#: src/sidebar/sidebarData.jsx:37
-msgid "Ask GA4 questions in Claude or ChatGPT."
-msgstr "Задавайте вопросы GA4 в Claude или ChatGPT."
-
-#: src/sidebar/sidebarData.jsx:38
-msgid "Pro plan: $8.25/mo billed yearly"
-msgstr "План Pro: $8,25 в месяц, выставляется раз в год"
-
-#: src/sidebar/sidebarData.jsx:39
-msgid "Try Analytify MCP"
-msgstr "Попробуйте Analytify MCP"
-
-#: src/sidebar/sidebarData.jsx:70
-msgid "Analytify"
-msgstr "Analytify"
-
-#: src/sidebar/sidebarData.jsx:71
+#: src/sidebar/sidebarData.jsx:59
 msgid "Analytify Pro"
 msgstr "Analytify Pro"
 
-#: src/sidebar/sidebarData.jsx:72
+#: src/sidebar/sidebarData.jsx:60
 msgid "Google Analytics stats inside your WordPress dashboard."
 msgstr "Статистика Google Analytics в вашей панели управления WordPress."
 
-#: src/sidebar/sidebarData.jsx:73
+#: src/sidebar/sidebarData.jsx:61
 msgid "Get Analytify"
 msgstr "Получить Analytify"
 
-#: src/sidebar/sidebarData.jsx:74
+#: src/sidebar/sidebarData.jsx:62
 msgid "Get Analytify Pro"
 msgstr "Получить Analytify Pro"
 
-#: src/sidebar/sidebarData.jsx:81
+#: src/sidebar/sidebarData.jsx:69
 msgid "LoginPress"
 msgstr "LoginPress"
 
-#: src/sidebar/sidebarData.jsx:82
+#: src/sidebar/sidebarData.jsx:70
 msgid "LoginPress Pro"
 msgstr "LoginPress Pro"
 
-#: src/sidebar/sidebarData.jsx:83
+#: src/sidebar/sidebarData.jsx:71
 msgid "Brand your login page and protect it from attacks."
 msgstr "Брендируйте свою страницу входа и защищайте её от атак."
 
-#: src/sidebar/sidebarData.jsx:84
+#: src/sidebar/sidebarData.jsx:72
 msgid "Get LoginPress"
 msgstr "Получить LoginPress"
 
-#: src/sidebar/sidebarData.jsx:85
+#: src/sidebar/sidebarData.jsx:73
 msgid "Get LoginPress Pro"
 msgstr "Получить LoginPress Pro"
 
-#: src/sidebar/sidebarData.jsx:92
+#: src/sidebar/sidebarData.jsx:80
 msgid "Simple Social Buttons"
 msgstr "Simple Social Buttons"
 
-#: src/sidebar/sidebarData.jsx:93
+#: src/sidebar/sidebarData.jsx:81
 msgid "Simple Social Buttons Pro"
 msgstr "Simple Social Buttons Pro"
 
-#: src/sidebar/sidebarData.jsx:94
+#: src/sidebar/sidebarData.jsx:82
 msgid "Fast, clean share buttons that match your theme."
 msgstr "Быстрые, чистые кнопки для分享, которые соответствуют вашей теме."
 
-#: src/sidebar/sidebarData.jsx:95
+#: src/sidebar/sidebarData.jsx:83
 msgid "Get Simple Social Buttons"
 msgstr "Получить Simple Social Buttons"
 
-#: src/sidebar/sidebarData.jsx:96
+#: src/sidebar/sidebarData.jsx:84
 msgid "Get Simple Social Buttons Pro"
 msgstr "Получить Simple Social Buttons Pro"
 
-#: src/sidebar/sidebarData.jsx:103
+#: src/sidebar/sidebarData.jsx:91
 msgid "Related Posts Thumbnails"
 msgstr "Related Posts Thumbnails"
 
-#: src/sidebar/sidebarData.jsx:104
+#: src/sidebar/sidebarData.jsx:92
 msgid "Show related posts with thumbnails to keep readers on your site."
 msgstr ""
 "Показывайте связанные посты с миниатюрами, чтобы удерживать читателей на "
 "вашем сайте."
 
-#: src/sidebar/sidebarData.jsx:105
+#: src/sidebar/sidebarData.jsx:93
 msgid "Get Related Posts"
 msgstr "Получить связанные посты"
 
-#: src/sidebar/sidebarData.jsx:117
+#: src/sidebar/sidebarData.jsx:105
 msgid "Share on Facebook"
 msgstr "Поделиться на Facebook"
 
-#: src/sidebar/sidebarData.jsx:122
+#: src/sidebar/sidebarData.jsx:110
 msgid "Share on X"
 msgstr "Поделиться в X"
 
-#: src/sidebar/sidebarData.jsx:127
+#: src/sidebar/sidebarData.jsx:115
 msgid "Share on LinkedIn"
 msgstr "Поделиться в LinkedIn"
 
-#: under-construction-maintenance-mode.php:1035
+#: under-construction-maintenance-mode.php:1083
 msgctxt "String for the \"Show Some Love\" footer text"
 msgid "Powered by: "
 msgstr "С помощью: "
 
-#: under-construction-maintenance-mode.php:1036
+#: under-construction-maintenance-mode.php:1084
 msgctxt "String for the \"Show Some Love\" footer text"
 msgid "WPBrigade"
 msgstr "WPBrigade"

@@ -8,6 +8,8 @@
  * @since      1.0.5
  */
 
+defined( 'ABSPATH' ) || exit;
+
 class Uccm_Logs_Info {
 
 	/**
